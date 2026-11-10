@@ -177,6 +177,7 @@
   "item.sproutsquad.cone": "Cone",
   "item.sproutsquad.football_helmet": "Capacete de Futebol Americano",
   "item.sproutsquad.football_helmet.description": "Realize um encontrão ao correr",
+  "item.sproutsquad.party_hat": "Chapéu de Festa",
   "item.sproutsquad.ducky_tube": "Boia-de-pato",
   "item.sproutsquad.ducky_tube.description": "Flutua na água",
   "item.sproutsquad.coffin": "Caixão",
@@ -185,6 +186,7 @@
   "item.sproutsquad.dye_blaster": "Pistola de Corante",
   "item.sproutsquad.dye_blaster.description": "%s de chance de consumir corante",
   "item.sproutsquad.baron_staff": "Cajado do Barão",
+  "item.sproutsquad.roller_skates": "Patins",
   "item.sproutsquad.taco": "Taco",
   "item.sproutsquad.door_shield": "Porta-com-Tela",
   "item.sproutsquad.door_shield.type": "Escudo de %s",
@@ -281,10 +283,12 @@
   "item.sproutsquad.soldier_zombie_spawn_egg": "Ovo Gerador de Zumbi Soldado",
   "item.sproutsquad.robo_zombie_spawn_egg": "Ovo Gerador de Zumbi-Robô",
   "item.sproutsquad.pirate_captain_spawn_egg": "Ovo Gerador de Capitão Pirata",
+  "item.sproutsquad.pirate_captain_ghost_spawn_egg": "Ovo Gerador de Capitão Pirata Fantasma",
   "item.sproutsquad.super_brainz_spawn_egg": "Ovo Gerador de Supermioloz",
   "item.sproutsquad.imp_spawn_egg": "Ovo Gerador de Zumbinho",
   "item.sproutsquad.baron_von_bats_spawn_egg": "Ovo Gerador de Barão Von Morcego",
   "item.sproutsquad.gargantuar_spawn_egg": "Ovo Gerador de Zumbi Devorador",
+  "item.sproutsquad.electric_slide_spawn_egg": "Ovo Gerador de Patinadora Elétrica",
   "item.sproutsquad.zombat_spawn_egg": "Ovo Gerador de Morzego",
   "item.sproutsquad.zombie_goat_spawn_egg": "Ovo Gerador de Cabra Zumbi",
 
@@ -363,10 +367,11 @@
   "entity.sproutsquad.coffeebean": "Grão de Café",
   "entity.sproutsquad.grave_buster": "Come-cova",
   "entity.sproutsquad.pumpkin": "Abóbora",
+  "entity.sproutsquad.squash": "Chuchu",
 
   "entity.sproutsquad.browncoat": "Casaco-Marrom",
   "entity.sproutsquad.browncoat.variant.balloon": "Zumbalão",
-  "entity.sproutsquad.browncoat.variant.snow": "Casaco-Gelado",
+  "entity.sproutsquad.browncoat.variant.snowcoat": "Casaco-Gelado",
   "entity.sproutsquad.browncoat.variant.desert": "Zumbi do Deserto",
   "entity.sproutsquad.browncoat.variant.buccaneer": "Bucaneiro",
   "entity.sproutsquad.browncoat.variant.vampire": "Zumbi Vampiro",
@@ -398,12 +403,15 @@
   "entity.sproutsquad.super_brainz": "Supermioloz",
   "entity.sproutsquad.imp": "Zumbinho",
   "entity.sproutsquad.gargantuar": "Zumbi Devorador",
+  "entity.sproutsquad.electric_slide": "Patinadora Elétrica",
+  "entity.sproutsquad.electric_slide.variant.boogaloo": "Dança Imortal",
   "entity.sproutsquad.baron_von_bats": "Barão Von Morcego",
   "entity.sproutsquad.zombat": "Morzego",
   "entity.sproutsquad.zombie_goat": "Cabra Zumbi",
   "entity.sproutsquad.zombie_turret": "Zumbô",
   "entity.sproutsquad.electro_turret": "Elétro-zumbô",
   "entity.sproutsquad.zombie_drone": "Drone Zumbô",
+
   "entity.sproutsquad.lawn_mower": "Cortador de Grama",
 
   "entity.sproutsquad.gnome": "Gnomo de Jardim",
@@ -420,7 +428,9 @@
   "container.sproutsquad.no_address": "Nenhuma Caixa de Correio encontrada.",
   "container.sproutsquad.mailbox_full": "Essa Caixa de Correio está cheia!",
   "container.sproutsquad.mailbox_success": "Enviado!",
+
   "container.sproutsquad.time_machine.wip": "???",
+  "container.sproutsquad.time_machine.display": "PRÓXIMA PARADA: %s",
 
   "gui.sproutsquad.letter": "Carta",
   "gui.sproutsquad.letter.font": "Fonte: %s",
@@ -439,6 +449,7 @@
   "letter_background.sproutsquad.hearts": "Corações",
   "letter_background.sproutsquad.fancy": "Elegante",
   "letter_background.sproutsquad.torn": "Rasgado",
+
 
   "sproutsquad.subtitles.projectile.deflected": "Projétil defletido",
   "sproutsquad.subtitles.projectile.shoot": "Projétil disparado",
@@ -476,5 +487,10 @@
   "sproutsquad.subtitles.event.mob_effect.hypnotized": "Criatura é hipnotizada",
   "sproutsquad.subtitles.event.mob_effect.zombie_omen": "Presságio de Invasão Zumbi",
 
-  "biome.sproutsquad.graveyard": "Cemitério"
+  "biome.sproutsquad.graveyard": "Cemitério",
+  "biome.sproutsquad.ancient_egypt": "Egito Antigo",
+  "biome.sproutsquad.jurassic_period": "Período Jurássico",
+  "biome.sproutsquad.dark_ages": "Idade das Trevas",
+  "biome.sproutsquad.far_future": "Futuro Distante",
+  "biome.sproutsquad.gnome_space": "Espaço Gnômico"
 }
