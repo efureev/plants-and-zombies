@@ -43,6 +43,9 @@ import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.pathfinder.Path
 import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.Vec3
+import com.mojang.logging.LogUtils
+import net.minecraft.util.ProblemReporter
+import net.minecraft.world.level.storage.TagValueInput
 import java.time.LocalDate
 import java.time.Month
 import java.time.MonthDay
@@ -218,14 +221,6 @@ fun Entity.canWearPlant(): Boolean {
             && this.isAlive && !this.isDeadOrDying && !this.isRemoved
             && !(this is ServerPlayer && (this.isSpectator))
 }
-fun Entity.tryToSetPlantOnHead(entityTag: CompoundTag): Boolean {
-    if (this.canWearPlant() && !(this as PlantHeadAttachment).`plantz$hasPlantOnHead`()) {
-        this.`plantz$setPlantData`(entityTag)
-        return true
-    }
-    return false
-}
-
 fun Entity.positionPlant(plant: Plant) {
     val moveFunction: MoveFunction = { entity: Entity, x: Double, y: Double, z: Double -> entity.setPos(x, y, z) }
     val living = this as? LivingEntity
@@ -308,7 +303,7 @@ fun Player.removeItemFromInventory(itemType: Item?, amount: Int = 1): Int {
     return inventory.clearOrCountMatchingItems({ it.`is`(itemType) }, false, amount, inventoryMenu.getCraftSlots())
 }
 
-fun clampYRot(yaw: Float): Float = Direction.fromYRot(yaw.toDouble()).toYRot()
+fun clampYRot(yaw: Float, flip: Boolean = false): Float = Direction.fromYRot(yaw.toDouble()).apply { if(flip) opposite }.toYRot()
 
 fun Float.percentFormat(): String = "%.0f%%".format(this * 100)
 

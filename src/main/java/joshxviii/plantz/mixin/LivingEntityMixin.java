@@ -59,8 +59,12 @@ abstract public class LivingEntityMixin implements PlantHeadAttachment, GardenHe
     @Shadow
     public abstract @org.jspecify.annotations.Nullable MobEffectInstance getEffect(Holder<MobEffect> effect);
 
+    /** Transient, non-authoritative pointer to the worn plant; see {@link PlantHeadAttachment}. */
     @Unique
-    private CompoundTag plantData = new CompoundTag();
+    private @Nullable Plant plantz$wornPlant = null;
+    /** Serialized worn plant waiting to be spawned (after loading, dimension change, ...). */
+    @Unique
+    private CompoundTag plantz$pendingPlant = new CompoundTag();
 
     @Unique
     private List<CompletedWave> completedRaidWaveList = new ArrayList<>();
@@ -68,8 +72,8 @@ abstract public class LivingEntityMixin implements PlantHeadAttachment, GardenHe
     private @Nullable Plant plantEntity = null;
 
     @Override
-    public @Nullable Plant plantz$getPlant() {
-        return plantEntity;
+    public @Nullable Plant plantz$getPlantPointer() {
+        return plantz$wornPlant;
     }
 
     @Override
@@ -84,18 +88,13 @@ abstract public class LivingEntityMixin implements PlantHeadAttachment, GardenHe
     }
 
     @Override
-    public @NotNull CompoundTag plantz$getPlantData() {
-        return plantData;
+    public @NotNull CompoundTag plantz$getPendingPlant() {
+        return plantz$pendingPlant;
     }
 
     @Override
-    public void plantz$setPlantData(@NotNull CompoundTag value) {
-        plantData = value;
-    }
-
-    @Override
-    public boolean plantz$hasPlantOnHead() {
-        return plantEntity != null &&  plantEntity.isAlive() && !plantEntity.isRemoved();
+    public void plantz$setPendingPlant(@NotNull CompoundTag value) {
+        plantz$pendingPlant = value;
     }
 
     @Override
@@ -154,6 +153,16 @@ abstract public class LivingEntityMixin implements PlantHeadAttachment, GardenHe
                 mob.setPathfindingMalus(PathType.WATER, prevWaterMalus);
             }
         }
+    }
+
+    @Inject(method = "tick", at = @At("TAIL"))
+    private void plantz$tickWornPlant(CallbackInfo ci) {
+        PlantHeadAttachment.tickWearer((LivingEntity) (Object) this);
+    }
+
+    @Inject(method = "onRemoval", at = @At("HEAD"))
+    private void plantz$onWearerRemoved(Entity.RemovalReason reason, CallbackInfo ci) {
+        PlantHeadAttachment.onWearerRemoved((LivingEntity) (Object) this, reason);
     }
 
     @Inject(method = "aiStep", at = @At("HEAD"))

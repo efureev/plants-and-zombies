@@ -52,10 +52,11 @@ class Squash(type: EntityType<out Plant>, level: Level) : Plant(type, level) {
                 val drop = (1.0 - (distance / (range*range))).toFloat()
                 val dmg = damage * drop
                 if(entity.hurtServer(level, damageSources().source(PazDamageTypes.PLANT, this, this), dmg)) {
-                    entity.applyImpulse(entity.position().subtract(this.position()).normalize().add(0.0, 0.5, 0.0), pow = drop * 0.5f)
+                    entity.applyImpulse(entity.position().subtract(this.position()).normalize().add(0.0, 0.5, 0.0), pow = drop * 0.75f)
                 }
             }
         }
+        snapTo(position(), clampYRot(yRot), xRot)
     }
 
     override fun registerGoals() {
