@@ -379,7 +379,7 @@ object PazEntities {
         width = 0.8f,
         height = 0.9f,
         attributes = Plant.Companion.PlantAttributes(
-            attackDamage = 10.0,
+            attackDamage = 8.0,
             maxHealth = 25.0,
             attackRange = 7.25,
         )

@@ -468,7 +468,7 @@
     "sounds": [{ "name": "sproutsquad:music/raid/loon_griefers_high", "volume": 1.0, "pitch": 1.0 }], "subtitle": "sproutsquad.subtitles.music.raid.winter"
   },
   "music.raid.zomboween": {
-    "sounds": [{ "name": "sproutsquad:music/raid/loon_griefers_high", "volume": 1.0, "pitch": 1.0 }], "subtitle": "sproutsquad.subtitles.music.raid.zomboween"
+    "sounds": [{ "name": "sproutsquad:music/raid/loon_griefers_zomboween", "volume": 1.0, "pitch": 1.0 }], "subtitle": "sproutsquad.subtitles.music.raid.zomboween"
   },
   "music.raid.pirate": {
     "sounds": [{ "name": "sproutsquad:music/raid/loon_griefers_high", "volume": 1.0, "pitch": 1.0 }], "subtitle": "sproutsquad.subtitles.music.raid.pirate"
