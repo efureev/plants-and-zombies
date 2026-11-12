@@ -7,6 +7,7 @@ import joshxviii.plantz.PazConfig
 import joshxviii.plantz.PazCriteria
 import joshxviii.plantz.PazItems
 import joshxviii.plantz.block.PlantPotBlock
+import joshxviii.plantz.entity.plant.PacketInteractionResult
 import joshxviii.plantz.entity.plant.Plant
 import joshxviii.plantz.getTotalSun
 import joshxviii.plantz.item.SeedPacketItem
@@ -22,6 +23,7 @@ import net.minecraft.server.level.ServerPlayer
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.InteractionResult
+import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.EntitySpawnReason
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.TamableAnimal
@@ -65,15 +67,7 @@ class PlantPotMinecart(type: EntityType<out AbstractMinecart>, level: Level) : A
                 return InteractionResult.FAIL
             }
 
-            // snap rotation
-            if (entity is Plant) {
-                entity.startRiding(this, true, true)
-                entity.snapTo(this.position())
-                val yaw = this.yRot
-                entity.yHeadRot = yaw
-                entity.yBodyRot = yaw
-                entity.yRot = yaw
-            }
+            addPlant(entity)
 
             if (!serverLevel.addFreshEntity(entity)) {
                 entity.discard()
@@ -89,6 +83,17 @@ class PlantPotMinecart(type: EntityType<out AbstractMinecart>, level: Level) : A
             if (player is ServerPlayer) PazCriteria.PLANT_POT_MINECRAFT.trigger(player, hasPassenger(entity))
         }
         return InteractionResult.SUCCESS_SERVER
+    }
+
+    fun addPlant(entity: Entity?) {
+        if (entity is Plant) {
+            entity.startRiding(this, true, true)
+            entity.snapTo(this.position())
+            val yaw = this.yRot
+            entity.yHeadRot = yaw
+            entity.yBodyRot = yaw
+            entity.yRot = yaw
+        }
     }
 
     override fun isRideable(): Boolean = false

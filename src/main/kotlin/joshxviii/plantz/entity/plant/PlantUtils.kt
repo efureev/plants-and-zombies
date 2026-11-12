@@ -155,7 +155,7 @@ fun Plant.processSeedPacketInteraction(player: Player, itemStack: ItemStack, han
     if (!itemStack.has(DataComponents.ENTITY_DATA)) return PacketInteractionResult.FAIL
     if (player.cooldowns.isOnCooldown(itemStack)) return PacketInteractionResult.FAIL
     if (!verifyOwner(player)) return PacketInteractionResult.FAIL
-    val type = itemStack.get(DataComponents.ENTITY_DATA)?.type()
+    val type = SeedPacketItem.typeFromStack(itemStack)
     val availableSun = player.getTotalSun()
     val sunCost = itemStack.get(PazComponents.SUN_COST)?.getSunCost(type)?: 0
     val cantAfford = sunCost > availableSun && !player.hasInfiniteMaterials()
@@ -236,6 +236,7 @@ fun Plant.pumpkinSeedInteraction(itemStack: ItemStack, cantAfford: Boolean, play
             }
             val pumpkinData = this.saveAsCompoundTag()
 
+            //TODO pumpkin gets received sun / water
             val filteredData = pumpkinData.copy().apply {
                 remove("Health")
                 remove("CustomName")
@@ -268,6 +269,7 @@ fun Entity.saveAsCompoundTag(discards: List<String> = listOf("Pos")): CompoundTa
         if (this is Plant) plantSaveData(output)
         discards.forEach { output.discard(it) }
         output.discard("sproutsquad:PumpkinArmor")
+        output.discard("sproutsquad:IsAsleep")
         output.discard("Motion")
         output.discard("leash")
         output.discard("UUID")

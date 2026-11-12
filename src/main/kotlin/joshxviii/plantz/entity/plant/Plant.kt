@@ -259,6 +259,7 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
         get() = EntityReference.getLivingEntity(attachedPlayerReference, this.level())?.takeIf { it.level() === this.level() }
 
     fun isAttachedTo(entity: Entity): Boolean = attachedPlayerReference?.uuid == entity.uuid
+    fun isAttached(): Boolean = attachedPlayerReference != null
 
     fun saveWithId(): CompoundTag {
         ScopedCollector(this.problemPath(), LOGGER).use { reporter ->
@@ -446,7 +447,6 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
     override fun canAttack(target: LivingEntity): Boolean = super.canAttack(target) && !this.hasSameOwner(target)
         && !(target is Enemy && target.isHypnotized()) && !dev.efureev.sproutsquad.machines.PlayerMachines.isPlayerMachine(target)
     override fun canUsePortal(ignorePassenger: Boolean): Boolean = super.canUsePortal(ignorePassenger) && !isAttached()
-    fun isAttached(): Boolean = attachedPlayerReference != null
     override fun shouldBeSaved(): Boolean = !isAttached() && super.shouldBeSaved()
 
     override fun hurtServer(level: ServerLevel, source: DamageSource, damage: Float): Boolean {
