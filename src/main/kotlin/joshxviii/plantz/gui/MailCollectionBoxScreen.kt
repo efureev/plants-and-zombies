@@ -8,7 +8,6 @@ import joshxviii.plantz.renderer.outlineText
 import net.neoforged.neoforge.client.network.ClientPacketDistributor
 import net.minecraft.ChatFormatting
 import net.minecraft.client.gui.GuiGraphicsExtractor
-import net.minecraft.client.gui.components.Button
 import net.minecraft.client.gui.components.EditBox
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
 import net.minecraft.client.input.KeyEvent

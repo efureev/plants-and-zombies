@@ -601,7 +601,7 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
 
             if (cooldown > 0 && !isAsleep) cooldown--
             if (cooldown == 0) cooldownFinished()
-            if (!onValidGround() || isOverlappingWithOther(blockPosition())) {
+            if (!onValidGround() || isOverlappingWithOther()) {
                 if (--nutrientSupply <= 0) {
                     if (tickCount % 20 == 0) hurtServer(level, damageSources().dryOut(), 2.0f)
                 }
@@ -884,7 +884,7 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
     /** Sprout Squad: room for the whole plant at [pos] beyond the block it stands in (tall plants: the Needle Spruce). */
     open fun hasRoomAt(level: net.minecraft.world.level.LevelReader, pos: BlockPos): Boolean = true
     open fun canProduceSeeds(): Boolean = true
-    open fun clampToGrid() = !getBlockBelow().isAir && !canWalk() && !rolling && onValidGround() && !isOverlappingWithOther(blockPosition())
+    open fun clampToGrid() = !getBlockBelow().isAir && !canWalk() && !rolling && onValidGround() && !isOverlappingWithOther()
     open fun cooldownFinished() {}
     open fun rollingFriction(): Float = 0.5f
     override fun shouldDiscardFriction(): Boolean {

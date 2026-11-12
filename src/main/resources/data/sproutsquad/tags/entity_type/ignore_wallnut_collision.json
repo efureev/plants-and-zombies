@@ -1,8 +1,9 @@
 {
   "replace": false,
   "values": [
-    "sproutsquad:sun",
     "minecraft:experience_orb",
-    "minecraft:item"
+    "minecraft:item",
+    "sproutsquad:sun",
+    "#sproutsquad:plant"
   ]
 }
