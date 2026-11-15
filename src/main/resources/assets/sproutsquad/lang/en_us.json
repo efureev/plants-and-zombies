@@ -164,6 +164,7 @@
   "component.sproutsquad.stored_sun.description": "Stores collected Sun",
   "component.sproutsquad.stored_sun": "%s / %s",
   "component.sproutsquad.stored_water.description": "Used to hydrate plants",
+  "component.sproutsquad.almanac": "Owned by %s",
   "component.sproutsquad.stored_water": "Water: %s / %s",
   "component.sproutsquad.item_cost": "%s Cost: %s",
   "component.sproutsquad.protects_head": "Blocks damage from above",
@@ -489,6 +490,7 @@
   "container.sproutsquad.time_machine.display": "NEXT STOP: %s",
 
   "gui.sproutsquad.almanac": "Almanac",
+  "gui.sproutsquad.almanac.not_owner": "This almanac belongs to someone else",
   "gui.sproutsquad.almanac.duplicate": "%s is already in the Almanac",
   "gui.sproutsquad.almanac.tab.seed_packets": "Seed Packets",
   "gui.sproutsquad.almanac.tab.zombies": "Zombie Bestiary",
