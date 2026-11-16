@@ -28,6 +28,7 @@ public class PlantModel extends EntityModel<@NotNull PlantRenderState> {
     protected PlantModel(ModelPart root) {
         super(root);
         bounceAnimation = PlantAnimations.bounce.bake(root);
+        this.body = partLookup.apply("body");
         this.locator_hat = partLookup.apply("locator_hat");
         if (this.locator_hat != null) {
             java.util.List<ModelPart> chain = new java.util.ArrayList<>();
