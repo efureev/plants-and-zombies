@@ -274,7 +274,7 @@ class ZombieRaid(
                 PazCriteria.WIN_HARDEST_RAID.trigger(player, numWaves>=MAXIMUM_WAVE_COUNT && starterHasSeenCredits)
                 GardenHeroRewards.setPlayerRewards(player, waves)
                 player.sendSystemMessage(ZOMBIE_RAID_VICTORY)
-                showTitleMessage(ZOMBIE_RAID_VICTORY_TITLE, sound = PazSounds.RAID_VICTORY, soundSource = SoundSource.MUSIC)
+                showTitleMessage(ZOMBIE_RAID_VICTORY_TITLE, sound = PazSounds.RAID_VICTORY, soundSource = PazConfig.raidMusicChannel())
             }
             vanishAllZombies(level)
             return
@@ -285,7 +285,7 @@ class ZombieRaid(
             postRaidTicks = POST_RAID_TICKS
             zombieRaidEvent.players.forEach { player ->
                 player.sendSystemMessage(ZOMBIE_RAID_DEFEAT)
-                showTitleMessage(ZOMBIE_RAID_DEFEAT_TITLE, sound = PazSounds.RAID_DEFEAT, soundSource = SoundSource.MUSIC)
+                showTitleMessage(ZOMBIE_RAID_DEFEAT_TITLE, sound = PazSounds.RAID_DEFEAT, soundSource = PazConfig.raidMusicChannel())
             }
             vanishAllZombies(level)
             return

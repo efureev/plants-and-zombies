@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipes": ["sproutsquad:brainz_alloy"]
+        "recipes": ["sproutsquad:brainz_alloy_by_block"]
       },
       "trigger": "minecraft:recipe_unlocked"
     },
