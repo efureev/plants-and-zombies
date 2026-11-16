@@ -285,6 +285,7 @@
   "item.sproutsquad.backup_dancer_spawn_egg": "バックダンサーゾンビのスポーンエッグ",
   "item.sproutsquad.all_star_spawn_egg": "オールスターゾンビのスポーンエッグ",
   "item.sproutsquad.grave_digger_spawn_egg": "グレイブディガーのスポーンエッグ",
+  "item.sproutsquad.ra_zombie_spawn_egg": "ラーゾンビのスポーンエッグ",
   "item.sproutsquad.soldier_zombie_spawn_egg": "兵士ゾンビのスポーンエッグ",
   "item.sproutsquad.robo_zombie_spawn_egg": "ロボゾンビのスポーンエッグ",
   "item.sproutsquad.pirate_captain_spawn_egg": "海賊船長ゾンビのスポーンエッグ",
@@ -400,6 +401,7 @@
   "entity.sproutsquad.all_star": "オールスターゾンビ",
   "entity.sproutsquad.all_star.variant.giga": "ギガフットボールゾンビ",
   "entity.sproutsquad.grave_digger": "グレイブディガー",
+  "entity.sproutsquad.ra_zombie": "ラーゾンビ",
   "entity.sproutsquad.soldier_zombie": "兵士ゾンビ",
   "entity.sproutsquad.robo_zombie": "ロボゾンビ",
   "entity.sproutsquad.robo_zombie.variant.general": "ロボジェネラル",
@@ -451,7 +453,6 @@
   "gui.sproutsquad.letter.confirm_sign": "署名",
   "gui.sproutsquad.letter.title": "手紙",
   "gui.sproutsquad.letter.signed_by": "%sによって署名されました",
-
 
   "sproutsquad.subtitles.projectile.deflected": "投射物が弾かれた",
   "sproutsquad.subtitles.projectile.shoot": "投射物が発射された",
