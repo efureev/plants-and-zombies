@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "sproutsquad:item/ra_staff"
+    "layer0": "sproutsquad:item/sun_staff"
   }
 }
