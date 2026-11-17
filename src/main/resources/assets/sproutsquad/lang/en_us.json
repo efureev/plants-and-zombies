@@ -369,6 +369,7 @@
   "entity.sproutsquad.empty": "Empty",
   "entity.sproutsquad.sunflower": "Sunflower",
   "entity.sproutsquad.marigold": "Marigold",
+  "entity.sproutsquad.marigold.color": "%s Marigold",
   "entity.sproutsquad.peashooter": "Peashooter",
   "entity.sproutsquad.wallnut": "Wall Nut",
   "entity.sproutsquad.explode_o_nut": "Explode-O-Nut",

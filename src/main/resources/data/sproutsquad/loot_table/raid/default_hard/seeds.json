@@ -20,23 +20,9 @@
           ]
         },
         {
-          "type": "minecraft:item",
-          "name": "sproutsquad:seed_packet",
-          "weight": 8,
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:entity_data": {
-                  "id": "sproutsquad:marigold"
-                }
-              }
-            },
-            {
-              "type": "minecraft:set_count",
-              "count": 1
-            }
-          ]
+          "type": "minecraft:loot_table",
+          "value": "sproutsquad:marigold_colors",
+          "weight": 8
         },
         {
           "type": "minecraft:item",
