@@ -381,6 +381,10 @@
   "entity.sproutsquad.pumpkin": "南瓜头",
   "entity.sproutsquad.squash": "窝瓜",
 
+//place holder maybe someday will use huh
+  "entity.sproutsquad.citron": "香橼猎手",
+  "entity.sproutsquad.royal_sunflower": "皇家向日葵",
+
   "entity.sproutsquad.browncoat": "僵尸",
   "entity.sproutsquad.browncoat.variant.balloon": "气球僵尸",
   "entity.sproutsquad.browncoat.variant.snowcoat": "雪衣僵尸",
@@ -504,5 +508,5 @@
   "biome.sproutsquad.jurassic_period": "恐龙危机",
   "biome.sproutsquad.dark_ages": "黑暗时代",
   "biome.sproutsquad.far_future": "未来世界",
-  "biome.sproutsquad.gnome_space": "地精领地"
+  "biome.sproutsquad.gnome_space": "地精宇宙"
 }

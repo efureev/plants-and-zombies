@@ -381,6 +381,10 @@
   "entity.sproutsquad.pumpkin": "パンプキン",
   "entity.sproutsquad.squash": "スクワッシュ",
 
+//place holder maybe someday will use huh
+  "entity.sproutsquad.citron": "シトロン",
+  "entity.sproutsquad.royal_sunflower": "ロイヤルサンフラワー",
+
   "entity.sproutsquad.browncoat": "ゾンビ",
   "entity.sproutsquad.browncoat.variant.balloon": "風船ゾンビ",
   "entity.sproutsquad.browncoat.variant.snowcoat": "スノーコートゾンビ",
