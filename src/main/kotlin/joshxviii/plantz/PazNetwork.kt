@@ -5,6 +5,8 @@ import joshxviii.plantz.networking.SendMailRequestPayload
 import joshxviii.plantz.networking.SendMailRequestPayload.Companion.handleSendMailPacket
 import joshxviii.plantz.networking.SendMailResponsePayload
 import joshxviii.plantz.networking.OpenOptionsScreenPayload
+import joshxviii.plantz.networking.ReleaseLawnMowerPayload
+import joshxviii.plantz.networking.ReleaseLawnMowerPayload.Companion.handleReleaseLawnMowerPacket
 import joshxviii.plantz.networking.ServerConfigResponsePayload
 import joshxviii.plantz.networking.UpdateCollectionBoxPayload
 import joshxviii.plantz.networking.UpdateCollectionBoxPayload.Companion.handleUpdateCollectionBoxPacket
