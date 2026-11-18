@@ -43,7 +43,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "sproutsquad:brainz_alloy",
+          "name": "sproutsquad:brain",
           "weight": 12,
           "modifier": [
             {
