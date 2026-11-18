@@ -2,6 +2,8 @@ package joshxviii.plantz.entity.blueprint_machines
 
 import dev.efureev.sproutsquad.machines.LawnMowerDrive
 import joshxviii.plantz.item.BlueprintItem
+import net.minecraft.core.BlockPos
+import net.minecraft.core.particles.ParticleTypes
 import net.minecraft.network.syncher.EntityDataAccessor
 import net.minecraft.network.syncher.EntityDataSerializers
 import net.minecraft.network.syncher.SynchedEntityData
@@ -17,7 +19,10 @@ import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.gameevent.GameEvent
 import net.minecraft.world.level.gamerules.GameRules
+import net.minecraft.world.level.storage.ValueInput
+import net.minecraft.world.level.storage.ValueOutput
 import net.minecraft.world.phys.Vec3
+import kotlin.math.max
 
 class LawnMower(type: EntityType<out LawnMower>, level: Level) : LivingEntity(type, level) {
     companion object {
