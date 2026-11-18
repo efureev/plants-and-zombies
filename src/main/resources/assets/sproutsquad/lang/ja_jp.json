@@ -117,8 +117,6 @@
   "event.sproutsquad.zombie_raid.announce_wave": "特殊ウェーブ：%s！",
   "event.sproutsquad.zombie_raid.boss.spawn": "ボスが現れた：%s",
   "event.sproutsquad.zombie_raid.boss.defeat": "ボスが倒された！",
-  "event.sproutsquad.zombie_raid.wave.default_easy": "デフォルト",
-  "event.sproutsquad.zombie_raid.wave.default_hard": "デフォルト（ハード）",
   "event.sproutsquad.zombie_raid.wave.bucket_brigade": "バケツ部隊",
   "event.sproutsquad.zombie_raid.wave.halftime_showdown": "ハーフタイム決戦",
   "event.sproutsquad.zombie_raid.wave.winter_wonderland": "ウィンターワンダーランド",
