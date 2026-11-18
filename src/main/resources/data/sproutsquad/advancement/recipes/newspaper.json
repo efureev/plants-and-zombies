@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": ["sproutsquad:newspaper"]
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_letter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "sproutsquad:letter"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_letter"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "sproutsquad:newspaper"
+    ]
+  }
+}

@@ -20,7 +20,7 @@
         },
         {
           "type": "minecraft:loot_table",
-          "value": "sproutsquad:raid/bucket/treasure",
+          "value": "sproutsquad:raid/default_easy/treasure",
           "weight": 12
         }
       ]
