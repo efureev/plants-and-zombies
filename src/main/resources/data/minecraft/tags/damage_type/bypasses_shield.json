@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "sproutsquad:mowed",
     "sproutsquad:plant_fume",
     "#sproutsquad:is_electric",
     "#sproutsquad:is_energy"
