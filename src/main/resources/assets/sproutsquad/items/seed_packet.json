@@ -4,7 +4,7 @@
     "models": [
       {
         "type": "minecraft:model",
-        "model": "sproutsquad:item/seed_packet"
+        "model": "sproutsquad:item/seed_packet/tier_1"
       },
       {
         "type": "sproutsquad:plant_icon"
