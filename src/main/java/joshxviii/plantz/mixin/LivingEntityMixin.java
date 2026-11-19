@@ -201,7 +201,7 @@ abstract public class LivingEntityMixin implements PlantHeadAttachment, GardenHe
         PazSyncedData.PAINTED_COLORS.set(self, input.read("sproutsquad:PaintedColor", Codec.unboundedMap(Codec.INT, Codec.INT)).orElseGet(HashMap::new));
         plantz$setPlantData(input.read("sproutsquad:AttachedPlant", CompoundTag.CODEC).orElseGet(CompoundTag::new));
         if (self instanceof ServerPlayer) {
-            plantz$setWaveList(input.read("sproutsquad:CompletedWaveList", Codec.list(CompletedWave.Companion.getCODEC())).orElseGet(List::of));
+            plantz$setWaveList(input.read("sproutsquad:CompletedWaveList", Codec.list(CompletedWave.Companion.getCODEC())).map(java.util.ArrayList::new).orElseGet(java.util.ArrayList::new));
         }
 
         if (self instanceof PathfinderMob mob) {
