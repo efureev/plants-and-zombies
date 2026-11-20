@@ -1,11 +1,12 @@
 {
   "replace": false,
   "values": [
-    "#sproutsquad:plant",
     "sproutsquad:gnome",
     "sproutsquad:super_brainz",
     "sproutsquad:imp",
     "sproutsquad:baron_von_bats",
+    "sproutsquad:lawn_mower",
+    "#sproutsquad:plant",
     "#sproutsquad:zombie_robots"
   ]
 }

@@ -2,6 +2,9 @@ package joshxviii.plantz.entity.blueprint_machines
 
 import dev.efureev.sproutsquad.machines.LawnMowerDrive
 import joshxviii.plantz.item.BlueprintItem
+import net.fabricmc.fabric.api.event.player.UseBlockCallback
+import net.fabricmc.fabric.api.event.player.UseEntityCallback
+import net.fabricmc.fabric.api.event.player.UseItemCallback
 import net.minecraft.core.BlockPos
 import net.minecraft.core.particles.ParticleTypes
 import net.minecraft.network.syncher.EntityDataAccessor
