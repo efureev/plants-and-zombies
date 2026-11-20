@@ -215,7 +215,7 @@
   "item.sproutsquad.plant_pot_helmet": "ヘルポット",
   "item.sproutsquad.plant_pot_helmet.description": "しゃがむ時にプラントを装備する",
   "item.sproutsquad.seed_packet": "シードパケット",
-  "item.sproutsquad.seed_packet.entity": "%s シード",
+  "item.sproutsquad.seed_packet.entity": "%sのシード",
   "item.sproutsquad.blueprint": "マシンの設計図",
   "item.sproutsquad.blueprint.entity": "%sの設計図",
 
