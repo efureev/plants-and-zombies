@@ -2,13 +2,11 @@ package joshxviii.plantz
 
 import joshxviii.plantz.PazItems.DUCKY_TUBE
 import joshxviii.plantz.PazItems.DYE_BLASTER
-import joshxviii.plantz.PazItems.FOOTBALL_HELMET
 import joshxviii.plantz.PazItems.GARDENING_GLOVE
 import joshxviii.plantz.PazItems.PLANT_POT_HELMET
 import joshxviii.plantz.PazItems.ROLLER_SKATES
 import joshxviii.plantz.item.DuckTubeItem
 import joshxviii.plantz.item.DyeBlasterItem
-import joshxviii.plantz.item.FootballHelmetItem
 import joshxviii.plantz.item.GardeningGloveItem
 import joshxviii.plantz.item.PlantPotHelmetItem
 import joshxviii.plantz.item.RollerSkatesItem
