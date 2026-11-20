@@ -532,6 +532,9 @@
   "music.raid.halftime": {
     "sounds": [{ "name": "sproutsquad:music/raid/loon_griefers_medium", "volume": 1.0, "pitch": 1.0 }], "subtitle": "sproutsquad.subtitles.music.raid.halftime"
   },
+  "music.raid.disco": {
+    "sounds": [{ "name": "sproutsquad:music/raid/loon_griefers_medium", "volume": 1.0, "pitch": 1.0 }], "subtitle": "sproutsquad.subtitles.music.raid.disco"
+  },
   "music.raid.winter": {
     "sounds": [{ "name": "sproutsquad:music/raid/loon_griefers_high", "volume": 1.0, "pitch": 1.0 }], "subtitle": "sproutsquad.subtitles.music.raid.winter"
   },
