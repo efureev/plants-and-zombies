@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "sproutsquad:lawn_mower",
     "minecraft:armor_stand",
     "minecraft:item_frame",
     "#minecraft:boat",
