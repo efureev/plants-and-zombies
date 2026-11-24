@@ -2,7 +2,6 @@
   "type": "minecraft:block",
   "pools": [
     {
-      "bonus_rolls": 0.0,
       "condition": {
         "type": "minecraft:survives_explosion"
       },
@@ -19,7 +18,7 @@
           "name": "sproutsquad:brainz_alloy_door"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     }
   ],
   "random_sequence": "sproutsquad:blocks/brainz_alloy_door"
