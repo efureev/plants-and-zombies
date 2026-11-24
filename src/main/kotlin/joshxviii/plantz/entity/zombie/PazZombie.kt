@@ -61,7 +61,6 @@ import net.minecraft.world.level.material.Fluids
 import net.minecraft.world.level.storage.ValueInput
 import net.minecraft.world.level.storage.ValueOutput
 import net.minecraft.world.phys.Vec3
-import org.spongepowered.asm.mixin.Unique
 import java.util.*
 import kotlin.jvm.optionals.getOrElse
 import kotlin.math.max
