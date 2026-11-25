@@ -178,6 +178,7 @@
   "component.sproutsquad.worn_body_blocker": "Blocks direct attacks",
   "component.sproutsquad.letter.signed": "From: %s",
   "component.sproutsquad.letter.item": "%s x%s",
+  "component.sproutsquad.reward_letter.brains": "Brains: %s-%s",
   "component.sproutsquad.door_shield": "%s",
 
   "item.sproutsquad.zombie_banner": "Brainz Banner",
