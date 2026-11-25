@@ -659,6 +659,9 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
         }
 
         if (rolling && !level().isClientSide) calculateRollFriction()
+
+        if(clampToGrid()) level().getEntitiesOfClass(Plant::class.java, AABB(blockPosition())) { it != this }
+            .forEach { push(it) }
     }
 
     /**
