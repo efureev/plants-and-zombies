@@ -537,13 +537,13 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
     override fun isImmobile(): Boolean = state == PlantState.INIT || super.isImmobile()
 
     override fun travel(input: Vec3) {
-        if (clampToGrid() && onGround()) {
+        if (clampToGrid() && !isInWater) {
             if (tickCount%20 == 0) super.travel(input)
         } else super.travel(input)
     }
 
     override fun setPos(x: Double, y: Double, z: Double) {
-        if (clampToGrid() && !isPassenger && !isAttached() && onGround()) {
+        if (clampToGrid() && !isPassenger && !isAttached()) {
             super.setPos(Mth.floor(x) + 0.5, y, Mth.floor(z) + 0.5)
         } else super.setPos(x, y, z)
     }
@@ -879,7 +879,7 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
     }
     /** if on invalid ground plant should start to suffocate */
     fun onValidGround() : Boolean {
-        return (attachedEntity != null) || hasPumpkinArmor() || canSurviveOn(getBlockBelow()) || vehicle?.`is`(PazEntities.PLANT_POT_MINECART) == true
+        return (canSurviveOn(getBlockBelow()) && if (canBreatheUnderwater()) isInWater || onGround() else onGround()) || (attachedEntity != null) || hasPumpkinArmor() || vehicle?.`is`(PazEntities.PLANT_POT_MINECART) == true
     }
 
     fun sunIsVisible() : Boolean {
@@ -895,7 +895,7 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
     /** Sprout Squad: room for the whole plant at [pos] beyond the block it stands in (tall plants: the Needle Spruce). */
     open fun hasRoomAt(level: net.minecraft.world.level.LevelReader, pos: BlockPos): Boolean = true
     open fun canProduceSeeds(): Boolean = true
-    open fun clampToGrid() = onGround() && !canWalk() && !rolling && onValidGround() && !isOverlappingWithOther()
+    open fun clampToGrid() = !canWalk() && !rolling && onValidGround() && !isOverlappingWithOther()
     open fun cooldownFinished() {}
     open fun rollingFriction(): Float = 0.5f
     override fun shouldDiscardFriction(): Boolean {
