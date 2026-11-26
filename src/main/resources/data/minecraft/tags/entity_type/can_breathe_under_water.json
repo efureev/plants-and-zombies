@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "sproutsquad:coffeebean",
+    "sproutsquad:squash",
+    "#sproutsquad:plantable_on_water"
+  ]
+}
