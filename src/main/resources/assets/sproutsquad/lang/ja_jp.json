@@ -283,7 +283,7 @@
   "item.minecraft.splash_potion.effect.electrified": "通電のスプラッシュポーション",
   "item.minecraft.lingering_potion.effect.electrified": "通電の残留ポーション",
 
-  "item.sproutsquad.browncoat_spawn_egg": "ゾンビのスポーンエッグ",
+  "item.sproutsquad.browncoat_spawn_egg": "ブラウンコートゾンビのスポーンエッグ",
   "item.sproutsquad.newspaper_zombie_spawn_egg": "新聞ゾンビのスポーンエッグ",
   "item.sproutsquad.digger_zombie_spawn_egg": "ディガーゾンビのスポーンエッグ",
   "item.sproutsquad.engineer_zombie_spawn_egg": "エンジニアゾンビのスポーンエッグ",
@@ -402,7 +402,7 @@
   "entity.sproutsquad.marigold.color.white": "白色のマリーゴールド",
   "entity.sproutsquad.marigold.color.rainbow": "虹色のマリーゴールド",
 
-  "entity.sproutsquad.browncoat": "ゾンビ",
+  "entity.sproutsquad.browncoat": "ブラウンコートゾンビ",
   "entity.sproutsquad.browncoat.variant.balloon": "風船ゾンビ",
   "entity.sproutsquad.browncoat.variant.snowcoat": "スノーコートゾンビ",
   "entity.sproutsquad.browncoat.variant.desert": "砂漠ゾンビ",

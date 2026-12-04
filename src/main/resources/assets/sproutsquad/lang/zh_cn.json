@@ -283,7 +283,7 @@
   "item.minecraft.splash_potion.effect.electrified": "喷溅型触电药水",
   "item.minecraft.lingering_potion.effect.electrified": "滞留型触电药水",
 
-  "item.sproutsquad.browncoat_spawn_egg": "僵尸刷怪蛋",
+  "item.sproutsquad.browncoat_spawn_egg": "普通僵尸刷怪蛋",
   "item.sproutsquad.newspaper_zombie_spawn_egg": "报纸僵尸刷怪蛋",
   "item.sproutsquad.digger_zombie_spawn_egg": "矿工僵尸刷怪蛋",
   "item.sproutsquad.engineer_zombie_spawn_egg": "工程师僵尸刷怪蛋",
@@ -402,7 +402,7 @@
   "entity.sproutsquad.marigold.color.white": "白色金盏花",
   "entity.sproutsquad.marigold.color.rainbow": "彩虹色金盏花",
 
-  "entity.sproutsquad.browncoat": "僵尸",
+  "entity.sproutsquad.browncoat": "普通僵尸",
   "entity.sproutsquad.browncoat.variant.balloon": "气球僵尸",
   "entity.sproutsquad.browncoat.variant.snowcoat": "雪衣僵尸",
   "entity.sproutsquad.browncoat.variant.desert": "沙漠僵尸",
