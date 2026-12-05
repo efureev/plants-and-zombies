@@ -172,7 +172,7 @@
   "component.sproutsquad.worn_body_blocker": "阻擋直接攻擊",
   "component.sproutsquad.letter.signed": "來自：%s",
   "component.sproutsquad.letter.item": "%s x%s",
-  "component.sproutsquad.reward_letter.brains": "腦子：%s-%s",
+  "component.sproutsquad.reward_letter.brains": "腦袋：%s-%s",
   "component.sproutsquad.door_shield": "%s",
 
   "item.sproutsquad.zombie_banner": "腦袋旗幟",
