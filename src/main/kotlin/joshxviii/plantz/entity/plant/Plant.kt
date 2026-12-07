@@ -923,7 +923,7 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
     }
 
     /** Safely get a block state by using [net.minecraft.world.level.chunk.ChunkSource]
-     * Prevents game from hanging when tring to process block states when saving */
+     * Prevents game from hanging when trying to process block states when saving */
     fun safeGetBlockState(pos: BlockPos): BlockState {
         val chunkX = SectionPos.blockToSectionCoord(pos.x)
         val chunkZ = SectionPos.blockToSectionCoord(pos.z)

@@ -104,6 +104,8 @@ class PazZombieGroupData(
 )
 
 interface ZombieRaider {
+    fun `plantz$getRaidPoints`(): Int
+    fun `plantz$setRaidPoints`(value: Int)
     fun `plantz$getIsFromRaid`(): Boolean
     fun `plantz$setIsFromRaid`(value: Boolean)
     fun `plantz$getAddsHealthToRaid`(): Boolean

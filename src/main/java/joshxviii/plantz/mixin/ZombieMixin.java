@@ -55,6 +55,16 @@ public class ZombieMixin implements ZombieRaider {
     }
 
     @Override
+    public void plantz$setRaidPoints(int value) {
+        ((Entity) (Object) this).getEntityData().set(RAID_POINTS, value);
+    }
+
+    @Override
+    public int plantz$getRaidPoints() {
+        return ((Entity) (Object) this).getEntityData().get(RAID_POINTS);
+    }
+
+    @Override
     public void plantz$setIsLeader(boolean value) {
         PazSyncedData.RAID_LEADER.set(((Entity) (Object) this), value);
     }
@@ -87,6 +97,7 @@ public class ZombieMixin implements ZombieRaider {
 
     @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
     private void saveCustomFlags(ValueOutput output, CallbackInfo ci) {
+        output.putInt("sproutsquad:raidPoints", this.plantz$getRaidPoints());
         output.putBoolean("sproutsquad:IsFromRaid", this.plantz$getIsFromRaid());
         output.putBoolean("sproutsquad:AddsHealthToRaid", this.plantz$getAddsHealthToRaid());
         output.putBoolean("sproutsquad:IsLeader", this.plantz$getIsLeader());
@@ -96,6 +107,7 @@ public class ZombieMixin implements ZombieRaider {
 
     @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
     private void loadCustomFlags(ValueInput input, CallbackInfo ci) {
+        this.plantz$setRaidPoints(input.getIntOr("sproutsquad:raidPoints", 0));
         this.plantz$setIsFromRaid(input.getBooleanOr("sproutsquad:IsFromRaid", false));
         this.plantz$setAddsHealthToRaid(input.getBooleanOr("sproutsquad:AddsHealthToRaid", true));
         this.plantz$setIsLeader(input.getBooleanOr("sproutsquad:IsLeader", false));
