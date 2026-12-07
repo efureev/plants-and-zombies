@@ -1,6 +1,7 @@
 package joshxviii.plantz
 
 import joshxviii.plantz.item.model.PlantIconItemModel
+import joshxviii.plantz.item.model.SeedPacketItemModel
 import joshxviii.plantz.model.BalloonModel
 import joshxviii.plantz.model.FlagBlockModel
 import joshxviii.plantz.model.GnomeArmorModel
