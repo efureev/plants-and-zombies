@@ -7,6 +7,7 @@ import joshxviii.plantz.PazPoiTypes.PLANTZ_FLAG
 import joshxviii.plantz.PazTags.BlockTags.PLANTABLE
 import joshxviii.plantz.ai.PlantState
 import joshxviii.plantz.ai.goal.SleepGoal
+import joshxviii.plantz.api.PlantAffinityManager
 import joshxviii.plantz.api.SeedMutationManager
 import joshxviii.plantz.block.entity.FlagBlockEntity
 import joshxviii.plantz.entity.Sun
@@ -78,6 +79,7 @@ import org.slf4j.LoggerFactory
 import java.util.*
 import kotlin.jvm.optionals.getOrElse
 import kotlin.jvm.optionals.getOrNull
+import kotlin.text.lowercase
 
 /**
  * Base class for all the other plant entities.
@@ -227,7 +229,36 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
 
     var tier: PlantTier
         get() = this.entityData.get(PLANT_TIER)
-        set(value) = this.entityData.set(PLANT_TIER, value)
+        set(value) {
+            this.entityData.set(PLANT_TIER, value)
+            applyAffinity(healToFull = true)
+        }
+
+    val affinity: PlantAffinity
+        get() = PlantAffinityManager.get(level().registryAccess(), type)
+
+    val actionSpeedScale: Double
+        get() = affinity.scaleAt(PlantAffinity.Stat.ACTION_SPEED, tier)
+
+    val specialityScale: Double
+        get() = affinity.scaleAt(PlantAffinity.Stat.SPECIALITY, tier)
+
+    fun tierUp(): Boolean {
+        if (tier.isMax) return false
+        tier = tier.next()
+        return true
+    }
+
+
+    fun applyAffinity(healToFull: Boolean = false) {
+        for (stat in PlantAffinity.Stat.entries) {
+            val instance = stat.attribute?.let { getAttribute(it) } ?: continue
+            val bonus = affinity.bonusAt(stat, tier)
+            if (bonus == 0.0) instance.removeModifier(stat.modifierId)
+            else instance.addOrUpdateTransientModifier(AttributeModifier(stat.modifierId, bonus, stat.operation))
+        }
+        health = if (healToFull) maxHealth else health.coerceAtMost(maxHealth)
+    }
 
     var classicMode: Boolean
         get() = this.entityData.get(CLASSIC_MODE)
@@ -391,8 +422,9 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
 
     override fun readAdditionalSaveData(input: ValueInput) {
         super.readAdditionalSaveData(input)
+        entityData.set(PLANT_TIER, PlantTier.fromOrdinal(input.getInt("tier").getOrElse { 0 }))
+        applyAffinity()
         classicMode = input.getBooleanOr("classic_mode", false)
-        tier = PlantTier.entries[input.getInt("tier").getOrElse { 0 }]
         receivedSun = input.getInt("sproutsquad:ReceivedSun").getOrElse { 0 }
         receivedWater = input.getInt("sproutsquad:ReceivedWater").getOrElse { 0 }
         seedGrowCooldown = input.getInt("sproutsquad:SeedGrowTime").getOrElse { 0 }

@@ -231,6 +231,7 @@
   "item.sproutsquad.plant_pot_helmet.description": "Equip plants while sneaking",
   "item.sproutsquad.seed_packet": "Empty Seed Packet",
   "item.sproutsquad.seed_packet.entity": "%s Seeds",
+  "item.sproutsquad.seed_packet.description": "%s %s",
   "item.sproutsquad.blueprint": "Machine Blueprint",
   "item.sproutsquad.blueprint.entity": "%s Blueprint",
 
@@ -528,6 +529,21 @@
   "gui.sproutsquad.almanac.tab.seed_packets": "Seed Packets",
   "gui.sproutsquad.almanac.tab.zombies": "Zombie Bestiary",
   "gui.sproutsquad.almanac.tab.info": "Information",
+  "gui.sproutsquad.almanac.affinity": "Affinity",
+  "gui.sproutsquad.almanac.affinity.stat": "%s: %s",
+
+  "sproutsquad.affinity.strength": "STR",
+  "sproutsquad.affinity.defense": "DEF",
+  "sproutsquad.affinity.health": "HP",
+  "sproutsquad.affinity.movement_speed": "SPD",
+  "sproutsquad.affinity.action_speed": "A.SPD",
+  "sproutsquad.affinity.speciality": "SP",
+
+  "sproutsquad.tier.tier_1": "Tier I",
+  "sproutsquad.tier.tier_2": "Tier II",
+  "sproutsquad.tier.tier_3": "Tier III",
+  "sproutsquad.tier.tier_4": "Tier IV",
+  "sproutsquad.tier.tier_5": "Tier V",
 
   "gui.sproutsquad.letter": "Letter",
   "gui.sproutsquad.letter.sign": "Sign",
