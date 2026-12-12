@@ -1,3 +1,9 @@
+# Sprout Squad — Unreleased
+Changes since Sprout Squad 0.2.7.
+
+### Fixes
+- The game no longer crashes when a new Garden Shack is generated. Its Mailbox threw an error as the structure was placed into a chunk still being generated, so exploring new land crashed the game as soon as it reached a shack, and the game then hung while saving the world. Shacks already in a world are unchanged.
+
 # Sprout Squad 0.2.7
 Changes since Sprout Squad 0.2.6.
 

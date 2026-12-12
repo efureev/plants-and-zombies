@@ -233,11 +233,14 @@ class MailboxBlockEntity(
     }
 
     fun updateMailboxState(newState: MailboxState) {
+        // Sprout Squad: a structure's mailbox in a chunk still being generated has no level, and the structure
+        // calls setChanged() on it (was level!!: crash); its block state comes from the template
+        val level = level ?: return
         val canUpdate = when (newState) {
             MailboxState.INACTIVE -> { ejectTimer <= 0 && inventory.isEmpty }
             else -> true
         }
-        if (canUpdate) level!!.setBlock(blockPos, blockState.setValue(STATE, newState), 3)
+        if (canUpdate) level.setBlock(blockPos, blockState.setValue(STATE, newState), 3)
     }
 
     override fun saveAdditional(output: ValueOutput) {
