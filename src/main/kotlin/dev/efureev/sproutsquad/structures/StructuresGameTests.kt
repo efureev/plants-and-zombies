@@ -3,6 +3,7 @@ package dev.efureev.sproutsquad.structures
 import com.google.gson.JsonElement
 import com.mojang.serialization.JsonOps
 import dev.efureev.sproutsquad.machines.PlayerMachines
+import joshxviii.plantz.PazBlocks
 import joshxviii.plantz.PazEntities
 import joshxviii.plantz.PazItems
 import joshxviii.plantz.PazMain
@@ -39,6 +40,7 @@ import net.minecraft.world.level.LightLayer
 import net.minecraft.world.level.biome.Biomes
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.Blocks
+import net.minecraft.world.level.block.entity.BlockEntity
 import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity
 import net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings
@@ -159,6 +161,48 @@ object StructuresGameTests {
             problems += shackProblems(helper, wood, box)
         }
         problems += registrationProblems(helper, "garden_shack", Biomes.PLAINS, tradeLevel = 1)
+        if (problems.isNotEmpty()) helper.fail(problems.joinToString("; "))
+        helper.succeed()
+    }
+
+    /**
+     * The Garden Shack's Mailbox in a chunk that is still being generated. There the structure is
+     * placed into a `WorldGenRegion`: the Mailbox's block entity is loaded from the template into a
+     * proto chunk and has no level, and `StructureTemplate.placeInWorld` then calls its `setChanged()`.
+     * That threw a NullPointerException and crashed the game whenever a new shack was generated;
+     * [gardenShack] places the template into the loaded world, where the block entity has a level.
+     * The Mailbox must take it and keep showing the letter it holds.
+     */
+    fun gardenShackMailboxInNewChunk(helper: GameTestHelper) {
+        val level = helper.level
+        val problems = mutableListOf<String>()
+        for (wood in GARDEN_SHACK_VARIANTS) {
+            val template = level.structureTemplateManager.get(id("garden_shack/$wood")).orElse(null)
+            if (template == null) {
+                problems += "no template garden_shack/$wood"
+                continue
+            }
+            val info = template.filterBlocks(BlockPos.ZERO, StructurePlaceSettings(), PazBlocks.MAILBOX).firstOrNull()
+            val nbt = info?.nbt
+            if (nbt == null) {
+                problems += "$wood: no mailbox with data in the template"
+                continue
+            }
+            // as WorldGenRegion.getBlockEntity makes it: loaded from the chunk's data, with no level
+            val mailbox = BlockEntity.loadStatic(info.pos, info.state, nbt, level.registryAccess()) as? MailboxBlockEntity
+            if (mailbox == null) {
+                problems += "$wood: the template's mailbox data makes no mailbox"
+                continue
+            }
+            try {
+                mailbox.setChanged()
+            } catch (e: RuntimeException) {
+                problems += "$wood: setChanged() in a new chunk threw $e"
+                continue
+            }
+            if (mailbox.isEmpty) problems += "$wood: the mailbox holds no letter"
+            if (mailbox.blockState.getValue(MailboxBlock.STATE) != MailboxState.HAS_MAIL) problems += "$wood: the mailbox shows no mail"
+        }
         if (problems.isNotEmpty()) helper.fail(problems.joinToString("; "))
         helper.succeed()
     }

@@ -136,3 +136,10 @@ Run the items whose trigger the change touches.
   real burst point (first block the projectile meets, with its own collision at that height), with the target moved by
   its lead; a rule of its own refuses shots that would hurt and passes ones that fall short. Test a target out of reach
   and a canopy by the target (`CornCannonGameTests.outOfReachNotFired`, `canopyBesideTarget`).
+- **A block entity in a structure template** (a mailbox, a container, anything with data in the `.nbt`): world generation
+  loads it into a chunk still being generated, where it has *no level*, and `StructureTemplate.placeInWorld` then calls
+  its `setChanged()`. Placing the template in a GameTest or with `/place` puts it into the loaded world, where it has a
+  level, so the bug hides there (the Garden Shack's Mailbox crashed every new shack). Code it reaches (`setChanged`,
+  `loadAdditional`) must not use `level!!`; test the generation path (`StructuresGameTests.gardenShackMailboxInNewChunk`),
+  and in the client generate the structure in fresh chunks: a copy of `verify` without `dimensions/minecraft/overworld/
+  {region,entities,poi}`, `cmd locate structure <id>`, then `tp` there in spectator mode (put the world back afterwards).
