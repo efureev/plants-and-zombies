@@ -24,10 +24,11 @@ object HangWatchdogGameTests {
     /** A clock, a stuck thread, a watchdog over it with the client's timings, and a folder for its files. */
     private class Rig {
         val now = AtomicLong()
+        val gc = AtomicLong()
         val release = CountDownLatch(1)
         val thread = Thread({ FakeRenderLoop.drawFrame(release) }, "Fake render thread").apply { isDaemon = true; start() }
         val dir: Path = Files.createTempDirectory("sproutsquad-hang-test")
-        val watchdog = HangWatchdog(thread, dir, stallNanos = 20 * SECOND, checkNanos = SECOND, clock = { now.get() })
+        val watchdog = HangWatchdog(thread, dir, stallNanos = 20 * SECOND, checkNanos = SECOND, clock = { now.get() }, gcNanos = { gc.get() })
 
         init {
             val deadline = System.nanoTime() + 2 * SECOND
@@ -113,5 +114,30 @@ object HangWatchdogGameTests {
         helper.assertTrue(files().isEmpty(), "the time asleep was counted as a stall")
         runTo(woke + 16)
         helper.assertTrue(files().size == 1, "a thread still stuck after waking up was not dumped: ${files()}")
+    }
+
+    /** A frame drawn after waking up, then a freeze: dumped 20 s after that frame, not an hour later. */
+    fun beatAfterWaking(helper: GameTestHelper) = Rig().use(helper) {
+        runTo(5)
+        now.addAndGet(3600 * SECOND)
+        watchdog.beat() // the first frame after waking comes before the watchdog's first check
+        val frame = now.get() / SECOND
+        watchdog.check()
+        runTo(frame + 18)
+        helper.assertTrue(files().isEmpty(), "a dump less than 20 s after the last frame")
+        runTo(frame + 21)
+        helper.assertTrue(files().size == 1, "no dump of a freeze that began after waking up: ${files()}")
+    }
+
+    /** Back-to-back garbage collections stop the watchdog too, but the game is frozen all that time: it counts. */
+    fun gcPausesCount(helper: GameTestHelper) = Rig().use(helper) {
+        runTo(5)
+        repeat(4) { // 12 s pauses, 11 s of them collecting
+            now.addAndGet(12 * SECOND)
+            gc.addAndGet(11 * SECOND)
+            watchdog.check()
+            if (now.get() < 20 * SECOND) helper.assertTrue(files().isEmpty(), "a dump before 20 s")
+        }
+        helper.assertTrue(files().size == 1, "a game frozen by garbage collection for 53 s was not dumped: ${files()}")
     }
 }
