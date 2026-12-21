@@ -40,7 +40,9 @@ so the client plays a script: `dev.efureev.sproutsquad.debug.client.Autopilot`.
 3. **Script** (a text file in the scratchpad), one step per line; a line starting with `#` is a comment (only
    whole lines: `#` inside a command is a tag):
    - `wait <ticks>` (20 a second), `cmd <command without slash>` (as the player, full permissions),
-     `hud on|off`, `shot <name>` → `run/screenshots/<name>.png`, `quit`.
+     `hud on|off`, `shot <name>` → `run/screenshots/<name>.png`, `freeze <seconds>` (holds the render thread, as a
+     frozen game: after 20 s the hang watchdog writes `run/logs/sproutsquad-hang-<time>.txt`; keep the log watchdog
+     above the freeze), `quit`.
    - The step after a `cmd` waits until the server has run it, but the result reaches the screen a few ticks
      later: put `wait 5` (or more) between a `cmd` and a `shot`. A `shot` itself waits for a frame drawn after the
      step before it (so `hud off` right before it is fine). Words are split on any whitespace.
