@@ -40,7 +40,9 @@ so the client plays a script: `dev.efureev.sproutsquad.debug.client.Autopilot`.
 3. **Script** (a text file in the scratchpad), one step per line; a line starting with `#` is a comment (only
    whole lines: `#` inside a command is a tag):
    - `wait <ticks>` (20 a second), `cmd <command without slash>` (as the player, full permissions),
-     `hud on|off`, `shot <name>` → `run/screenshots/<name>.png`, `quit`.
+     `hud on|off`, `shot <name>` → `run/screenshots/<name>.png`, `freeze <seconds>` (holds the render thread, as a
+     frozen game: after 20 s the hang watchdog writes `run/logs/sproutsquad-hang-<time>.txt`; keep the log watchdog
+     above the freeze), `quit`.
    - The step after a `cmd` waits until the server has run it, but the result reaches the screen a few ticks
      later: put `wait 5` (or more) between a `cmd` and a `shot`. A `shot` itself waits for a frame drawn after the
      step before it (so `hud off` right before it is fine). Words are split on any whitespace.
@@ -143,3 +145,9 @@ Run the items whose trigger the change touches.
   `loadAdditional`) must not use `level!!`; test the generation path (`StructuresGameTests.gardenShackMailboxInNewChunk`),
   and in the client generate the structure in fresh chunks: a copy of `verify` without `dimensions/minecraft/overworld/
   {region,entities,poi}`, `cmd locate structure <id>`, then `tp` there in spectator mode (put the world back afterwards).
+- **A watchdog or timer over game threads** (`HangWatchdog`): time the watcher itself missed (sleep, a stopped process)
+  may be forgiven only for events from before the gap and never past `now`, and garbage collection pauses are not
+  such time (they freeze the game too); the watcher must not log while it watches (the logger may be what hangs).
+  Check every claim about when the game draws or ticks in the 26.3 sources, not from memory (`Minecraft.disconnect`
+  keeps drawing frames while the world saves). Test with a made-up clock: a beat right after a long gap, back-to-back
+  GC pauses (`HangWatchdogGameTests`).

@@ -76,6 +76,7 @@
 | macOS: игра будто зависла, а в логе есть строки `ERROR` | NeoForge нашёл ошибку и пытался показать её в окне, которое на macOS не появляется. Прочитайте ошибку в конце `logs/latest.log` |
 | Вылет с упоминанием Sodium: `LevelExtractorMixin`, `extractVisibleBlockEntities` | Sodium 0.9.2 собран под более раннюю сборку NeoForge 26.3. Поставьте Sodium 0.9.3-beta.4 или новее |
 | `Mod 'sodium' is incompatible with 'iris'` | Sodium 0.9.3 требует Iris 1.11.8 или новее; пока для 26.3 его нет, уберите Iris из `mods` (игра пойдёт без шейдеров) |
+| Игра зависла посреди игры: картинка стоит и не отвечает | Через 20 секунд мод записывает в папку игры `logs/sproutsquad-hang-<дата>.txt`: что в этот момент делала каждая часть игры. Дождитесь файла (через 20 секунд в него добавится вторая запись), потом закройте игру принудительно. Откройте [issue](https://github.com/efureev/plants-and-zombies/issues) и приложите этот файл и `logs/latest.log`. Отключить: добавьте `-Dsproutsquad.hangWatchdog=false` в аргументы JVM |
 | Игра вылетает | Подробности — в `logs/latest.log` и `crash-reports/` в папке игры. Откройте [issue](https://github.com/efureev/plants-and-zombies/issues) и приложите лог |
 
 Что мод умеет, когда он уже в игре: [FEATURES](FEATURES.md).

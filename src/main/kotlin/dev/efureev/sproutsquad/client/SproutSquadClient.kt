@@ -22,6 +22,7 @@ import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent
 object SproutSquadClient {
     fun init(modBus: IEventBus) {
         Autopilot.init()
+        ClientHangWatchdog.init()
         modBus.addListener(EntityRenderersEvent.RegisterLayerDefinitions::class.java) { event ->
             event.registerLayerDefinition(PotlingModel.LAYER_LOCATION) { PotlingModel.createBodyLayer() }
             event.registerLayerDefinition(NeedleSpruceModel.LAYER_LOCATION) { NeedleSpruceModel.createBodyLayer() }

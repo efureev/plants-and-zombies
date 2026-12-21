@@ -182,6 +182,11 @@ object SquadGameTests {
         Test("structures_garden_shack", StructuresGameTests::gardenShack, structure = id("garden_shack/oak")),
         Test("structures_garden_shack_mailbox_in_new_chunk", StructuresGameTests::gardenShackMailboxInNewChunk),
         Test("structures_robo_junkyard", StructuresGameTests::roboJunkyard, maxTicks = 400, structure = id("robo_junkyard/yard")),
+        Test("hang_watchdog_dumps_stuck_thread", HangWatchdogGameTests::dumpsStuckThread),
+        Test("hang_watchdog_quiet_while_beating", HangWatchdogGameTests::quietWhileBeating),
+        Test("hang_watchdog_skips_suspension", HangWatchdogGameTests::skipsSuspension),
+        Test("hang_watchdog_beat_after_waking", HangWatchdogGameTests::beatAfterWaking),
+        Test("hang_watchdog_gc_pauses_count", HangWatchdogGameTests::gcPausesCount),
     )
 
     fun register(modBus: IEventBus) {

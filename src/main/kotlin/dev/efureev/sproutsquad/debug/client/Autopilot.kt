@@ -22,6 +22,7 @@ import java.util.concurrent.atomic.AtomicInteger
  *   waits until the server has run it, but what it changes reaches the screen a few ticks later (`wait 5` before a `shot`);
  * - `hud on|off` — show or hide the HUD (F1);
  * - `shot <name>` — save `screenshots/<name>.png` in the game directory, from a frame drawn after the steps before it;
+ * - `freeze <seconds>` — block the render thread that long, as a frozen game would (checks `ClientHangWatchdog`);
  * - `quit` — close the game, once the screenshots taken are saved.
  * The script starts once the player is in the world. While it runs, losing focus does not pause the game; the
  * setting is restored when the script ends.
@@ -158,11 +159,19 @@ object Autopilot {
                     PazMain.LOGGER.error("Autopilot: could not take '{}'", step, e)
                 }
             }
+            "freeze" -> arg.toLongOrNull()?.takeIf { it > 0 }?.let(::freezeRenderThread)
+                ?: PazMain.LOGGER.error("Autopilot: '{}' needs a number of seconds", step)
             "quit" -> {
                 restoreOptions(minecraft)
                 minecraft.stop()
             }
             else -> PazMain.LOGGER.error("Autopilot: unknown step '{}'", step)
         }
+    }
+
+    /** Named so that the hang watchdog's dump shows where the render thread is held. */
+    private fun freezeRenderThread(seconds: Long) {
+        Thread.sleep(seconds * 1000)
+        PazMain.LOGGER.info("Autopilot: freeze over")
     }
 }

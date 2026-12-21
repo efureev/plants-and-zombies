@@ -76,6 +76,7 @@ The server's options are in `config/sproutsquad/server.json` (described in [FEAT
 | macOS: the game seems frozen, but the log shows `ERROR` lines | NeoForge found a problem and tried to show it in a window that does not appear on macOS. Read the error at the end of `logs/latest.log` |
 | A crash naming Sodium: `LevelExtractorMixin`, `extractVisibleBlockEntities` | Sodium 0.9.2 was built for an older NeoForge 26.3 build. Install Sodium 0.9.3-beta.4 or newer |
 | `Mod 'sodium' is incompatible with 'iris'` | Sodium 0.9.3 needs Iris 1.11.8 or newer; until it is released for 26.3, take Iris out of `mods` (the game runs without shaders) |
+| The game freezes in the middle of play: the picture stops and does not react | After 20 seconds the mod writes `logs/sproutsquad-hang-<date>.txt` in the game folder: what every part of the game was doing at that moment. Wait until it appears (a second note is added 20 seconds later), then force-quit the game. Open an [issue](https://github.com/efureev/plants-and-zombies/issues) and attach the file and `logs/latest.log`. To turn this off, add `-Dsproutsquad.hangWatchdog=false` to the JVM arguments |
 | The game crashes | The details are in `logs/latest.log` and `crash-reports/` in the game folder. Open an [issue](https://github.com/efureev/plants-and-zombies/issues) and attach the log |
 
 What the mod lets you do once it is in the game: [FEATURES](FEATURES.md).

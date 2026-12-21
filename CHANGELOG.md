@@ -1,3 +1,9 @@
+# Sprout Squad — Unreleased
+Changes since Sprout Squad 0.2.8.
+
+### Additions
+- When the game freezes (no new picture for 20 seconds), the mod writes `logs/sproutsquad-hang-<date>.txt` in the game folder: what every part of the game was doing at that moment, and 20 seconds later a second note that tells a busy loop from waiting. Attach it to a bug report: it shows where the game is stuck. Time the computer was asleep does not count; `-Dsproutsquad.hangWatchdog=false` turns it off.
+
 # Sprout Squad 0.2.8
 Changes since Sprout Squad 0.2.7.
 
