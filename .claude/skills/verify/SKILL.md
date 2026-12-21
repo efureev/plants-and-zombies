@@ -145,3 +145,9 @@ Run the items whose trigger the change touches.
   `loadAdditional`) must not use `level!!`; test the generation path (`StructuresGameTests.gardenShackMailboxInNewChunk`),
   and in the client generate the structure in fresh chunks: a copy of `verify` without `dimensions/minecraft/overworld/
   {region,entities,poi}`, `cmd locate structure <id>`, then `tp` there in spectator mode (put the world back afterwards).
+- **A watchdog or timer over game threads** (`HangWatchdog`): time the watcher itself missed (sleep, a stopped process)
+  may be forgiven only for events from before the gap and never past `now`, and garbage collection pauses are not
+  such time (they freeze the game too); the watcher must not log while it watches (the logger may be what hangs).
+  Check every claim about when the game draws or ticks in the 26.3 sources, not from memory (`Minecraft.disconnect`
+  keeps drawing frames while the world saves). Test with a made-up clock: a beat right after a long gap, back-to-back
+  GC pauses (`HangWatchdogGameTests`).
