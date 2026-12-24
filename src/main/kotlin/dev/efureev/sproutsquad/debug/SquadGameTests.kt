@@ -4,6 +4,7 @@ import dev.efureev.sproutsquad.content.plant.DoubleSunflowerGameTests
 import dev.efureev.sproutsquad.content.plant.CornCannonGameTests
 import dev.efureev.sproutsquad.content.plant.NeedleSpruceGameTests
 import dev.efureev.sproutsquad.content.plant.PoppyRattleGameTests
+import dev.efureev.sproutsquad.content.plant.TorchwoodGameTests
 import dev.efureev.sproutsquad.fixes.F2GameTests
 import dev.efureev.sproutsquad.fixes.F2WorldGameTests
 import dev.efureev.sproutsquad.fixes.FighterGameTests
@@ -187,6 +188,17 @@ object SquadGameTests {
         Test("structures_garden_shack", StructuresGameTests::gardenShack, structure = id("garden_shack/oak")),
         Test("structures_garden_shack_mailbox_in_new_chunk", StructuresGameTests::gardenShackMailboxInNewChunk),
         Test("structures_robo_junkyard", StructuresGameTests::roboJunkyard, maxTicks = 400, structure = id("robo_junkyard/yard")),
+        Test("torchwood_stats", TorchwoodGameTests::stats, structure = id("gametest/lane")),
+        Test("torchwood_peashooter_behind_it", TorchwoodGameTests::peashooterBehindIt, maxTicks = 200, structure = id("gametest/lane")),
+        Test("torchwood_far_zombie", TorchwoodGameTests::farZombie, maxTicks = 200, structure = id("gametest/lane")),
+        Test("torchwood_far_zombie_midway", TorchwoodGameTests::farZombieMidway, maxTicks = 200, structure = id("gametest/lane")),
+        Test("torchwood_lit_pea_is_stronger", TorchwoodGameTests::litPeaIsStronger, structure = id("gametest/lane")),
+        Test("torchwood_zombie_at_it", TorchwoodGameTests::zombieAtTheTorchwood, structure = id("gametest/lane")),
+        Test("torchwood_zombie_before_it", TorchwoodGameTests::zombieBeforeTheTorchwood, structure = id("gametest/lane")),
+        Test("torchwood_ice_pea_thaws", TorchwoodGameTests::icePeaThaws, structure = id("gametest/lane")),
+        Test("torchwood_other_peas_pass", TorchwoodGameTests::otherPeasPass, structure = id("gametest/lane")),
+        Test("torchwood_out_in_water", TorchwoodGameTests::outInWater, structure = id("gametest/lane")),
+        Test("torchwood_under_low_ceiling", TorchwoodGameTests::underLowCeiling, structure = id("gametest/lane")),
         Test("raid_waits_with_nobody_near", RaidGameTests::waitsWithNobodyNear),
         Test("raid_tells_who_left", RaidGameTests::tellsWhoLeftWhereTheFlagIs),
         Test("raid_tells_who_comes_back_far_away", RaidGameTests::tellsWhoComesBackFarAway),

@@ -28,4 +28,5 @@ A Peashooter from snowy lands whose frozen peas slow enemies down.
 ## Interactions
 
 - A wild one is tamed by feeding it sun: about 24% chance per sun.
+- An ice pea thaws in a [Torchwood](torchwood.md)'s fire and becomes an ordinary one.
 - Other pea plants: [Peashooter](peashooter.md), [Repeater](repeater.md), [Fire Peashooter](fire_peashooter.md), [Electric Peashooter](electric_peashooter.md).

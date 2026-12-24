@@ -114,7 +114,7 @@ object UpstreamPortGameTests {
 
     /** Every plant of the fork has growth of its own, not the original's placeholder, and is in the Almanac. */
     fun ownPlantsHaveAffinity(helper: GameTestHelper) {
-        val plants = listOf(SquadEntities.POTLING, SquadEntities.NEEDLE_SPRUCE, SquadEntities.POPPY_RATTLE, SquadEntities.DOUBLE_SUNFLOWER, SquadEntities.CORN_CANNON).map { it.get() }
+        val plants = SquadEntities.plants.map { it.type.get() }
         val registry = helper.level.registryAccess().lookupOrThrow(joshxviii.plantz.PazRegistries.PLANT_AFFINITY)
         val problems = plants.flatMap { type ->
             val key = EntityType.getKey(type)

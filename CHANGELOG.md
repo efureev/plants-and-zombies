@@ -12,6 +12,7 @@ Changes since Sprout Squad 0.2.10. Brings over everything new in the original mo
 - New looks: Mummy Imp and Explorer Zombie in deserts, Disco Ball Imp in Disco of the Undead. A crackling Browncoat turns into a Super Brainz when you come close.
 - Electric Slide roams common biomes in thunderstorms, and spins to strike everyone around it.
 - Marigolds come in 16 colors from boss bonuses, and their seed packets keep the color.
+- Torchwood, a new plant: a burning stump. Peas flying through its fire come out as fire peas and hit 1.5 times as hard; ice peas thaw. Crafted from a torch, any log and 7 sun.
 - Leaving a running raid shows the coordinates of its flag in the chat, so you can find the way back.
 - The Gardening Glove puts plants into a Minecart with Plant Pot.
 - A client option for the volume slider raid music follows. Many new sounds, animations and translations.

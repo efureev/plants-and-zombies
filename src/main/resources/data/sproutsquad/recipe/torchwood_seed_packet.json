@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    "STS",
+    "SLS"
+  ],
+  "key": {
+    "S": "sproutsquad:sun",
+    "T": "minecraft:torch",
+    "L": "#minecraft:logs"
+  },
+  "result": {
+    "count": 1,
+    "id": "sproutsquad:seed_packet",
+    "components": {
+      "minecraft:entity_data": {
+        "id": "sproutsquad:torchwood"
+      }
+    }
+  }
+}
