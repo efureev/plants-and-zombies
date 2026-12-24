@@ -1,5 +1,6 @@
 package dev.efureev.sproutsquad.debug
 
+import dev.efureev.sproutsquad.content.item.GiftBoxGameTests
 import dev.efureev.sproutsquad.content.plant.DoubleSunflowerGameTests
 import dev.efureev.sproutsquad.content.plant.CornCannonGameTests
 import dev.efureev.sproutsquad.content.plant.NeedleSpruceGameTests
@@ -265,6 +266,12 @@ object SquadGameTests {
         Test("christmas_presents", ChristmasZombieGameTests::presents),
         Test("christmas_winter_wave", ChristmasZombieGameTests::winterWave),
         Test("christmas_look_is_saved", ChristmasZombieGameTests::lookIsSaved),
+        Test("gift_opens_one_at_a_time", GiftBoxGameTests::opensOneAtATime),
+        Test("gift_last_one_keeps_its_contents", GiftBoxGameTests::lastOneKeepsItsContents),
+        Test("gift_full_inventory_loses_nothing", GiftBoxGameTests::fullInventoryLosesNothing),
+        Test("gift_holds_what_it_promises", GiftBoxGameTests::holdsWhatItPromises),
+        Test("gift_from_christmas_zombies", GiftBoxGameTests::fromChristmasZombies),
+        Test("gift_is_complete", GiftBoxGameTests::isComplete),
         Test("hint_price_is_red_when_sun_is_short", HintsGameTests::priceIsRedWhenSunIsShort, structure = id("gametest/lane")),
         Test("hint_tooltip_price_is_red_when_sun_is_short", HintsGameTests::tooltipPriceIsRedWhenSunIsShort),
         Test("hint_ally_mark_follows_hypnosis", HintsGameTests::allyMarkFollowsHypnosis, maxTicks = 100),

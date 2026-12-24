@@ -1,3 +1,9 @@
+# Sprout Squad 0.3.1
+Changes since Sprout Squad 0.3.0.
+
+### Additions
+- Gift Box: use it to open it and get a treat and a present, such as sun, snowballs, fireworks, balloons, a garden gnome or seeds. Every second Christmas Zombie drops one, and the Winter Wonderland treasure may hold some all year round.
+
 # Sprout Squad 0.3.0
 Changes since Sprout Squad 0.2.10. Brings over everything new in the original mod, Plants & Zombies, up to 8 December 2026.
 

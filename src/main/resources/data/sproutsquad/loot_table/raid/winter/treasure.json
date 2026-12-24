@@ -99,6 +99,21 @@
               }
             }
           ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "sproutsquad:gift_box",
+          "weight": 10,
+          "modifier": [
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
         }
       ]
     }

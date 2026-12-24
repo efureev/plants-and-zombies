@@ -64,12 +64,12 @@ Costs are defaults (server option `sunCosts`). Plant names link to their cards.
 | <img src="../images/characters/sunshroom.png" alt="" width="112"> | [Sun-shroom](characters/sunshroom.md) | 6 | Mushroom that makes sun | Lush caves, dark forests, warped and crimson forests, mushroom fields; rarely plains |
 | <img src="../images/characters/peashooter.png" alt="" width="112"> | [Peashooter](characters/peashooter.md) | 5 | Shoots peas | Plains, flower forests, oak forests; Browncoat drop (1%) |
 | <img src="../images/characters/repeater.png" alt="" width="112"> | [Repeater](characters/repeater.md) | 7 | Shoots two peas | Peashooter seed mutation; early raid rewards |
-| <img src="../images/characters/ice_peashooter.png" alt="" width="112"> | [Snow Pea](characters/ice_peashooter.md) | 7 | Ice peas that Chill | Snowy and icy biomes; Zombie Yeti drop (6%); Winter Wonderland rewards |
+| <img src="../images/characters/ice_peashooter.png" alt="" width="112"> | [Snow Pea](characters/ice_peashooter.md) | 7 | Ice peas that Chill | Snowy and icy biomes; Zombie Yeti drop (6%); Winter Wonderland rewards; Gift Boxes |
 | <img src="../images/characters/fire_peashooter.png" alt="" width="112"> | [Fire Peashooter](characters/fire_peashooter.md) | 7 | Fire peas | Crimson Forest; Peashooter mutation there |
 | <img src="../images/characters/electric_peashooter.png" alt="" width="112"> | [Electric Peashooter](characters/electric_peashooter.md) | 8 | Electric peas (Electrified) | A Peashooter struck by lightning turns into one; mutation during thunderstorms; League of Awesome rewards |
-| <img src="../images/characters/torchwood.png" alt="" width="112"> | [Torchwood](characters/torchwood.md) | 9 | Peas flying through its fire become fire peas with 1.5 times the damage; ice peas thaw; 30 health | Crafting: torch, any log, 7 sun |
+| <img src="../images/characters/torchwood.png" alt="" width="112"> | [Torchwood](characters/torchwood.md) | 9 | Peas flying through its fire become fire peas with 1.5 times the damage; ice peas thaw; 30 health | Crafting: torch, any log, 7 sun; Gift Boxes |
 | <img src="../images/characters/cactus.png" alt="" width="112"> | [Cactus](characters/cactus.md) | 6 | Shoots needles | Deserts, badlands |
-| <img src="../images/characters/needle_spruce.png" alt="" width="112"> | [Needle Spruce](characters/needle_spruce.md) | 7 | Fires three needles at once; 40 health, 20-block range | Snowy slopes, groves; crafting: spruce sapling, 7 sun |
+| <img src="../images/characters/needle_spruce.png" alt="" width="112"> | [Needle Spruce](characters/needle_spruce.md) | 7 | Fires three needles at once; 40 health, 20-block range | Snowy slopes, groves; crafting: spruce sapling, 7 sun; Gift Boxes |
 | <img src="../images/characters/corn_cannon.png" alt="" width="112"> | [Corn Cannon](characters/corn_cannon.md) | 14 | Launches its cob like a rocket: a blast of 8 damage that spares players, pets and plants; 90 health, 5 to 40 blocks | Crafting: Kernel Pult seed packet, 8 sun |
 | <img src="../images/characters/cabbagepult.png" alt="" width="112"> | [Cabbage-pult](characters/cabbagepult.md) | 5 | Lobs cabbages over obstacles | Plains, forests; village chests |
 | <img src="../images/characters/kernelpult.png" alt="" width="112"> | [Kernel-pult](characters/kernelpult.md) | 6 | Lobs kernels, every fourth shot or so is butter (Buttered) | Plains, savannas; village chests |
@@ -241,7 +241,7 @@ Only in raids (or from spawn eggs):
 | <img src="../images/characters/browncoat_desert.png" alt="" width="112"> | Browncoat | Desert Zombie | deserts and badlands (75%) |
 | <img src="../images/characters/browncoat_buccaneer.png" alt="" width="112"> | Browncoat | Buccaneer | shipwrecks, beaches (60%), Pirate Invasion |
 | <img src="../images/characters/browncoat_vampire.png" alt="" width="112"> | Browncoat | Vampire Zombie | the Halloween season (8%), Zomboween |
-| <img src="../images/characters/browncoat_christmas.png" alt="" width="112"> | Browncoat | Christmas Zombie | the Christmas season (8%), also in Winter Wonderland; may drop cookies or sun |
+| <img src="../images/characters/browncoat_christmas.png" alt="" width="112"> | Browncoat | Christmas Zombie | the Christmas season (8%), also in Winter Wonderland; may drop a Gift Box, cookies or sun |
 | <img src="../images/characters/browncoat_balloon.png" alt="" width="112"> | Browncoat | Balloon Zombie | floats on balloons; drops balloons |
 | <img src="../images/characters/imp_yeti.png" alt="" width="112"> | Imp | Yeti Imp | snowy biomes, Winter Wonderland; its bite Chills |
 | <img src="../images/characters/imp_pirate.png" alt="" width="112"> | Imp | Pirate Imp | Pirate Invasion; arrives in an explosive barrel |
@@ -362,7 +362,7 @@ The Giga-Football Zombie, Electric Boogaloo and Robo-General are enlarged versio
 | Half-Time Showdown | Football Helmet, Explode-o-nut seeds, enchanted books | 1–3 |
 | Disco of the Undead | Party Hat, balloons, cake, Hypno-shroom seeds, Roller Skates; fireworks, a jukebox, the music disc | 3–10, and as many again |
 | Zomboween | Pumpkin and Grave Buster seeds, rarely Baron's Staff; jack o'lanterns, candles, pumpkin pie | 5–10 |
-| Winter Wonderland | Snow Pea, Ice-shroom and Winter Melon seeds, enchanted books; powder snow, blue ice, Frost Walker books | 2–5 |
+| Winter Wonderland | Snow Pea, Ice-shroom and Winter Melon seeds, enchanted books; Gift Boxes, powder snow, blue ice, Frost Walker books | 2–5 |
 | Pirate Invasion | Gold blocks, emeralds, TNT, enchanted books, Cherry Bomb seeds | 3–8 |
 | Robo Army | Brainz Alloy, Dye Blaster, a Solar Battery, Fire Peashooter seeds, enchanted books; Brainzium and blueprints of all four machines | 10–16 |
 | League of Awesome | Brainz Alloy, diamonds, Electric Peashooter and Lightning Reed seeds; Brainzium, balloons | 10–16 |
@@ -461,6 +461,11 @@ Potions are brewed from an Awkward Potion; gunpowder turns them into splash poti
 <p><img src="../images/items/taco.png" alt="Taco" title="Taco" width="112"></p>
 
 Taco: food (9 hunger). Recipe: bread, cooked beef, beetroot, carrot; there is a second recipe for farming mods. Boss bonuses give 12–24 at a time.
+
+<!-- pictures: gift_box -->
+<p><img src="../images/items/gift_box.png" alt="Gift Box" title="Gift Box" width="112"></p>
+
+Gift Box (Sprout Squad): use it to open it. Every gift holds a treat (cookies, pumpkin pie, a taco, a cake, rarely a golden apple) and a present: sun, snowballs, fireworks, balloons, a garden gnome, a Party Hat, seeds of the Needle Spruce, Snow Pea or Torchwood, rarely a music disc. What does not fit into the inventory falls at your feet. Every second Christmas Zombie defeated by a player or a plant drops one, and the Winter Wonderland treasure may hold 1–2 all year round. A gift can be attached to a letter.
 
 ### Mail
 

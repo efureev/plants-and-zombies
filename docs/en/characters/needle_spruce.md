@@ -17,7 +17,7 @@ A three-block mountain spruce with two eyes on its bottom tier and four sharp fa
 | Range | 20 blocks, needs line of sight |
 | At night | does not sleep |
 | Ground | like other plants, plus snow (not powder snow); does not freeze |
-| How to get | grows wild on snowy slopes and in groves; shapeless recipe: spruce sapling + 7 sun → Needle Spruce seed packet |
+| How to get | grows wild on snowy slopes and in groves; shapeless recipe: spruce sapling + 7 sun → Needle Spruce seed packet; may be in a Gift Box |
 
 ## Abilities
 
