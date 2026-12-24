@@ -2,10 +2,12 @@ package joshxviii.plantz.entity.plant
 
 import joshxviii.plantz.*
 import joshxviii.plantz.PazDataSerializers.DATA_PLANT_STATE
+import joshxviii.plantz.PazDataSerializers.DATA_PLANT_TIER
 import joshxviii.plantz.PazPoiTypes.PLANTZ_FLAG
 import joshxviii.plantz.PazTags.BlockTags.PLANTABLE
 import joshxviii.plantz.ai.PlantState
 import joshxviii.plantz.ai.goal.SleepGoal
+import joshxviii.plantz.api.PlantAffinityManager
 import joshxviii.plantz.api.SeedMutationManager
 import joshxviii.plantz.block.entity.FlagBlockEntity
 import joshxviii.plantz.entity.Sun
@@ -46,6 +48,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier
 import net.minecraft.world.entity.ai.attributes.Attributes
 import net.minecraft.world.entity.ai.control.BodyRotationControl
 import net.minecraft.world.entity.ai.control.LookControl
+import net.minecraft.world.entity.ai.goal.FloatGoal
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal
 import net.minecraft.world.entity.ai.goal.RandomStrollGoal
@@ -76,6 +79,7 @@ import org.slf4j.LoggerFactory
 import java.util.*
 import kotlin.jvm.optionals.getOrElse
 import kotlin.jvm.optionals.getOrNull
+import kotlin.text.lowercase
 
 /**
  * Base class for all the other plant entities.
@@ -83,8 +87,6 @@ import kotlin.jvm.optionals.getOrNull
  */
 abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(type, level) {
     companion object {
-        /** How long a worn plant waits for its wearer to show up before it drops (Sprout Squad). */
-        const val WEARER_MISSING_TICKS = 40
         val LOGGER: Logger = LoggerFactory.getLogger(Plant::class.java)
         private const val NUTRIENT_SUPPLY_MAX = 160  // ticks before suffocating when on invalid ground
 
@@ -136,6 +138,7 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
         }
 
         val PLANT_STATE: EntityDataAccessor<PlantState> = SynchedEntityData.defineId<PlantState>(Plant::class.java, DATA_PLANT_STATE)
+        val PLANT_TIER: EntityDataAccessor<PlantTier> = SynchedEntityData.defineId<PlantTier>(Plant::class.java, DATA_PLANT_TIER)
         val ATTACHED_PLAYER: EntityDataAccessor<Optional<EntityReference<LivingEntity>>> = SynchedEntityData.defineId(Plant::class.java, EntityDataSerializers.OPTIONAL_LIVING_ENTITY_REFERENCE)
         val COOLDOWN: EntityDataAccessor<Int> = SynchedEntityData.defineId<Int>(Plant::class.java, EntityDataSerializers.INT)
         val COFFEE_BUFF: EntityDataAccessor<Int> = SynchedEntityData.defineId<Int>(Plant::class.java, EntityDataSerializers.INT)
@@ -146,6 +149,7 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
         val SLEEPING: EntityDataAccessor<Boolean> = SynchedEntityData.defineId<Boolean>(Plant::class.java, EntityDataSerializers.BOOLEAN)
         val POWERED_UP: EntityDataAccessor<Boolean> = SynchedEntityData.defineId<Boolean>(Plant::class.java, EntityDataSerializers.BOOLEAN)
         val ROLLING: EntityDataAccessor<Boolean> = SynchedEntityData.defineId<Boolean>(Plant::class.java, EntityDataSerializers.BOOLEAN)
+        val CLASSIC_MODE: EntityDataAccessor<Boolean> = SynchedEntityData.defineId<Boolean>(Plant::class.java, EntityDataSerializers.BOOLEAN)
 
         private val LEGACY_ON_HEAD_SCALE: Identifier = pazResource("on_player_head_effects")
         val ROLLING_ID: Identifier = pazResource("rolling")
@@ -154,7 +158,7 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
         private val KNOCK_BACK_MODIFIER = AttributeModifier(ROLLING_ID, 99.0, AttributeModifier.Operation.ADD_VALUE)
         private val STEP_HEIGHT_MODIFIER = AttributeModifier(ROLLING_ID, 0.75, AttributeModifier.Operation.ADD_VALUE)
 
-        const val PLANT_DAMAGE = 1.0
+        const val PLANT_DAMAGE = 1.25
 
         data class PlantAttributes(
             val maxHealth: Double = 20.0,
@@ -221,6 +225,43 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
             this.entityData.set(PLANT_STATE, value)
         }
 
+    var tier: PlantTier
+        get() = this.entityData.get(PLANT_TIER)
+        set(value) {
+            this.entityData.set(PLANT_TIER, value)
+            applyAffinity(healToFull = true)
+        }
+
+    val affinity: PlantAffinity
+        get() = PlantAffinityManager.get(level().registryAccess(), type)
+
+    val actionSpeedScale: Double
+        get() = affinity.scaleAt(PlantAffinity.Stat.ACTION_SPEED, tier)
+
+    val specialityScale: Double
+        get() = affinity.scaleAt(PlantAffinity.Stat.SPECIALITY, tier)
+
+    fun tierUp(): Boolean {
+        if (tier.isMax) return false
+        tier = tier.next()
+        return true
+    }
+
+
+    fun applyAffinity(healToFull: Boolean = false) {
+        for (stat in PlantAffinity.Stat.entries) {
+            val instance = stat.attribute?.let { getAttribute(it) } ?: continue
+            val bonus = affinity.bonusAt(stat, tier)
+            if (bonus == 0.0) instance.removeModifier(stat.modifierId)
+            else instance.addOrUpdateTransientModifier(AttributeModifier(stat.modifierId, bonus, stat.operation))
+        }
+        health = if (healToFull) maxHealth else health.coerceAtMost(maxHealth)
+    }
+
+    var classicMode: Boolean
+        get() = this.entityData.get(CLASSIC_MODE)
+        set(value) = this.entityData.set(CLASSIC_MODE, value)
+
     var cooldown: Int
         get() = this.entityData.get(COOLDOWN)
         set(value) = this.entityData.set(COOLDOWN, value.coerceAtLeast(-1))
@@ -250,24 +291,30 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
 
     private var attachedPlayerReference: EntityReference<LivingEntity>?
         get() = this.entityData.get(ATTACHED_PLAYER).getOrNull()
-        set(value) = this.entityData.set(ATTACHED_PLAYER, Optional.ofNullable(value))
-
-    var attachedEntity: LivingEntity?
-        get() = EntityReference.getLivingEntity(attachedPlayerReference, this.level())
-        private set(value) {
-            val current = attachedEntity
-            if (value == null && current != null) removeOnHeadEffects()
-            else if (value != null && current == null) applyOnHeadEffects()
-            attachedPlayerReference = EntityReference.of(value)
+        set(value) {
+            this.entityData.set(ATTACHED_PLAYER, Optional.ofNullable(value))
+            if (value != null) applyOnHeadEffects() else removeOnHeadEffects()
         }
+
+    val attachedEntity: LivingEntity?
+        get() = EntityReference.getLivingEntity(attachedPlayerReference, this.level())?.takeIf { it.level() === this.level() }
+
+    fun isAttachedTo(entity: Entity): Boolean = attachedPlayerReference?.uuid == entity.uuid
+    fun isAttached(): Boolean = attachedPlayerReference != null
+
+    fun saveWithId(): CompoundTag {
+        ScopedCollector(this.problemPath(), LOGGER).use { reporter ->
+            val output = TagValueOutput.createWithContext(reporter, this.registryAccess())
+            this.saveWithoutId(output)
+            output.putString("id", this.encodeId ?: return CompoundTag())
+            return output.buildResult()
+        }
+    }
 
     fun applyOnHeadEffects() {
         getAttribute(Attributes.SCALE)?.removeModifier(LEGACY_ON_HEAD_SCALE)
         noPhysics = true
     }
-
-    /** Ticks the wearer of this plant has not been found (see [tick]). */
-    private var wearerMissingTicks = 0
 
     fun removeOnHeadEffects() {
         getAttribute(Attributes.SCALE)?.removeModifier(LEGACY_ON_HEAD_SCALE)
@@ -324,6 +371,7 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
     override fun defineSynchedData(entityData: SynchedEntityData.Builder) {
         super.defineSynchedData(entityData)
         entityData.define(PLANT_STATE, PlantState.IDLE)
+        entityData.define(PLANT_TIER, PlantTier.TIER_1)
         entityData.define(COOLDOWN, 0)
         entityData.define(RECEIVED_SUN, 0)
         entityData.define(RECEIVED_WATER, 0)
@@ -334,6 +382,7 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
         entityData.define(POWERED_UP, false)
         entityData.define(ATTACHED_PLAYER, Optional.empty())
         entityData.define(ROLLING, false)
+        entityData.define(CLASSIC_MODE, false)
     }
 
     override fun onSyncedDataUpdated(accessor: EntityDataAccessor<*>) {
@@ -353,6 +402,8 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
     }
 
     fun plantSaveData(output: ValueOutput) {
+        output.putBoolean("classic_mode", entityData.get(CLASSIC_MODE))
+        output.putInt("tier", tier.ordinal)
         output.putInt("sproutsquad:ReceivedSun", receivedSun)
         output.putInt("sproutsquad:ReceivedWater", receivedWater)
         output.putInt("sproutsquad:SeedGrowTime", seedGrowCooldown)
@@ -366,6 +417,12 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
 
     override fun readAdditionalSaveData(input: ValueInput) {
         super.readAdditionalSaveData(input)
+        entityData.set(PLANT_TIER, PlantTier.fromOrdinal(input.getInt("tier").getOrElse { 0 }))
+        applyAffinity()
+        // Sprout Squad: read again now that the tier has raised the maximum: vanilla cut it to the one of a plant without
+        // a tier, so a tiered plant lost health with every load
+        health = input.getFloatOr("Health", maxHealth)
+        classicMode = input.getBooleanOr("classic_mode", false)
         receivedSun = input.getInt("sproutsquad:ReceivedSun").getOrElse { 0 }
         receivedWater = input.getInt("sproutsquad:ReceivedWater").getOrElse { 0 }
         seedGrowCooldown = input.getInt("sproutsquad:SeedGrowTime").getOrElse { 0 }
@@ -390,9 +447,9 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
     override fun getHurtSound(source: DamageSource): SoundEvent? {
         if (source.`is`(PazDamageTypes.ZOMBIE_EAT)) return PazSounds.ZOMBIE_EATS
         if (canPumpkinProtect(source)) return null
-        return SoundEvents.ROOTED_DIRT_HIT// TODO make custom sounds
+        return PazSounds.PLANT_HURT
     }
-    override fun getDeathSound(): SoundEvent? = SoundEvents.ROOTED_DIRT_BREAK// TODO make custom sounds
+    override fun getDeathSound(): SoundEvent? = PazSounds.PLANT_HURT
     open fun getActionSound(): SoundEvent? = null// TODO make custom sounds
 
     override fun registerGoals() {
@@ -406,6 +463,7 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
         }
         if (canWalk()) {
             this.goalSelector.addGoal(4, RandomStrollGoal(this, 1.0))
+            this.goalSelector.addGoal(4, FloatGoal(this))
         }
         attackGoals()
     }
@@ -429,7 +487,7 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
     override fun canRide(vehicle: Entity): Boolean = false
     override fun isFood(itemStack: ItemStack): Boolean = false
     override fun getLeashOffset(): Vec3 = super.getLeashOffset()
-    override fun getPickResult(): ItemStack = SeedPacketItem.stackFor(this.type)
+    override fun getPickResult(): ItemStack = SeedPacketItem.stackFor(this.type, CompoundTag().also { saveRetainedData(it) })
     override fun wantsToAttack(target: LivingEntity, owner: LivingEntity): Boolean {
         return if (this.hasSameOwner(target)) false
         else (target !is Plant && super.wantsToAttack(target, owner))
@@ -438,7 +496,7 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
     override fun canAttack(target: LivingEntity): Boolean = super.canAttack(target) && !this.hasSameOwner(target)
         && !(target is Enemy && target.isHypnotized()) && !dev.efureev.sproutsquad.machines.PlayerMachines.isPlayerMachine(target)
     override fun canUsePortal(ignorePassenger: Boolean): Boolean = super.canUsePortal(ignorePassenger) && !isAttached()
-    fun isAttached(): Boolean = attachedEntity!=null
+    override fun shouldBeSaved(): Boolean = !isAttached() && super.shouldBeSaved()
 
     override fun hurtServer(level: ServerLevel, source: DamageSource, damage: Float): Boolean {
         if (source.`is`(PazTags.DamageTypes.IGNORED_BY_PLANTS)) return false
@@ -520,13 +578,13 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
     override fun isImmobile(): Boolean = state == PlantState.INIT || super.isImmobile()
 
     override fun travel(input: Vec3) {
-        if (clampToGrid() && onGround()) {
+        if (clampToGrid() && !isInWater) {
             if (tickCount%20 == 0) super.travel(input)
         } else super.travel(input)
     }
 
     override fun setPos(x: Double, y: Double, z: Double) {
-        if (clampToGrid() && !isPassenger && !isAttached() && onGround()) {
+        if (clampToGrid() && !isPassenger && !isAttached()) {
             super.setPos(Mth.floor(x) + 0.5, y, Mth.floor(z) + 0.5)
         } else super.setPos(x, y, z)
     }
@@ -552,29 +610,15 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
         return result
     }
 
-    // Sprout Squad: also while it waits for a missing wearer (see tick), so it does not fall away meanwhile
-    override fun getDefaultGravity(): Double = if (attachedPlayerReference != null) 0.0 else super.getDefaultGravity()
-    override fun doPush(entity: Entity) { if (!clampToGrid()) super.doPush(entity) }
+    override fun getDefaultGravity(): Double = if (isAttached()) 0.0 else super.getDefaultGravity()
+    override fun doPush(entity: Entity) { if ((canWalk() || isOverlappingWithOther()) && !isAttached()) super.doPush(entity) }
     override fun isAffectedByBlocks(): Boolean = if (isAttached()) !isRemoved else super.isAffectedByBlocks()
 
     override fun tick() {
         super.tick()
-        // Sprout Squad: a plant whose wearer is gone without taking it along (a portal, a conversion, a despawn) kept
-        // the on-head state: no collisions, but gravity again, so it fell through the world. After a short wait (the
-        // wearer may be in a chunk that is still loading) it drops as its seed packet, as when the helmet comes off.
-        if (!level().isClientSide && attachedPlayerReference != null && attachedEntity == null) {
-            if (++wearerMissingTicks >= WEARER_MISSING_TICKS) {
-                attachedPlayerReference = null
-                removeOnHeadEffects()
-                if (dropAsSeedPacketItem(force = true, dropPumpkin = true)) playSound(SoundEvents.ROOTED_DIRT_BREAK)
-                return
-            }
-        } else wearerMissingTicks = 0
-        attachedEntity?.positionPlant(this)
-        if (attachedEntity?.canWearPlant() == false) {
-            if(dropAsSeedPacketItem(force = true, dropPumpkin = true)) playSound(SoundEvents.ROOTED_DIRT_BREAK)
-        }
         val level = this.level()
+        if (level is ServerLevel && isAttached() && !tickAttachment(level)) return
+        attachedEntity?.positionPlant(this)
 
         if (level is ServerLevel) {
             // wild plants that were in unloaded chunks when a raid started get vanished once they load back in
@@ -590,7 +634,7 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
 
             if (cooldown > 0 && !isAsleep) cooldown--
             if (cooldown == 0) cooldownFinished()
-            if (!onValidGround() || isOverlappingWithOther(blockPosition())) {
+            if (!onValidGround() || isOverlappingWithOther()) {
                 if (--nutrientSupply <= 0) {
                     if (tickCount % 20 == 0) hurtServer(level, damageSources().dryOut(), 2.0f)
                 }
@@ -648,6 +692,9 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
         }
 
         if (rolling && !level().isClientSide) calculateRollFriction()
+
+        if(clampToGrid()) level().getEntitiesOfClass(Plant::class.java, AABB(blockPosition())) { it != this }
+            .forEach { push(it) }
     }
 
     /**
@@ -730,7 +777,7 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
     }
     fun removePumpkinArmor() {
         if (pumpkinArmor > 0) (level() as? ServerLevel)?.let{ level ->
-            val drop = SeedPacketItem.stackFor(PazEntities.PUMPKIN)
+            val drop = SeedPacketItem.stackFor(PazEntities.PUMPKIN, pumpkinTier()) // Sprout Squad: with its tier
             val itemEntity = ItemEntity(level, x, y + 0.5, z, drop)
             level.addFreshEntity(itemEntity)
         }
@@ -739,13 +786,18 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
         playSound(SoundEvents.PUMPKIN_CARVE, 0.5f, 1f)
     }
 
+    /** Sprout Squad: the tier of the Pumpkin worn as armour, as a seed packet holds it. */
+    private fun pumpkinTier(): CompoundTag = CompoundTag().apply {
+        pumpkinEntityData?.copyTagWithoutId()?.getInt("tier")?.ifPresent { if (it > 0) putInt("tier", it) }
+    }
+
     fun restorePumpkinFromArmor(asItem: Boolean = false) {
         val armor = pumpkinArmor
         val pumpkinData = pumpkinEntityData ?: return
         if (armor <= 0f) return
         val level = level() as? ServerLevel?: return
         if (asItem) {
-            val drop = SeedPacketItem.stackFor(pumpkinData.type()).also { pumpkinData.copyTagWithoutId().getString("CustomName").getOrNull()
+            val drop = SeedPacketItem.stackFor(pumpkinData.type(), pumpkinTier()).also { pumpkinData.copyTagWithoutId().getString("CustomName").getOrNull()
                 ?.let { name -> it.set(DataComponents.CUSTOM_NAME, Component.literal(name)) } }
             val itemEntity = ItemEntity(level, x, y + 0.5, z, drop)
             level.addFreshEntity(itemEntity)
@@ -857,7 +909,7 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
     }
     /** if on invalid ground plant should start to suffocate */
     fun onValidGround() : Boolean {
-        return (attachedEntity != null) || hasPumpkinArmor() || canSurviveOn(getBlockBelow()) || vehicle?.`is`(PazEntities.PLANT_POT_MINECART) == true
+        return canWalk() || (canSurviveOn(getBlockBelow()) && if (canBreatheUnderwater()) isInWater || onGround() else onGround()) || (attachedEntity != null) || hasPumpkinArmor() || vehicle?.`is`(PazEntities.PLANT_POT_MINECART) == true
     }
 
     fun sunIsVisible() : Boolean {
@@ -873,7 +925,7 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
     /** Sprout Squad: room for the whole plant at [pos] beyond the block it stands in (tall plants: the Needle Spruce). */
     open fun hasRoomAt(level: net.minecraft.world.level.LevelReader, pos: BlockPos): Boolean = true
     open fun canProduceSeeds(): Boolean = true
-    open fun clampToGrid() = !canWalk() && !rolling && onValidGround()
+    open fun clampToGrid() = !canWalk() && !rolling && onValidGround() && !isOverlappingWithOther()
     open fun cooldownFinished() {}
     open fun rollingFriction(): Float = 0.5f
     override fun shouldDiscardFriction(): Boolean {
@@ -899,7 +951,7 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
     }
 
     /** Safely get a block state by using [net.minecraft.world.level.chunk.ChunkSource]
-     * Prevents game from hanging when tring to process block states when saving */
+     * Prevents game from hanging when trying to process block states when saving */
     fun safeGetBlockState(pos: BlockPos): BlockState {
         val chunkX = SectionPos.blockToSectionCoord(pos.x)
         val chunkZ = SectionPos.blockToSectionCoord(pos.z)
@@ -926,15 +978,17 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
         return false
     }
 
-    // whether another plant is overlapping with this one
-    private fun isOverlappingWithOther(pos: BlockPos): Boolean {
-        val otherPlantsAtPos = level().getEntitiesOfClass(Plant::class.java, AABB(pos)) { it != this }
-        otherPlantsAtPos.forEach {
-            if (!it.isAlive || it.isDeadOrDying) return@forEach // Sprout Squad: was return false, which skipped the other plants
-            if(boundingBox.intersects(it.boundingBox)) return true
-        }
-        return false
+    // whether another plant is in the same block space as this one
+    fun isOverlappingWithOther(): Boolean {
+        if (canWalk() || rolling) return false
+        val otherPlantsAtPos = level().getEntitiesOfClass(Plant::class.java, AABB(blockPosition())) { it != this }
+        return otherPlantsAtPos.any { !(it.canWalk() || it.rolling) && it.isAlive && !it.isDeadOrDying && boundingBox.clampSize().intersects(it.boundingBox.clampSize()) }
     }
+
+    /** Sprout Squad: whether the block it stands in is taken up by another plant, whole boxes counted. */
+    fun isInsideAnother(): Boolean = !canWalk() && !rolling && level().getEntitiesOfClass(Plant::class.java, AABB(blockPosition())) {
+        it != this && !it.canWalk() && !it.rolling && it.isAlive && !it.isDeadOrDying
+    }.isNotEmpty()
 
     override fun finalizeSpawn(
         level: ServerLevelAccessor,
@@ -1042,38 +1096,67 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
     }
 
     fun attachToEntity(entity: LivingEntity): Boolean {
-        if (level().isClientSide) return false
-        if (entity.tryToSetPlantOnHead(wearerSnapshot())) {
-            (entity as PlantHeadAttachment).`plantz$setPlant`(this)
-            attachedEntity = entity
-            return true
-        }
-        return false
+        if (level().isClientSide || isRemoved || isAttached()) return false
+        if (entity.level() !== level() || !entity.canWearPlant() || PlantHeadAttachment.hasWornPlant(entity)) return false
+        stopRiding()
+        restoreAttachment(entity)
+        entity.positionPlant(this)
+        onAttachmentChanged()
+        return true
     }
 
-    /** The plant as its wearer saves it (`sproutsquad:AttachedPlant`), respawned with the player (ServerPlayerMixin). */
-    fun wearerSnapshot(): CompoundTag {
-        ScopedCollector(this.problemPath(), LOGGER).use { reporter ->
-            val output = TagValueOutput.createWithContext(reporter, this.registryAccess())
-            this.saveWithoutId(output)
-            output.putString("id", this.encodeId!!)
-            return output.buildResult()
-        }
+    fun restoreAttachment(wearer: LivingEntity) {
+        attachedPlayerReference = EntityReference.of(wearer)
+        PlantHeadAttachment.link(wearer, this)
     }
-
-    // Sprout Squad: a plant on a player's head lives in the player's data; saved in the chunk too, it came back twice
-    // after a crash (from the chunk and with the player)
-    override fun shouldBeSaved(): Boolean = super.shouldBeSaved() && attachedEntity !is Player
 
     fun detachFromEntity() {
-        if (attachedEntity!=null) {
-            (attachedEntity as PlantHeadAttachment).`plantz$setPlantData`(CompoundTag())
-            (attachedEntity as PlantHeadAttachment).`plantz$setPlant`(null)
-            attachedEntity = null
-            yRot = clampYRot(yRot)
-            yHeadRot = clampYRot(yHeadRot)
-            yBodyRot = clampYRot(yBodyRot)
+        if (level().isClientSide) return
+        val reference = attachedPlayerReference ?: return
+        EntityReference.getLivingEntity(reference, level())?.let { wearer ->
+            if ((wearer as PlantHeadAttachment).`plantz$getPlantPointer`() === this) PlantHeadAttachment.link(wearer, null)
         }
+        attachedPlayerReference = null
+        yRot = clampYRot(yRot, true)
+        yHeadRot = clampYRot(yHeadRot, true)
+        yBodyRot = clampYRot(yBodyRot, true)
+        onAttachmentChanged()
+    }
+
+    open fun onAttachmentChanged() {}
+
+    private fun tickAttachment(level: ServerLevel): Boolean {
+        val wearer = EntityReference.getLivingEntity(attachedPlayerReference, level)// searches all levels
+        if (wearer == null) {
+            remove(RemovalReason.UNLOADED_WITH_PLAYER)
+            return false
+        }
+        val worn = PlantHeadAttachment.wornPlant(wearer)
+        if (wearer.level() !== level) {
+            when {
+                worn === this -> PlantHeadAttachment.stash(wearer)
+                worn == null && !PlantHeadAttachment.hasWornPlant(wearer) -> {
+                    (wearer as PlantHeadAttachment).`plantz$setPendingPlant`(PlantHeadAttachment.serializePlant(this))
+                    remove(RemovalReason.UNLOADED_WITH_PLAYER)
+                }
+                else -> remove(RemovalReason.UNLOADED_WITH_PLAYER)// wearer already carries a copy of us
+            }
+            return false
+        }
+        when {
+            worn == null -> PlantHeadAttachment.link(wearer, this)
+            worn !== this -> {
+                attachedPlayerReference = null
+                dropAsSeedPacketItem(force = true, dropPumpkin = true)
+                return false
+            }
+        }
+        if (!wearer.canWearPlant()) {
+            detachFromEntity()
+            if (dropAsSeedPacketItem(force = true, dropPumpkin = true)) playSound(SoundEvents.ROOTED_DIRT_BREAK)
+            return false
+        }
+        return true
     }
 
     override fun shouldTryTeleportToOwner(): Boolean = false
@@ -1109,11 +1192,26 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
         return this.hasSameRootOwner(target)
     }
 
+    /**
+     * Write only the save data that should survive being dug up into a seed packet.
+     * Keys written here are loaded back into the plant when the packet is planted.
+     */
+    open fun saveRetainedData(tag: CompoundTag) {
+        if (tier.value > 0) tag.putInt("tier", tier.ordinal)
+    }
+
+    // Sprout Squad: only here; getDisplayName() added the tier once more ("Peashooter [Tier III] [Tier III]")
+    override fun getTypeName(): Component {
+        val name = super.getTypeName()
+        if (tier.value <= 0) return name
+        return Component.translatable("item.sproutsquad.seed_packet.description", name, tier.title)
+    }
+
     // Sprout Squad: open, a plant holding items drops them first (PoppyRattle)
     open fun dropAsSeedPacketItem(force: Boolean = false, dropPumpkin: Boolean = false): Boolean {
         val level = level() as? ServerLevel ?: return false
         if (force || customName!=null) {// Spawn a seed packet item containing this plant's data
-            val drop = SeedPacketItem.stackFor(this.type).also { if (customName!=null) it.set(DataComponents.CUSTOM_NAME, customName) }
+            val drop = SeedPacketItem.stackFor(this.type, CompoundTag().also { saveRetainedData(it) }).also { if (customName!=null) it.set(DataComponents.CUSTOM_NAME, customName) }
             val itemEntity = ItemEntity(level, x, y + 0.5, z, drop)
             level.addFreshEntity(itemEntity)
         }
@@ -1134,7 +1232,7 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
         if (level is ServerLevel) {
             level.sendParticles(
                 particle,
-                x, y + height + bbHeight/2, z,
+                x, y + height + bbHeight*0.5, z,
                 amount.random(),
                 horizontalSpreadScale/4, verticalSpreadScale/2, horizontalSpreadScale/4,
                 speed

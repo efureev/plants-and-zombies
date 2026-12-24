@@ -22,5 +22,5 @@ class Squash(type: EntityType<out Plant>, level: Level) : Plant(type, level) {
     override fun canLookAround(): Boolean = false
     override fun canSurviveOn(block: BlockState): Boolean = true
     // The plant state is synced, so client and server agree: no grid snapping during the attack (leap).
-    override fun clampToGrid(): Boolean = state != PlantState.ACTION && !getBlockBelow().getCollisionShape(level(), blockPosition().below()).isEmpty
+    override fun clampToGrid(): Boolean = state != PlantState.ACTION && super.clampToGrid()
 }

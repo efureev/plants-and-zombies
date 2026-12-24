@@ -6,9 +6,10 @@ import joshxviii.plantz.PazConfig
 import joshxviii.plantz.PazEntities
 import joshxviii.plantz.PazItems
 import joshxviii.plantz.block.entity.MailCollectionBoxEntity
-import joshxviii.plantz.block.entity.getMailboxMailQueue
+import joshxviii.plantz.api.getMailboxMailQueue
 import joshxviii.plantz.entity.plant.Citron
 import joshxviii.plantz.entity.plant.ExplosivePlant
+import joshxviii.plantz.entity.plant.MarigoldColor
 import joshxviii.plantz.entity.plant.PacketInteractionResult
 import joshxviii.plantz.entity.plant.Plant
 import joshxviii.plantz.entity.plant.processSeedPacketInteraction
@@ -29,7 +30,6 @@ import net.minecraft.world.entity.EquipmentSlot
 import net.minecraft.world.entity.ai.attributes.Attributes
 import net.minecraft.world.entity.monster.zombie.Zombie
 import net.minecraft.world.entity.player.Player
-import net.minecraft.world.item.DyeColor
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.minecraft.world.level.GameType
@@ -231,10 +231,10 @@ object OriginalGapsGameTests {
         player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack(Items.DYE.red(), 2))
         // a wild Marigold is not dyed (same ownership rules as the other plant interactions)
         player.interactOn(marigold, InteractionHand.MAIN_HAND, marigold.position())
-        helper.assertTrue(MarigoldColors.color(marigold) == null, "a wild Marigold was dyed")
+        helper.assertTrue(marigold.color == MarigoldColor.NONE, "a wild Marigold was dyed")
         marigold.tame(player)
         player.interactOn(marigold, InteractionHand.MAIN_HAND, marigold.position())
-        helper.assertTrue(MarigoldColors.color(marigold) == DyeColor.RED, "the Marigold is ${MarigoldColors.color(marigold)}, not red")
+        helper.assertTrue(marigold.color == MarigoldColor.RED, "the Marigold is ${marigold.color}, not red")
         helper.assertTrue(player.getItemInHand(InteractionHand.MAIN_HAND).count == 1, "the dye was not used up")
         marigold.discard()
         helper.succeed()

@@ -3,7 +3,6 @@
   "values": [
     "sproutsquad:plant_fume",
     "sproutsquad:toxic",
-    "#sproutsquad:is_electric",
     "#sproutsquad:is_energy"
   ]
 }

@@ -1,7 +1,6 @@
 package dev.efureev.sproutsquad.machines
 
 import dev.efureev.sproutsquad.registry.SquadAttachments
-import joshxviii.plantz.entity.blueprint_machines.LawnMower
 import joshxviii.plantz.entity.plant.Plant
 import joshxviii.plantz.entity.zombie.ZombieRobot
 import joshxviii.plantz.isHypnotized
@@ -10,9 +9,12 @@ import joshxviii.plantz.raid.setIgnoreFlag
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.NeutralMob
+import net.minecraft.world.entity.OwnableEntity
+import net.minecraft.world.entity.animal.golem.AbstractGolem
 import net.minecraft.world.entity.monster.Creeper
 import net.minecraft.world.entity.monster.Enemy
 import net.minecraft.world.entity.monster.zombie.Zombie
+import net.minecraft.world.entity.npc.villager.AbstractVillager
 import net.minecraft.world.entity.player.Player
 import net.neoforged.neoforge.common.NeoForge
 import net.neoforged.neoforge.common.Tags
@@ -66,25 +68,21 @@ object PlayerMachines {
     /** `canAttack` of a player's machine: replaces PazZombie's "zombies never attack zombies". */
     fun canBeAttackedByMachine(target: LivingEntity): Boolean = isEnemyOfPlayers(target) && target.canBeSeenAsEnemy()
 
+    /** Whom a mower that is pulled or powered never hits: players, villagers and golems, plants, pets, players' machines. */
+    fun isSafeFromMower(entity: LivingEntity): Boolean =
+        entity is Player || entity is AbstractVillager || entity is AbstractGolem || entity is Plant
+            || (entity is OwnableEntity && entity !is Enemy && entity.ownerReference != null) // an Engineer's bot has an owner too
+            || isPlayerMachine(entity) || entity.isHypnotized()
+
     fun isBoss(entity: LivingEntity): Boolean =
         entity.type.builtInRegistryHolder().`is`(Tags.EntityTypes.BOSSES) || (entity is Zombie && entity.isBoss())
 
     /** Called by `BlueprintItem` right before the built machine is added to the level. */
     fun onBuilt(entity: Entity, player: Player) {
-        when (entity) {
-            is ZombieRobot -> {
-                entity.setData(SquadAttachments.PLAYER_MACHINE, true)
-                entity.owner = player
-                entity.setIgnoreFlag(true)
-            }
-            // The blueprint turns every machine to face the player; the mower must face away
-            // from the player (handle towards them), the way it will drive.
-            is LawnMower -> {
-                val yaw = entity.yRot + 180f
-                entity.yRot = yaw
-                entity.yBodyRot = yaw
-                entity.yHeadRot = yaw
-            }
+        if (entity is ZombieRobot) {
+            entity.setData(SquadAttachments.PLAYER_MACHINE, true)
+            entity.owner = player
+            entity.setIgnoreFlag(true)
         }
     }
 

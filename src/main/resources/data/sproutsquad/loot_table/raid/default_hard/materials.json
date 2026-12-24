@@ -26,15 +26,15 @@
         },
         {
           "type": "minecraft:item",
-          "name": "sproutsquad:brainz_alloy",
-          "weight": 18,
+          "name": "sproutsquad:brain",
+          "weight": 4,
           "modifier": [
             {
               "type": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
-                "min": 3,
-                "max": 12
+                "min": 1,
+                "max": 2
               }
             }
           ]

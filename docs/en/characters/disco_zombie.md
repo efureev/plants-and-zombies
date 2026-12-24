@@ -18,7 +18,7 @@ A dancing zombie that calls a troupe of [Backup Dancers](backup_dancer.md) out o
 | Spawns | in the dark in `#sproutsquad:zombie/has_disco_zombie` (the [Browncoat](browncoat.md) biomes): weight 12, alone; in the Graveyard also by day; out of Gravestones (2 of 53 spawns) |
 | Raids | regular waves from wave 6; Disco of the Undead (waves 4–15) |
 | Leader / boss | no |
-| Drops | 4 %: [Hypno Shroom](hypnoshroom.md) seed packet, if killed by a player or a plant; the music disc "Grassy Groove" (`sproutsquad:music_disc_grassy_groove`) if killed by a Backup Dancer |
+| Drops | the music disc "Grassy Groove" (`sproutsquad:music_disc_grassy_groove`) if killed by a Backup Dancer |
 
 ## Abilities
 

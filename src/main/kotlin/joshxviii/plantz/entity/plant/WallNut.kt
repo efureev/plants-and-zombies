@@ -66,7 +66,6 @@ open class WallNut(type: EntityType<out Plant>, level: Level) : Plant(type, leve
 
     override fun attackedWithGlove(attacker: LivingEntity, item: ItemStack, hand: InteractionHand) {
         super.attackedWithGlove(attacker, item, hand)
-        if (hasPumpkinArmor()) return
         val direction = attacker.lookAngle.horizontal()
         roll(direction, power = 0.35f)
         GardeningGloveItem.hurtAndDropPlant(item, attacker, hand)
@@ -76,7 +75,7 @@ open class WallNut(type: EntityType<out Plant>, level: Level) : Plant(type, leve
         super.doPush(entity)
         if (rolling && entity is LivingEntity && entity !is Plant) {
             val level = level() as? ServerLevel?: return
-            val source = this.damageSources().source(PazDamageTypes.PLANT, this, if (PazConfig.PLAYER_CREDIT_FOR_PLANT_KILLS) this.rootOwner else this)
+            val source = this.damageSources().source(PazDamageTypes.WALLNUT_BOWLING, this, if (PazConfig.PLAYER_CREDIT_FOR_PLANT_KILLS) this.rootOwner else this)
             val damage = knownSpeed.length().toFloat() * 7f * PLANT_DAMAGE.toFloat()
             if (entity.hurtServer(level, source, damage)) {
                 val vector = entity.position().subtract(position()).normalize()
@@ -110,7 +109,5 @@ open class WallNut(type: EntityType<out Plant>, level: Level) : Plant(type, leve
         super.actuallyHurt(level, source, dmg)
     }
 
-    override fun canSurviveOn(block: BlockState): Boolean {
-        return true //super.canSurviveOn(block) || !block.getCollisionShape(level(), blockPosition().below()).isEmpty
-    }
+    override fun canSurviveOn(block: BlockState): Boolean = true
 }

@@ -30,7 +30,7 @@ enum class BossType(
     private val weightFn: (ZombieRaid, WaveType) -> Float,
     private val bossSpawns: (ZombieRaid, WaveType) -> List<BossEntry>,
 ): StringRepresentable {
-    //TODO: I would like to make this a data-driven system. Boss types should be defined as "sproutsquad/boss_type/[boss_name].json" files.
+    //TODO: I would like to make this a data-driven system. Boss types should be defined as "sproutsquad/zombie_raid/boss_type/[boss_name].json" files.
     // SpawnRequirements, Weights, BossEntries, and Boss Configurations should all be editable in the .json.
     // Parsing should be done in a new [PazAPI] class.
     GIGA_ALL_STAR(
@@ -53,7 +53,7 @@ enum class BossType(
         bossSpawns = { raid, wave ->
             mutableListOf<BossEntry>().let {
                 val waveCount = raid.currentWaveNumber()
-                val count = Mth.floor(waveCount/7.0).coerceAtLeast(1)
+                val count = Mth.floor(waveCount/6.0).coerceAtLeast(1)
                 for (i in 0 until count) it.add(BossEntry(PazEntities.BARON_VON_BATS))
                 it
             }
@@ -74,12 +74,12 @@ enum class BossType(
     ),
     GARGANTUAR(
         minWave = 9,
-        maxWave = 20,
+        maxWave = 30,
         weightFn = { _, wave -> if (wave == WaveType.DEFAULT || wave == WaveType.PIRATE_INVASION) 3f else 0f },
         bossSpawns = { raid, wave ->
             mutableListOf<BossEntry>().let {
                 val waveCount = raid.currentWaveNumber()
-                val count = Mth.floor(waveCount/7.0).coerceAtLeast(1)
+                val count = Mth.floor(waveCount/7.5).coerceAtLeast(1)
                 for (i in 0 until count) it.add(
                     BossEntry(PazEntities.GARGANTUAR,
                     { if (it is Gargantuar && wave == WaveType.PIRATE_INVASION) it.variant = GargantuarVariant.PIRATE }
@@ -90,12 +90,12 @@ enum class BossType(
     ),
     ROBO_GENERAL(
         minWave = 10,
-        maxWave = 20,
+        maxWave = 99,
         weightFn = { _, wave -> if (wave == WaveType.DEFAULT || wave == WaveType.ROBO_ARMY) 1f else 0f },
         bossSpawns = { raid, wave ->
             mutableListOf<BossEntry>().let {
                 val waveCount = raid.currentWaveNumber()
-                val count = Mth.floor(waveCount/7.0).coerceAtLeast(1)
+                val count = Mth.floor(waveCount/6.5).coerceAtLeast(1)
                 for (i in 0 until count) it.add(BossEntry(PazEntities.ROBO_ZOMBIE, ::bossify))
                 it
             }
@@ -103,7 +103,7 @@ enum class BossType(
     ),
     ZOMBOSS(
         minWave = 20,
-        maxWave = 20,
+        maxWave = 99,
         weightFn = { _, wave -> if (wave == WaveType.ZOMBOSS) 1f else 0f },
         bossSpawns = { raid, wave -> listOf() }
     );
@@ -132,12 +132,14 @@ enum class BossType(
         val BOSSIFY: Identifier = pazResource("bossify")
         private val BOSS_SCALE = AttributeModifier(BOSSIFY, 0.33, AttributeModifier.Operation.ADD_VALUE)
         private val BOSS_HEALTH = AttributeModifier(BOSSIFY, 2.25, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
-        private val BOSS_DAMAGE = AttributeModifier(BOSSIFY, 1.5, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)
+        private val BOSS_DAMAGE = AttributeModifier(BOSSIFY, 2.0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)
+        private val BOSS_STEP = AttributeModifier(BOSSIFY, 0.5, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)
 
         fun bossify(zombie: Zombie) {
             zombie.getAttribute(Attributes.SCALE)?.let { if (!it.hasModifier(BOSSIFY)) it.addPermanentModifier(BOSS_SCALE) }
             zombie.getAttribute(Attributes.MAX_HEALTH)?.let { if (!it.hasModifier(BOSSIFY)) it.addPermanentModifier(BOSS_HEALTH) }
             zombie.getAttribute(Attributes.ATTACK_DAMAGE)?.let { if (!it.hasModifier(BOSSIFY)) it.addPermanentModifier(BOSS_DAMAGE) }
+            zombie.getAttribute(Attributes.STEP_HEIGHT)?.let { if (!it.hasModifier(BOSSIFY)) it.addPermanentModifier(BOSS_STEP) }
             zombie.health = zombie.maxHealth
             if (zombie is ElectricSlide) {
                 zombie.variant = ElectricSlideVariant.BOOGALOO

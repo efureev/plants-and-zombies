@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "neoforge:ingredient_type": "neoforge:components",
+      "items": "sproutsquad:letter",
+      "components": {
+        "sproutsquad:letter_data": {}
+      }
+    }
+  ],
+  "result": {
+    "count": 3,
+    "id": "sproutsquad:newspaper"
+  }
+}

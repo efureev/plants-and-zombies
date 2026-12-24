@@ -8,13 +8,8 @@ import joshxviii.plantz.ai.control.PazMoveControl
 import joshxviii.plantz.ai.goal.FlyingPathfindingGoal
 import joshxviii.plantz.ai.pathfinding.PazFlyingPathNavigation
 import joshxviii.plantz.ai.pathfinding.PazGroundPathNavigation
-import joshxviii.plantz.raid.isActiveInRaid
-import joshxviii.plantz.raid.BossType
-import joshxviii.plantz.raid.PazZombieGroupData
+import joshxviii.plantz.raid.*
 import joshxviii.plantz.raid.ZombieRaid.Companion.RAID_DISTANCE
-import joshxviii.plantz.raid.ZombieRaider
-import joshxviii.plantz.raid.getZombieRaids
-import joshxviii.plantz.raid.setCountHealth
 import net.minecraft.core.BlockPos
 import net.minecraft.core.particles.BlockParticleOption
 import net.minecraft.core.particles.ParticleTypes
@@ -25,6 +20,7 @@ import net.minecraft.resources.Identifier
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.sounds.SoundEvent
 import net.minecraft.sounds.SoundEvents
+import net.minecraft.tags.EntityTypeTags
 import net.minecraft.tags.FluidTags
 import net.minecraft.util.Mth
 import net.minecraft.util.RandomSource
@@ -59,6 +55,7 @@ import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.LevelReader
 import net.minecraft.world.level.ServerLevelAccessor
+import net.minecraft.world.level.gamerules.GameRules
 import net.minecraft.world.level.material.Fluids
 import net.minecraft.world.level.storage.ValueInput
 import net.minecraft.world.level.storage.ValueOutput
@@ -174,6 +171,13 @@ abstract class PazZombie(type: EntityType<out PazZombie>, level: Level) : Zombie
             Objects.requireNonNull<AttributeInstance>(zombie.getAttribute(Attributes.SPAWN_REINFORCEMENTS_CHANCE)).removeModifier(LEADER_MODIFIER_ID)
         }
 
+        fun brainDropChance(zombie: LivingEntity, level: ServerLevel, source: DamageSource) {
+            if (!level.gameRules.get(GameRules.MOB_DROPS)) return
+            if (!zombie.`is`(EntityTypeTags.ZOMBIES) || zombie.`is`(PazTags.EntityTypes.CANNOT_DROP_BRAINS)) return
+            if (level.getRandom().nextFloat() < BRAIN_DROP_CHANCE && source.entity?.`is`(PazTags.EntityTypes.DROP_ZOMBIE_LOOT_WHEN_KILLED_BY) == true
+            ) zombie.spawnAtLocation(level, PazItems.BRAIN)
+        }
+
         // for group spawning and gravestone spawning
         val SPAWN_TABLE_WEIGHTS = mapOf(
             PazEntities.BROWN_COAT          to 40,
@@ -183,6 +187,7 @@ abstract class PazZombie(type: EntityType<out PazZombie>, level: Level) : Zombie
             PazEntities.ALL_STAR            to 1,
         )
 
+        private const val BRAIN_DROP_CHANCE = 0.015f
         const val ZOMBIE_SPEED = 0.23
         const val MAX_EQUIPPABLE_BALLOONS = 4
         val LEADER_MODIFIER_ID: Identifier = Identifier.withDefaultNamespace("leader_zombie_bonus")
@@ -227,6 +232,7 @@ abstract class PazZombie(type: EntityType<out PazZombie>, level: Level) : Zombie
 
         val ZOMBIE_STATE: EntityDataAccessor<ZombieState> = SynchedEntityData.defineId<ZombieState>(PazZombie::class.java, DATA_ZOMBIE_STATE)
         val FLYING: EntityDataAccessor<Boolean> = SynchedEntityData.defineId<Boolean>(PazZombie::class.java, EntityDataSerializers.BOOLEAN)
+        val CLASSIC_MODE: EntityDataAccessor<Boolean> = SynchedEntityData.defineId<Boolean>(PazZombie::class.java, EntityDataSerializers.BOOLEAN)
     }
 
     override fun getAmbientSound(): SoundEvent {
@@ -277,6 +283,10 @@ abstract class PazZombie(type: EntityType<out PazZombie>, level: Level) : Zombie
     var state: ZombieState
         get() = this.entityData.get(ZOMBIE_STATE)
         set(value) = this.entityData.set(ZOMBIE_STATE, value)
+
+    var classicMode: Boolean
+        get() = this.entityData.get(CLASSIC_MODE)
+        set(value) = this.entityData.set(CLASSIC_MODE, value)
 
     var isFlying: Boolean
         get() = this.entityData.get(FLYING)
@@ -526,6 +536,7 @@ abstract class PazZombie(type: EntityType<out PazZombie>, level: Level) : Zombie
 
     override fun defineSynchedData(entityData: SynchedEntityData.Builder) {
         super.defineSynchedData(entityData)
+        entityData.define(CLASSIC_MODE, false)
         entityData.define(ZOMBIE_STATE, ZombieState.IDLE)
         entityData.define(FLYING, false)
     }
@@ -534,6 +545,7 @@ abstract class PazZombie(type: EntityType<out PazZombie>, level: Level) : Zombie
         super.addAdditionalSaveData(output)
         output.putInt("sproutsquad:State", state.ordinal)
         output.putBoolean("sproutsquad:IsFlying", entityData.get(FLYING))
+        output.putBoolean("classic_mode", entityData.get(CLASSIC_MODE))
     }
 
     override fun readAdditionalSaveData(input: ValueInput) {
@@ -563,6 +575,7 @@ abstract class PazZombie(type: EntityType<out PazZombie>, level: Level) : Zombie
 
     override fun wantsToPickUp(level: ServerLevel, itemStack: ItemStack): Boolean {
         if (itemStack.`is`(PazBlocks.PLANTZ_FLAG_BLOCK.asItem())) return false
+        if (itemStack.`is`(PazItems.BRAIN)) return true
         return super.wantsToPickUp(level, itemStack)
     }
 
@@ -599,12 +612,15 @@ abstract class PazZombie(type: EntityType<out PazZombie>, level: Level) : Zombie
         spawnReason: EntitySpawnReason,
         groupData: SpawnGroupData?
     ): SpawnGroupData? {
+        val groupPaz = groupData as? PazZombieGroupData ?: PazZombieGroupData()
         val newData = PazZombieGroupData(
-            isRaider = (groupData as? PazZombieGroupData)?.isRaider ?: false,
-            isCountedTowardRaidHealth = (groupData as? PazZombieGroupData)?.isCountedTowardRaidHealth ?: false,
-            ignoreFlag = (groupData as? PazZombieGroupData)?.ignoreFlag ?: false,
+            isRaider = groupPaz.isRaider,
+            isBoss = groupPaz.isBoss,
+            isCountedTowardRaidHealth = groupPaz.isCountedTowardRaidHealth,
+            ignoreFlag = groupPaz.ignoreFlag,
             // Sprout Squad: isBaby was read before it is set, so no zombie ever spawned as a baby
-            isBaby = canSpawnAsBaby() && ((groupData as? ZombieGroupData)?.isBaby ?: Zombie.getSpawnAsBabyOdds(level.random))
+            babies = canSpawnAsBaby() && ((if (groupData is PazZombieGroupData) groupData.babies else (groupData as? ZombieGroupData)?.isBaby)
+                ?: Zombie.getSpawnAsBabyOdds(level.random))
         )
         if (newData.isRaider) {
             // Sprout Squad: the ServerLevel only for the raid. Everything else uses the given level, which is
@@ -613,7 +629,7 @@ abstract class PazZombie(type: EntityType<out PazZombie>, level: Level) : Zombie
             val serverLevel = level() as ServerLevel
             val raid = serverLevel.getZombieRaids().getNearbyRaid(blockPosition(), RAID_DISTANCE)
             this.setCountHealth(newData.isCountedTowardRaidHealth)
-            raid?.joinRaid(serverLevel, this)
+            raid?.joinRaid(serverLevel, this, true, joinAsBoss = newData.isBoss)
         }
         (this as? ZombieRaider)?.`plantz$setIgnoreFlag`(newData.ignoreFlag)
 

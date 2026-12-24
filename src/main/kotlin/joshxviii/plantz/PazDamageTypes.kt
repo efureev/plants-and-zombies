@@ -42,6 +42,10 @@ object PazDamageTypes {
     val ZAP = registerDamageType("electric_zap")
     @JvmField
     val ENERGY = registerDamageType("energy")
+    @JvmField
+    val MOWED = registerDamageType("mowed")
+    @JvmField
+    val WALLNUT_BOWLING = registerDamageType("wallnut_bowling")
 
     private fun registerDamageType(
         name: String

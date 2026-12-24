@@ -43,6 +43,11 @@ so the client plays a script: `dev.efureev.sproutsquad.debug.client.Autopilot`.
      `hud on|off`, `shot <name>` → `run/screenshots/<name>.png`, `freeze <seconds>` (holds the render thread, as a
      frozen game: after 20 s the hang watchdog writes `run/logs/sproutsquad-hang-<time>.txt`; keep the log watchdog
      above the freeze), `quit`.
+   - The player's hands: `hold <key>[+<key>…] <ticks>` presses and holds keys (`use`, `attack`, `forward`, `back`, `left`,
+     `right`, `jump`, `sneak`, `sprint`), e.g. `hold use+forward 60` to push a Lawn Mower; `click <x> <y> [left|right|double]
+     [shift]` clicks in the open screen, in GUI pixels **from the centre of the screen** (a menu's slot: its place in the menu
+     minus half of the menu's size, plus 8); `close` closes the screen. Aim first with `cmd tp @s <x> <y> <z> facing …`; what a
+     held key did shows in the world, so take a shot before and after.
    - The step after a `cmd` waits until the server has run it, but the result reaches the screen a few ticks
      later: put `wait 5` (or more) between a `cmd` and a `shot`. A `shot` itself waits for a frame drawn after the
      step before it (so `hud off` right before it is fine). Words are split on any whitespace.
@@ -61,6 +66,9 @@ so the client plays a script: `dev.efureev.sproutsquad.debug.client.Autopilot`.
      Citron, Super Brainz).
    - Behaviour (sun, attacks, sleeping): summon without NoAI; plants turn their heads at random, so take
      several shots. Night: `cmd time set 18000`, wait ~200 ticks.
+   - Raids need real ground: on a stage in the sky a raid is called off (no place for zombies). Go down
+     (`cmd tp @s 300 110 280`), `wait 200` for the land to load, put the Plantz Flag on the surface, then
+     `cmd pz raid start` and `cmd pz raid wave_start <wave_type> [boss_type]`.
    - Always end with `quit`.
 4. **Run** under a log watchdog (silence over 45 s → thread dump with `jcmd <pid> Thread.print`, then kill):
    ```bash
@@ -69,6 +77,7 @@ so the client plays a script: `dev.efureev.sproutsquad.debug.client.Autopilot`.
    The log shows every step (`Autopilot: …`) and every screen change (`Autopilot: screen …`). A screen that stays
    (`LoadingErrorScreen` with errors, `DisconnectedScreen` = no `verify` world) stops the script: read the log.
    Mod loading *warnings* (Kotlin for Forge's `logoFile`) are passed automatically.
+   With Jade: add `-Pjade` (works for `runServer` and `runClient`); look at a plant, the tooltip shows its tier.
 5. **Look** at every screenshot (downscale to ~1200 px wide to read it), crop and enlarge details. Show the
    owner the ones that matter, opened with `open <path>`.
 
@@ -169,3 +178,23 @@ Run the items whose trigger the change touches.
   under the log watchdog too, not only the client.
 - **An autopilot script that comes back to a far place**: `positioned over <heightmap>` fails while the place is not loaded,
   and the camera stays where it was. `tp` to plain coordinates first, wait, then use the heightmap.
+- **Anything a player carries that is an entity** (a worn plant, a passenger): it is saved with the player *before* the player
+  is removed, and `RemovalReason.UNLOADED_WITH_PLAYER` (leaving the game) has `shouldSave() == false`, as does a change of
+  dimension. "Not saved" does not mean "gone for good": drop things only when `shouldDestroy()`, or every logout makes a copy.
+  Test save + `remove(UNLOADED_WITH_PLAYER)` and look for items on the ground
+  (`UpstreamPortGameTests.wornPlantLeavesWithItsPlayer`).
+- **A stat raised by a modifier that is not saved** (a plant's tier): vanilla cuts the health to the unmodified maximum on
+  load. Apply the modifier in `readAdditionalSaveData`, then read `Health` again; test a hurt plant after a reload
+  (`tierSurvivesReload`).
+- **Saved lists that follow a registry or a tag** (the Almanac's packets): save by id, never by place in the list; a new entry
+  shifts everything else.
+- **A new plant**: it also needs `data/sproutsquad/plant_affinity/<id>.json` and an entry in
+  `tags/entity_type/almanac_entries.json` (`ownPlantsHaveAffinity`). Bonuses on small whole numbers are lost to rounding: one
+  sun plus 15% is still one sun.
+- **A name with a suffix** (tier, variant): `getDisplayName()` is built from `getTypeName()`; add the suffix in one of them
+  only, and check the Almanac, the name tag and Jade.
+- **After a merge from the original**: `git cherry-pick` says nothing about code it moved past; run the GameTests, then walk
+  what both sides changed in the client. `tools/upstream/rename_modid.py` also rewrites the string `"plantz:"` in
+  `StructuresGameTests.kt`, which must stay: put that file back.
+- **A GameTest that needs land far away**: load the chunks at once (`level.getChunk`), do not wait for background loading in
+  ticks: it takes as long as the machine is busy.

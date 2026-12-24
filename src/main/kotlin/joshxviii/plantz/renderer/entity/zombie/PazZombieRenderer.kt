@@ -2,6 +2,7 @@ package joshxviii.plantz.renderer.entity.zombie
 
 import com.mojang.blaze3d.vertex.PoseStack
 import joshxviii.plantz.PazConfig
+import joshxviii.plantz.PazEntities
 import joshxviii.plantz.ai.ZombieState
 import joshxviii.plantz.entity.zombie.*
 import joshxviii.plantz.model.zombies.PazZombieModel
@@ -31,15 +32,15 @@ import net.minecraft.world.phys.Vec3
 open class PazZombieRenderer(
     context: EntityRendererProvider.Context,
     val defaultModel: PazZombieModel<PazZombieRenderState> = PazZombieModel(null, context.bakeLayer(PazZombieModel.LAYER_LOCATION)),
-    val babyModel: PazZombieModel<PazZombieRenderState> = PazZombieModel(null, context.bakeLayer(ModelLayers.ZOMBIE_BABY)),
+    val babyModel: PazZombieModel<PazZombieRenderState>? = PazZombieModel(null, context.bakeLayer(ModelLayers.ZOMBIE_BABY)),
     armorSet: ArmorModelSet<ModelLayerLocation> = ModelLayers.ZOMBIE_ARMOR,
     babyArmorSet: ArmorModelSet<ModelLayerLocation> = ModelLayers.ZOMBIE_BABY_ARMOR
 ) : AbstractZombieRenderer<PazZombie, PazZombieRenderState, PazZombieModel<PazZombieRenderState>>(
     context,
     defaultModel,
-    babyModel,
+    babyModel?: defaultModel,
     ArmorModelSet.bake(armorSet, context.modelSet) { defaultModel.forArmor(it) },
-    ArmorModelSet.bake(babyArmorSet, context.modelSet) { babyModel.forArmor(it) }
+    ArmorModelSet.bake(babyArmorSet, context.modelSet) { babyModel?.forArmor(it) ?: defaultModel.forArmor(it) }
 ) {
 
     init {
@@ -78,6 +79,7 @@ open class PazZombieRenderer(
         state.headOnly = false
         state.zombieState = entity.state
         state.isFlying = entity.isFlying
+        if (entity.`is`(PazEntities.IMP)) state.isBaby = true
         state.emergeAnimationState.copyFrom(entity.emergeAnimation)
         state.retreatAnimationState.copyFrom(entity.retreatAnimation)
         state.floatAnimationState.copyFrom(entity.floatAnimation)
@@ -87,6 +89,7 @@ open class PazZombieRenderer(
         if (entity is GraveDigger) state.actionAnimationState.copyFrom(entity.digAnimation)
         if (entity is AllStar) state.actionAnimationState.copyFrom(entity.chargeAnimation)
         if (entity is ZombieYeti) state.actionAnimationState.copyFrom(entity.bashAnimation)
+        if (entity is ElectricSlide) state.actionAnimationState.copyFrom(entity.tornadoAnimation)
         if (entity is NewspaperZombie) state.isAngry = entity.isAngry()
         state.customName = entity.customName?.string ?: ""
         state.textureExtra = mutableListOf<String>().apply {
@@ -99,8 +102,9 @@ open class PazZombieRenderer(
                 is BrownCoat -> add(entity.variant.suffix)
                 is Imp -> {
                     add(entity.variant.suffix)
-                    if (entity.hasBarrel) add("barrel")
+                    if (entity.primed) add("primed")
                 }
+                is DiggerZombie -> add(entity.variant.suffix)
                 is AllStar -> add(entity.variant.suffix)
                 is RoboZombie -> add(entity.variant.suffix)
                 is SuperBrainz -> add(entity.variant.suffix)
@@ -193,8 +197,8 @@ open class PazZombieRenderState : ZombieRenderState() {
         val suffixes = mutableListOf<String>().apply {
             if (magicName!=null)      add(magicName)
             else {
-                textureExtra.forEach  { add(it) }
-                if (isBaby)           add("baby")
+                textureExtra.forEach    { add(it) }
+                if (isBaby && entityType != PazEntities.IMP)    add("baby")
             }
         }.filter { it.isNotEmpty() }.toMutableList()
         return suffixes

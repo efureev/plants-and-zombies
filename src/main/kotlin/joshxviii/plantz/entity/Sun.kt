@@ -110,7 +110,7 @@ class Sun(type: EntityType<out Sun>, level: Level) : Entity(type, level) {
     }
 
     fun unstuckIfPossible(maxDistance: Double) {
-        val center = position().add(0.0, bbHeight / 2.0, 0.0)
+        val center = position().add(0.0, bbHeight*0.5, 0.0)
         val allowedCenters = Shapes.create(AABB.ofSize(center, maxDistance, maxDistance, maxDistance))
         level()
             .findFreePosition(
@@ -121,7 +121,7 @@ class Sun(type: EntityType<out Sun>, level: Level) : Entity(type, level) {
                 bbHeight.toDouble(),
                 bbWidth.toDouble()
             )
-            .ifPresent(Consumer { pos: Vec3? -> setPos(pos!!.add(0.0, -bbHeight / 2.0, 0.0)) })
+            .ifPresent(Consumer { pos: Vec3? -> setPos(pos!!.add(0.0, -bbHeight*0.5, 0.0)) })
     }
 
     override fun defineSynchedData(entityData: SynchedEntityData.Builder) {
@@ -153,7 +153,7 @@ class Sun(type: EntityType<out Sun>, level: Level) : Entity(type, level) {
 
         if (followingEntity == null && colliding) {
             val nextColliding = !level().noCollision(boundingBox.move(deltaMovement))
-            if (nextColliding) moveTowardsClosestSpace(x, (boundingBox.minY + boundingBox.maxY) / 2.0, z)
+            if (nextColliding) moveTowardsClosestSpace(x, y+(bbHeight*0.5), z)
         }
 
         val fallSpeed = deltaMovement.y
@@ -258,9 +258,12 @@ class Sun(type: EntityType<out Sun>, level: Level) : Entity(type, level) {
     }
 
     private fun playPickupSound() {
-        playSound(SoundEvents.ITEM_PICKUP, 0.2F, ((random.nextFloat() - random.nextFloat()) * 0.7F + 1.0F) * 2.0F)
+        val pitch = ((random.nextFloat() - random.nextFloat()) * 0.7F + 1.0F) * 2.0F
+        playSound(PazSounds.SUN_PICKUP, 0.1F, pitch)
+        playSound(SoundEvents.ITEM_PICKUP, 0.2F, pitch)
     }
 
+    override fun maxUpStep(): Float = 1f
     override fun getBlockPosBelowThatAffectsMyMovement(): BlockPos = getOnPos(0.999999f)
 
     private fun canAbsorb(amount: Int): Boolean = !isRemoved && value + amount <= MAX_VALUE

@@ -12,7 +12,7 @@ A Peashooter from snowy lands whose frozen peas slow enemies down.
 | Health | 20 |
 | Sun cost | 7 |
 | Size | 0.6 × 1.0 blocks |
-| Attack | an ice pea about every 1.2 s, 1 damage + Chilled for 5 s |
+| Attack | an ice pea about every 1.2 s, 1.25 damage + Chilled for 5 s |
 | Range | 14 blocks, needs line of sight |
 | At night | stays awake |
 | Limit | 30 within 32 blocks |

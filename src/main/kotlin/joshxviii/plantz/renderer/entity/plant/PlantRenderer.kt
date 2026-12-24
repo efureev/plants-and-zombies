@@ -5,15 +5,15 @@ import com.mojang.math.Axis
 import joshxviii.plantz.PazConfig
 import joshxviii.plantz.ai.PlantState
 import joshxviii.plantz.entity.plant.*
+import joshxviii.plantz.model.plants.PlantModel
 import joshxviii.plantz.renderer.entity.plant.PlantRenderState.Companion.TEXTURE_PATH
 import joshxviii.plantz.renderer.PlantHeadAttachmentRenderLayer
 import joshxviii.plantz.renderer.getEmissiveTextureLocation
+import joshxviii.plantz.renderer.getLayerTextureLocation
 import joshxviii.plantz.renderer.getTextureLocation
 import joshxviii.plantz.renderer.validMagicName
 import net.minecraft.client.Minecraft
 import net.minecraft.client.model.EntityModel
-import net.minecraft.client.model.Model
-import net.minecraft.client.model.geom.ModelPart
 import net.minecraft.client.renderer.SubmitNodeCollector
 import net.minecraft.client.renderer.entity.EntityRendererProvider
 import net.minecraft.client.renderer.entity.MobRenderer
@@ -33,7 +33,6 @@ import net.minecraft.util.Mth
 import net.minecraft.world.entity.AnimationState
 import net.minecraft.world.phys.Vec3
 import org.joml.Quaternionf
-import kotlin.collections.listOf
 import kotlin.math.pow
 import kotlin.math.sqrt
 
@@ -48,6 +47,8 @@ open class PlantRenderer(
 ) {
 
     companion object {
+        private val rollDelta = Quaternionf()
+
         private fun updateClientRoll(entity: Plant, partialTick: Float) {
             if (Minecraft.getInstance().isPaused) return
             val tickScale = entity.level().tickRateManager().tickrate() / 20f
@@ -85,8 +86,8 @@ open class PlantRenderer(
             axisX /= axisLen
             axisZ /= axisLen
 
-            val delta = Quaternionf().fromAxisAngleRad(axisX, 0f, axisZ, angle)
-            delta.mul(entity.rollRotation, entity.rollRotation)
+            rollDelta.fromAxisAngleRad(axisX, 0f, axisZ, angle)
+            rollDelta.mul(entity.rollRotation, entity.rollRotation)
             entity.rollRotation.normalize()
         }
     }
@@ -103,7 +104,6 @@ open class PlantRenderer(
         collector: SubmitNodeCollector,
         camera: CameraRenderState
     ) {
-        // drawn by the wearer's PlantHeadAttachmentRenderLayer instead
         if (state.renderedByWearer) return
         // debug info text
         if (PazConfig.SHOW_DEBUG_INFO) collector.submitNameTag(
@@ -112,14 +112,14 @@ open class PlantRenderer(
             true, -1, camera
         )
 
-        model = if (state.isBaby && babyModel != null) babyModel else defaultModel
+        if (babyModel != null) model = if (state.isBaby) babyModel else defaultModel
         super.submit(state, poseStack, collector, camera)
     }
 
     override fun getFlipDegrees(): Float = 0f
 
     override fun getShadowRadius(state: PlantRenderState): Float {
-        return if (!state.embeddedOnWearer && state.rotations == Quaternionf()) super.getShadowRadius(state) * (0.9f) else 0f
+        return if (!state.embeddedOnWearer && state.hasIdentityRotation()) super.getShadowRadius(state) * (0.9f) else 0f
     }
 
     override fun scale(state: PlantRenderState, poseStack: PoseStack) {
@@ -135,6 +135,9 @@ open class PlantRenderer(
         poseStack.scale(deathScale, deathScale, deathScale)
     }
 
+    override fun getModelTint(state: PlantRenderState): Int =
+        if (state.silhouette) 0xFF000000.toInt() else super.getModelTint(state)
+
     override fun getWhiteOverlayProgress(state: PlantRenderState): Float {
         val step = state.swelling
         return if ((step * 10.0f).toInt() % 2 == 0) 0.0f else Mth.clamp(step, 0.5f, 1.0f)
@@ -146,13 +149,12 @@ open class PlantRenderer(
         super.extractRenderState(entity, state, partialTick)
         val attached = entity.attachedEntity
         state.renderedByWearer = attached != null && PlantHeadAttachmentRenderLayer.wearerRendersPlant(attached)
-        state.rotations = if (attached != null) {// plant pot helmet (unused rn)
+        state.rotations.identity()
+        if (attached != null) {
             val pitch = -Mth.lerp(partialTick, attached.xRotO, attached.xRot)
             val yaw = Mth.lerp(partialTick, attached.yRotO, attached.yRot)
-            Quaternionf()
-                .rotateY(Mth.DEG_TO_RAD * (180.0f - yaw))
-                .rotateX(Mth.DEG_TO_RAD * pitch)
-        } else Quaternionf()
+            state.rotations.rotateY(Mth.DEG_TO_RAD * (180.0f - yaw)).rotateX(Mth.DEG_TO_RAD * pitch)
+        }
         state.plantState = entity.state
         if (entity is ExplosivePlant) state.swelling = entity.getSwelling(partialTick)
         state.cooldown = entity.cooldown
@@ -183,29 +185,27 @@ open class PlantRenderer(
             }
         // Sprout Squad: a pose number our own plants' models read (the Poppy Rattle: packets under its lid)
         state.squadPose = (entity as? dev.efureev.sproutsquad.content.plant.SquadPlantLook)?.lookPose() ?: 0
-        state.textureExtra = mutableListOf<String>().apply {
-            when (entity) {
-                is WallNut -> add(when {
-                    state.damagedAmount >= 0.75f -> "damage_medium"
-                    state.damagedAmount >= 0.5f -> "damage_low"
-                    else -> ""
-                })
-                is KernelPult -> if (entity.hasButterShot) add("butter")
-                // Sprout Squad: dyed Marigolds (MarigoldColors); sleeping textures are named marigold_sleep_<colour>
-                is Marigold -> if (state.validMagicName(state.customName) == null) // a magic name ("Rainbow", "Flowey") wins over the dye
-                    dev.efureev.sproutsquad.fixes.MarigoldColors.color(entity)?.let { add(if (entity.isAsleep || entity.deathTime > 0) "sleep_${it.serializedName}" else it.serializedName) }
-                // Sprout Squad: our own plants name their texture variant (SquadPlantLook): the Needle Spruce's
-                // faces, the Poppy Rattle's night eyes
-                is dev.efureev.sproutsquad.content.plant.SquadPlantLook -> entity.lookSuffix(
-                    entity.actionAnimationState.takeIf { it.isStarted }?.getTimeInMillis(state.ageInTicks))?.let { add(it) }
-                else -> {}
-            }
+        state.textureExtra = when (entity) {
+            is WallNut -> listOf(when {
+                state.damagedAmount >= 0.75f -> "damage_medium"
+                state.damagedAmount >= 0.5f -> "damage_low"
+                else -> ""
+            })
+            is KernelPult -> if (entity.hasButterShot) listOf("butter") else emptyList()
+            // Sprout Squad: a magic name ("Rainbow", "Flowey") wins over the colour, and stands in its place: the sleeping
+            // textures are named marigold_<colour or name>_sleep
+            is Marigold -> listOfNotNull(state.validMagicName(state.customName) ?: entity.color.takeIf { it != MarigoldColor.getDefault() }?.serializedName)
+            // Sprout Squad: our own plants name their texture variant (SquadPlantLook): the Needle Spruce's
+            // faces, the Poppy Rattle's night eyes
+            is dev.efureev.sproutsquad.content.plant.SquadPlantLook -> listOfNotNull(entity.lookSuffix(
+                entity.actionAnimationState.takeIf { it.isStarted }?.getTimeInMillis(state.ageInTicks)))
+            else -> emptyList()
         }
         state.glowPercent = when (entity) {
             is Sunflower, is SunShroom -> {
                 // Sprout Squad: not while dying either: the renderer then draws the _sleep texture, and the glow
                 // lookup fell back to it, lighting up the whole plant
-                if (entity.isAsleep || entity.isGrowingSeeds || entity.deathTime > 0) 0f
+                if (entity.state != PlantState.COOLDOWN || entity.isAsleep || entity.isGrowingSeeds || entity.deathTime > 0) 0f
                 else 1f - ((state.cooldown).coerceIn(0, 100) / 100f)
             }
             is Marigold -> if (!entity.isGrowingSeeds) 0f else entity.receivedSun / entity.sunRequiredForSeeds().toFloat()
@@ -214,9 +214,11 @@ open class PlantRenderer(
             is dev.efureev.sproutsquad.content.plant.SquadPlantLook -> entity.lookGlow(state.cooldown) ?: 0f
             else -> 0f
         }
+        state.prepareTextures()
     }
 
-    override fun getTextureLocation(state: PlantRenderState): Identifier = state.texture()
+    override fun getTextureLocation(state: PlantRenderState): Identifier =
+        state.bodyTexture ?: state.getTextureLocation(TEXTURE_PATH, state.bodySuffixes)
 }
 
 class EmissivePlantLayer<M : EntityModel<PlantRenderState>>(
@@ -231,8 +233,9 @@ class EmissivePlantLayer<M : EntityModel<PlantRenderState>>(
         yRot: Float,
         xRot: Float
     ) {
-        val textureLocation = state.getEmissiveTextureLocation(TEXTURE_PATH, state.getSuffixes()) ?: return
-        submitNodeCollector.order(1).submitModel(this.parentModel, state, poseStack, RenderTypes.eyes(textureLocation), lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor);
+        if (state.silhouette) return
+        val textureLocation = state.emissiveTexture ?: return
+        submitNodeCollector.order(1).submitModel(this.parentModel, state, poseStack, RenderTypes.eyes(textureLocation), lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor)
     }
 
     override fun renderType(): RenderType = RenderTypes.lines()
@@ -249,12 +252,12 @@ class SunGlowLayer<M : EntityModel<PlantRenderState>>(
         yRot: Float,
         xRot: Float
     ) {
+        if (state.silhouette) return
         val alphaPercent = state.glowPercent
         if (alphaPercent <= 0f) return
+        val glowTexture = state.glowTexture ?: return
         val color = ARGB.color(Mth.floor(alphaPercent * 0xFF), 0xFFFFFF)
-
-        val glowTexture = state.getTextureLocation(TEXTURE_PATH, state.getSuffixes().apply { add("glow") })
-        submitNodeCollector.submitModel(this.parentModel, state, poseStack, RenderTypes.eyes(glowTexture), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, color, null, -1);
+        submitNodeCollector.submitModel(this.parentModel, state, poseStack, RenderTypes.eyes(glowTexture), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, color, null, -1)
     }
     override fun renderType(): RenderType = RenderTypes.lines()
 }
@@ -264,6 +267,9 @@ class PumpkinArmorLayer<M : EntityModel<PlantRenderState>>(
     val renderer: RenderLayerParent<PlantRenderState, M>,
     val pumpkinArmorRenderer: PumpkinRenderer = PumpkinRenderer(context)
 ): RenderLayer<PlantRenderState, M>(renderer) {
+    private val pumpkinState = PumpkinRenderState()
+    private val cameraState = CameraRenderState()
+
     override fun submit(
         poseStack: PoseStack,
         submitNodeCollector: SubmitNodeCollector,
@@ -272,22 +278,21 @@ class PumpkinArmorLayer<M : EntityModel<PlantRenderState>>(
         yRot: Float,
         xRot: Float
     ) {
-        if (state.pumpkinArmor <= 0) return
-
+        if (state.pumpkinArmor <= 0 || state.silhouette) return
         poseStack.pushPose()
+        val onHat = (parentModel as? PlantModel)?.applyLocatorHat(poseStack) ?: false
         poseStack.scale(-1.0f, -1.0f, 1.0f)
+        if (!onHat) poseStack.translate(0.0f, -1.503f, 0.0f)
         poseStack.rotate(Axis.YP.rotationDegrees(-180f))
-        poseStack.translate(0.0f, -1.503f, 0.0f)
 
-        val pumpkinState = PumpkinRenderState()
+        pumpkinState.helmetMode = onHat
         pumpkinState.lightCoords = state.lightCoords
         pumpkinState.ageInTicks = state.ageInTicks
         pumpkinState.isAsleep = state.isAsleep
-
         pumpkinState.sleepAnimationState.copyFrom(state.sleepAnimationState)
         pumpkinState.idleAnimationState.copyFrom(state.idleAnimationState)
-
-        pumpkinArmorRenderer.submit(pumpkinState, poseStack, submitNodeCollector, CameraRenderState())
+        pumpkinState.prepareTextures()
+        pumpkinArmorRenderer.submit(pumpkinState, poseStack, submitNodeCollector, cameraState)
         poseStack.popPose()
     }
 }
@@ -298,6 +303,7 @@ open class PlantRenderState : LivingEntityRenderState() {
     }
 
     var pumpkinArmor: Float = 0f
+    var silhouette: Boolean = false
     var renderedByWearer: Boolean = false
     var embeddedOnWearer: Boolean = false
     var rotations: Quaternionf = Quaternionf()
@@ -307,7 +313,7 @@ open class PlantRenderState : LivingEntityRenderState() {
     var damagedAmount: Float = 0.0f
     var isAsleep: Boolean = false
     var customName: String = ""
-    var textureExtra: List<String> = listOf()
+    var textureExtra: List<String> = emptyList()
     /** Sprout Squad: an extra pose value for our own plants' models (PlantRenderer.extractRenderState). */
     var squadPose: Int = 0
     var glowPercent: Float = 0f
@@ -323,16 +329,33 @@ open class PlantRenderState : LivingEntityRenderState() {
     val sleepAnimationState: AnimationState = AnimationState()
     val bounceAnimationState: AnimationState = AnimationState()
 
-    fun getSuffixes(): MutableList<String> {
-        val magicName = this.validMagicName(customName)
-        val suffixes = mutableListOf<String>().apply {
-            textureExtra.forEach                { add(it) }
-            if (isBaby)                         add("baby")
-            if (isAsleep || deathTime > 0)      add("sleep")
-            if (magicName!=null)                add(magicName)
-        }.filter { it.isNotEmpty() }.toMutableList()
-        return suffixes
-    }
+    var bodySuffixes: List<String> = emptyList()
+        private set
+    var bodyTexture: Identifier? = null
+        private set
+    var emissiveTexture: Identifier? = null
+        private set
+    var glowTexture: Identifier? = null
+        private set
 
-    fun texture(): Identifier = getTextureLocation(TEXTURE_PATH, getSuffixes())
+    fun hasIdentityRotation(): Boolean =
+        rotations.x == 0f && rotations.y == 0f && rotations.z == 0f && rotations.w == 1f
+
+    /**
+     * Resolves every texture this state needs. Call once per extraction, after the fields above are set,
+     */
+    fun prepareTextures() {
+        val magicName = validMagicName(customName)
+        bodySuffixes = buildList {
+            textureExtra.forEach { if (it.isNotEmpty()) add(it) }
+            if (isBaby) add("baby")
+            if (isAsleep || deathTime > 0) add("sleep")
+            if (magicName != null) add(magicName)
+        }
+        bodyTexture = getTextureLocation(TEXTURE_PATH, bodySuffixes)
+        emissiveTexture = getEmissiveTextureLocation(TEXTURE_PATH, bodySuffixes)
+        // Sprout Squad: the glow belongs to the texture drawn, as the emissive layer; the lookup fell back to a plain variant
+        // (_sleep while dying, _baby) and drew the whole plant full-bright. That is meant only for a plant about to explode
+        glowTexture = if (glowPercent > 0f) getLayerTextureLocation(TEXTURE_PATH, bodySuffixes, "glow") ?: bodyTexture.takeIf { swelling > 0f } else null
+    }
 }

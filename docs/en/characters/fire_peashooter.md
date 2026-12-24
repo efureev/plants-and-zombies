@@ -16,7 +16,7 @@ A Peashooter from the Nether whose peas set targets on fire.
 | Range | 14 blocks, needs line of sight |
 | At night | stays awake |
 | Limit | 30 within 32 blocks |
-| How to get | grows wild in crimson forests in the Nether (groups of 1–2); [Peashooter](peashooter.md) seeds grown on farmland in a crimson forest turn into it 50% of the time |
+| How to get | grows wild in crimson forests in the Nether (groups of 1–2); [Peashooter](peashooter.md) seeds grown on farmland in a crimson forest turn into it 50% of the time; the reward letter of a "Robo Army!" wave |
 
 ## Abilities
 

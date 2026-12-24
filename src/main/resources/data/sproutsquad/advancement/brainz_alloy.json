@@ -1,0 +1,25 @@
+{
+  "display": {
+    "icon": {
+      "id": "sproutsquad:brainz_alloy"
+    },
+    "title": {
+      "translate": "advancements.sproutsquad.brainz_alloy"
+    },
+    "description": {
+      "translate": "advancements.sproutsquad.brainz_alloy.description"
+    }
+  },
+  "parent": "sproutsquad:root",
+  "criteria": {
+    "craft_alloy": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipes": [
+          "sproutsquad:brainz_alloy"
+        ]
+      }
+    }
+  },
+  "sends_telemetry_event": false
+}

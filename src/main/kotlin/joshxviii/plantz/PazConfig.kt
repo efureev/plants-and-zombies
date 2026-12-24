@@ -7,6 +7,7 @@ import net.neoforged.fml.loading.FMLPaths
 import net.neoforged.neoforge.server.ServerLifecycleHooks
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.resources.Identifier
+import net.minecraft.sounds.SoundSource
 import net.minecraft.world.entity.EntityType
 import java.nio.file.Files
 import java.nio.file.Path
@@ -85,9 +86,10 @@ data class ServerConfig(
 )
 data class ClientConfig(
     var showDebugInfo: Boolean = false,
-    var splitItemTabs: Boolean = false,
+    var splitItemTabs: Boolean = true,
     var showRaidUi: Boolean = true,
-    var showSunInfo: Boolean = false
+    var showSunInfo: Boolean = false,
+    var raidMusicChannel: String = "MUSIC"
 )
 
 object PazConfig {
@@ -158,6 +160,9 @@ object PazConfig {
 
     val SHOW_SUN_INFO: Boolean
         get() = client.showSunInfo
+
+    val RAID_MUSIC_CHANNEL: String
+        get() = client.raidMusicChannel
 
 
     val COFFEE_BUFF_DURATION: Int
@@ -280,5 +285,11 @@ object PazConfig {
     fun putDefaultAlloyCost(entityId: Identifier, alloyCost: Int) {
         server.alloyCosts.putIfAbsent(entityId.toString(), alloyCost.coerceAtLeast(0))
         saveServer()
+    }
+
+    fun raidMusicChannel(): SoundSource = when (RAID_MUSIC_CHANNEL.uppercase()) {
+        "AMBIENT" -> SoundSource.AMBIENT
+        "UI" -> SoundSource.UI
+        else -> SoundSource.MUSIC
     }
 }

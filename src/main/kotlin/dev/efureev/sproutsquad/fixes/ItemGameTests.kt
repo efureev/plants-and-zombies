@@ -123,7 +123,7 @@ object ItemGameTests {
         helper.succeed()
     }
 
-    /** A Brainz Alloy Door drops one door (each half dropped one), a Gargantuar 18-25 alloy, a Super Brainz 1-3 in 70 % of cases. */
+    /** A Brainz Alloy Door drops one door (each half dropped one), a Gargantuar 3-5 brains, a Super Brainz killed by a plant 2-3 in 15 % of cases. */
     fun alloyDrops(helper: GameTestHelper) {
         val door = PazBlocks.BRAINZ_ALLOY_DOOR.defaultBlockState()
         fun halfDrops(half: DoubleBlockHalf) = Block.getDrops(door.setValue(DoorBlock.HALF, half), helper.level, helper.absolutePos(BlockPos.ZERO), null).sumOf { it.count }
@@ -131,22 +131,25 @@ object ItemGameTests {
         helper.assertTrue(halfDrops(DoubleBlockHalf.UPPER) == 0, "the upper half drops a second door")
 
         val mob = helper.spawnWithNoFreeWill(PazEntities.BROWN_COAT, BlockPos(0, 1, 0))
+        val plant = helper.spawnWithNoFreeWill(PazEntities.PEA_SHOOTER, BlockPos(2, 1, 0))
         fun roll(table: String): Int {
             val params = LootParams.Builder(helper.level)
                 .withParameter(LootContextParams.THIS_ENTITY, mob as Entity)
                 .withParameter(LootContextParams.ORIGIN, mob.position())
-                .withParameter(LootContextParams.DAMAGE_SOURCE, helper.level.damageSources().generic())
+                .withParameter(LootContextParams.DAMAGE_SOURCE, helper.level.damageSources().mobAttack(plant))
+                .withParameter(LootContextParams.ATTACKING_ENTITY, plant as Entity)
                 .create(LootContextParamSets.ENTITY)
             val key = ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(PazMain.MODID, "entities/$table"))
-            return helper.level.server.reloadableRegistries().getLootTable(key).getRandomItems(params).filter { it.`is`(PazItems.BRAINZ_ALLOY) }.sumOf { it.count }
+            return helper.level.server.reloadableRegistries().getLootTable(key).getRandomItems(params).filter { it.`is`(PazItems.BRAIN) }.sumOf { it.count }
         }
         val gargantuar = List(200) { roll("gargantuar") }
         val superBrainz = List(1000) { roll("super_brainz") }
         mob.discard()
-        helper.assertTrue(gargantuar.all { it in 18..25 }, "a Gargantuar drops ${gargantuar.min()}-${gargantuar.max()} alloy")
-        helper.assertTrue(superBrainz.all { it in 0..3 }, "a Super Brainz drops up to ${superBrainz.max()} alloy")
+        plant.discard()
+        helper.assertTrue(gargantuar.all { it in 3..5 }, "a Gargantuar drops ${gargantuar.min()}-${gargantuar.max()} brains")
+        helper.assertTrue(superBrainz.all { it in setOf(0, 2, 3) }, "a Super Brainz drops ${superBrainz.distinct().sorted()} brains")
         val share = superBrainz.count { it > 0 }
-        helper.assertTrue(share in 620..780, "a Super Brainz drops alloy in $share of 1000 cases, expected about 700")
+        helper.assertTrue(share in 95..210, "a Super Brainz drops brains in $share of 1000 cases, expected about 150")
         helper.succeed()
     }
 

@@ -2,7 +2,6 @@ package joshxviii.plantz.entity.zombie
 
 import joshxviii.plantz.*
 import joshxviii.plantz.PazDataSerializers.IMP_VARIANT
-import joshxviii.plantz.entity.Balloon
 import joshxviii.plantz.entity.plant.ExplosivePlant.Companion.scaledExplosion
 import net.minecraft.core.particles.ParticleTypes
 import net.minecraft.network.syncher.EntityDataAccessor
@@ -17,6 +16,7 @@ import net.minecraft.world.DifficultyInstance
 import net.minecraft.world.damagesource.DamageSource
 import net.minecraft.world.damagesource.DamageTypes
 import net.minecraft.world.effect.MobEffectInstance
+import net.minecraft.world.effect.MobEffects
 import net.minecraft.world.entity.*
 import net.minecraft.world.item.DyeColor
 import net.minecraft.world.item.Items
@@ -35,16 +35,16 @@ class Imp(type: EntityType<out Imp> = PazEntities.IMP, level: Level) : PazZombie
         val BARREL_DAMAGE_CALCULATOR: ExplosionDamageCalculator = SimpleExplosionDamageCalculator(false, true, Optional.of(1.75f), Optional.ofNullable(null))
 
         val DATA_VARIANT_ID: EntityDataAccessor<ImpVariant> = SynchedEntityData.defineId(Imp::class.java, IMP_VARIANT)
-        val BARREL: EntityDataAccessor<Boolean> = SynchedEntityData.defineId<Boolean>(Imp::class.java, EntityDataSerializers.BOOLEAN)
+        val PRIMED: EntityDataAccessor<Boolean> = SynchedEntityData.defineId<Boolean>(Imp::class.java, EntityDataSerializers.BOOLEAN)
     }
 
     var variant: ImpVariant
         get() = this.entityData.get(DATA_VARIANT_ID)
         set(value) = this.entityData.set(DATA_VARIANT_ID, value)
 
-    var hasBarrel: Boolean
-        get() = this.entityData.get(BARREL) && variant == ImpVariant.PIRATE
-        set(value) = this.entityData.set(BARREL, value)
+    var primed: Boolean
+        get() = this.entityData.get(PRIMED) && variant.explodable()
+        set(value) = this.entityData.set(PRIMED, value)
 
     init {
         xpReward = 3
@@ -52,20 +52,20 @@ class Imp(type: EntityType<out Imp> = PazEntities.IMP, level: Level) : PazZombie
 
     override fun defineSynchedData(entityData: SynchedEntityData.Builder) {
         super.defineSynchedData(entityData)
-        entityData.define(BARREL, true)
+        entityData.define(PRIMED, true)
         entityData.define(DATA_VARIANT_ID, ImpVariant.getDefault())
     }
 
     override fun addAdditionalSaveData(output: ValueOutput) {
         super.addAdditionalSaveData(output)
         output.store("variant", ImpVariant.CODEC, variant)
-        output.putBoolean("hasBarrel", hasBarrel)
+        output.putBoolean("primed", primed)
     }
 
     override fun readAdditionalSaveData(input: ValueInput) {
         super.readAdditionalSaveData(input)
         variant = input.read<ImpVariant>("variant", ImpVariant.CODEC).getOrDefault(ImpVariant.getDefault())
-        hasBarrel = input.getBooleanOr("hasBarrel", true)
+        primed = input.getBooleanOr("primed", input.getBooleanOr("hasBarrel", true)) // Sprout Squad: "hasBarrel" up to 0.2
     }
 
     override fun getAmbientSound(): SoundEvent {
@@ -83,7 +83,7 @@ class Imp(type: EntityType<out Imp> = PazEntities.IMP, level: Level) : PazZombie
 
     override fun tick() {
         super.tick()
-        if (hasBarrel) {
+        if (primed) {
             target?.let {
                 if (distanceToSqr(it) < 1.0) {
                     explode()
@@ -107,9 +107,12 @@ class Imp(type: EntityType<out Imp> = PazEntities.IMP, level: Level) : PazZombie
             WeightedList.of(),
             SoundEvents.GENERIC_EXPLODE
         )
-
+        if (variant == ImpVariant.DISCO_BALL) {
+            level.sendParticles(PazServerParticles.CONFETTI, x, y+eyeHeight, z, 25, 0.2, 0.2, 0.2, 0.15)
+            playSound(PazSounds.DISCO_ZOMBIE_SUMMON, 1f, 0.75f)
+        }
         scaledExplosion()
-        hasBarrel = false
+        primed = false
     }
 
     override fun canPickUpLoot(): Boolean = false
@@ -119,7 +122,7 @@ class Imp(type: EntityType<out Imp> = PazEntities.IMP, level: Level) : PazZombie
     }
 
     override fun tickDeath() {
-        if (lastDamageSource?.directEntity != null && deathTime == 0 && hasBarrel) explode()
+        if (lastDamageSource?.directEntity != null && deathTime == 0 && primed) explode()
         else super.tickDeath()
     }
 
@@ -152,6 +155,7 @@ class Imp(type: EntityType<out Imp> = PazEntities.IMP, level: Level) : PazZombie
             val chance = random.nextFloat()
             when (variant) {
                 ImpVariant.IMP -> if (chance < 0.2f) target.addEffect(MobEffectInstance(PazEffects.TOXIC, effectTime * 20, 0), this)
+                ImpVariant.MUMMY -> if (chance < 0.33f) target.addEffect(MobEffectInstance(MobEffects.WITHER, (effectTime * 10).coerceAtLeast(10), 1), this)
                 ImpVariant.YETI -> if (chance < 0.5f) target.addEffect(MobEffectInstance(PazEffects.CHILLED, (effectTime * 30).coerceAtLeast(20), 1), this)
                 else -> {}
             }
@@ -176,12 +180,13 @@ class Imp(type: EntityType<out Imp> = PazEntities.IMP, level: Level) : PazZombie
     ): SpawnGroupData? {
         val data = super.finalizeSpawn(level, difficulty, spawnReason, groupData)
         val random = level.random
-        if (spawnReason != EntitySpawnReason.CONVERSION) {
+        if (spawnReason != EntitySpawnReason.EVENT && spawnReason != EntitySpawnReason.SPAWN_ITEM_USE && spawnReason != EntitySpawnReason.COMMAND) {
             setCanPickUpLoot(false)
             setCanBreakDoors(true)
 
             variant = ImpVariant.pickForBiome(
                 level.getBiome(blockPosition()).`is`(PazTags.Biomes.HAS_BROWNCOAT_SNOW),
+                level.getBiome(blockPosition()).`is`(PazTags.Biomes.HAS_BROWNCOAT_DESERT),
                 random
             )
 
@@ -194,7 +199,7 @@ class Imp(type: EntityType<out Imp> = PazEntities.IMP, level: Level) : PazZombie
                 }
             }
 
-            val spawnBalloons = (spawnReason != EntitySpawnReason.EVENT && spawnReason != EntitySpawnReason.REINFORCEMENT && y > level.seaLevel && random.nextFloat() < 0.08)
+            val spawnBalloons = (spawnReason != EntitySpawnReason.REINFORCEMENT && y > level.seaLevel && random.nextFloat() < 0.08)
             if (spawnBalloons) spawnWithBalloons()
         }
 

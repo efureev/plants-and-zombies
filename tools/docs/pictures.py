@@ -37,7 +37,7 @@ DYE_NAMES = {
                           "зелёные", "красные", "чёрные"])),
 }
 # texture suffixes that are a state or a separate part, not a look of the character
-NOT_A_LOOK = {"sleep", "damage", "glow", "baby", "angry", "butter", "barrel", "imp"}
+NOT_A_LOOK = {"sleep", "damage", "glow", "baby", "angry", "butter", "barrel", "imp", "primed"}
 # names the docs use for things that have no name of their own in the mod's lang files
 VANILLA_ITEMS = {"bucket": {"en": "Bucket", "ru": "Ведро"}}
 EFFECT_ALIASES = {"painted": {"en": "Painted", "ru": "Покрашен"}}

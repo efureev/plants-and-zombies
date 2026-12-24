@@ -1,3 +1,31 @@
+# Sprout Squad 0.3.0
+Changes since Sprout Squad 0.2.10. Brings over everything new in the original mod, Plants & Zombies, up to 8 December 2026.
+
+### Additions
+- Plant tiers, from I to V: a higher tier makes a plant better at what it is good at. The tier shows in the name, on the seed packet and in Jade. There is no way to raise it in survival yet.
+- Almanac: a book that collects seed packets, one of every plant, and shows each plant with its growth per tier. In the creative tab only for now.
+- Reward letters: a special raid wave now pays a glowing letter with the treasure of that wave inside. Open it, keep it, trade it or send it by mail.
+- Brains: any zombie killed by a player or a plant may drop one, a Gargantuar always several. They make Brainz Alloy and the Brainz Flag.
+- Letters can be crafted: write one, attach an item, sign it and send it.
+- Roller Skates grind along rails, chains, iron bars and Brainz Alloy fences.
+- The Lawn Mower can be pushed by its handle to cut grass and started with redstone. Left alone, it is still the last line of defence.
+- New looks: Mummy Imp and Explorer Zombie in deserts, Disco Ball Imp in Disco of the Undead. A crackling Browncoat turns into a Super Brainz when you come close.
+- Electric Slide roams common biomes in thunderstorms, and spins to strike everyone around it.
+- Marigolds come in 16 colors from boss bonuses, and their seed packets keep the color.
+- The Gardening Glove puts plants into a Minecart with Plant Pot.
+- A client option for the volume slider raid music follows. Many new sounds, animations and translations.
+
+### Changes
+- Brainz Alloy is made from 1 brain, 1 gold, 1 copper and 1 iron ingot (was 1 Brainzium, 4 copper and 4 iron for 16). A Gargantuar drops 3–5 brains instead of 18–25 alloy, Super Brainz 2–3 brains (15%) instead of alloy; Engineer Zombies drop alloy half as often.
+- Peas do 1.25 damage instead of 1. A Squash has 35 health instead of 20 and is a little bigger.
+- Baron's Staff (4%) and Roller Skates (1%) drop half as often. The Disco Zombie no longer drops Hypno-shroom seeds; Disco rewards have them.
+- A Lawn Mower takes a few hits to break and then gives its Brainz Alloy back.
+- The creative tabs for seed packets and zombies are separate by default.
+
+### Fixes
+- A plant worn on the head no longer drops an extra seed packet each time its player leaves the game.
+- Newspapers are made of blank letters only: an item attached to the letter was lost.
+
 # Sprout Squad 0.2.10
 Changes since Sprout Squad 0.2.9.
 

@@ -15,7 +15,7 @@ A reusable frost bomb: when an enemy comes close, it bursts with cold and freeze
 | Attack | frost burst: 2 damage and Frozen for 13 s to everything within 6 blocks; recharges for 24 s |
 | Trigger | a target within 4 blocks; fuse ~1.4 s |
 | At night | awake; sleeps while it sees the daytime sky |
-| How to get | grows wild in the Snowy Taiga, Grove, Ice Spikes, Frozen Peaks and Frozen Ocean (groups of 1–2); a wild one is tamed with sun (~36% per sun) |
+| How to get | grows wild in the Snowy Taiga, Grove, Ice Spikes, Frozen Peaks and Frozen Ocean (groups of 1–2); the reward letter of a "Winter Wonderland!" wave; a wild one is tamed with sun (~36% per sun) |
 
 ## Abilities
 

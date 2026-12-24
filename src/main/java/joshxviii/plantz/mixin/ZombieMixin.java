@@ -3,8 +3,6 @@ package joshxviii.plantz.mixin;
 import joshxviii.plantz.*;
 import joshxviii.plantz.entity.zombie.PazZombie;
 import joshxviii.plantz.raid.ZombieRaider;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.syncher.EntityDataSerializers;
 import joshxviii.plantz.neoforge.PazSyncedData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.DifficultyInstance;
@@ -22,6 +20,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArgs;
+import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import org.spongepowered.asm.mixin.injection.invoke.arg.Args;
@@ -51,6 +50,16 @@ public class ZombieMixin implements ZombieRaider {
     @Override
     public void plantz$setAddsHealthToRaid(boolean value) {
         PazSyncedData.ADDS_HEALTH_TO_RAID.set(((Entity) (Object) this), value);
+    }
+
+    @Override
+    public void plantz$setRaidPoints(int value) {
+        PazSyncedData.RAID_POINTS.set(((Entity) (Object) this), value);
+    }
+
+    @Override
+    public int plantz$getRaidPoints() {
+        return PazSyncedData.RAID_POINTS.get(((Entity) (Object) this));
     }
 
     @Override
@@ -86,6 +95,7 @@ public class ZombieMixin implements ZombieRaider {
 
     @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
     private void saveCustomFlags(ValueOutput output, CallbackInfo ci) {
+        output.putInt("sproutsquad:raidPoints", this.plantz$getRaidPoints());
         output.putBoolean("sproutsquad:IsFromRaid", this.plantz$getIsFromRaid());
         output.putBoolean("sproutsquad:AddsHealthToRaid", this.plantz$getAddsHealthToRaid());
         output.putBoolean("sproutsquad:IsLeader", this.plantz$getIsLeader());
@@ -95,6 +105,7 @@ public class ZombieMixin implements ZombieRaider {
 
     @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
     private void loadCustomFlags(ValueInput input, CallbackInfo ci) {
+        this.plantz$setRaidPoints(input.getIntOr("sproutsquad:raidPoints", 0));
         this.plantz$setIsFromRaid(input.getBooleanOr("sproutsquad:IsFromRaid", false));
         this.plantz$setAddsHealthToRaid(input.getBooleanOr("sproutsquad:AddsHealthToRaid", true));
         this.plantz$setIsLeader(input.getBooleanOr("sproutsquad:IsLeader", false));

@@ -226,7 +226,7 @@ object PoppyRattleGameTests {
         val rattle = rattle(helper)
         fill(rattle, 2)
         rattle.advanceClock(mid(3))
-        val tag = rattle.wearerSnapshot()
+        val tag = rattle.saveWithId()
         val loaded = rattle(helper)
         loaded.load(TagValueInput.create(ProblemReporter.DISCARDING, helper.level.registryAccess(), tag))
         helper.assertValueEqual(loaded.held(), rattle.held(), "held packets")

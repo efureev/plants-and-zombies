@@ -39,6 +39,7 @@ object PazSyncedData {
     @JvmField val HEAD_PLANT_ID: SyncedValue<Int> = register("head_plant_id", { -1 }, ByteBufCodecs.INT)
 
     // Zombie (raid state)
+    @JvmField val RAID_POINTS: SyncedValue<Int> = register("raid_points", { 0 }, ByteBufCodecs.INT)
     @JvmField val FROM_RAID = bool("from_raid", false)
     @JvmField val ADDS_HEALTH_TO_RAID = bool("adds_health_to_raid", true)
     @JvmField val RAID_LEADER = bool("raid_leader", false)

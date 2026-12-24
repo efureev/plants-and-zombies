@@ -1,10 +1,12 @@
 package joshxviii.plantz
 
 import joshxviii.plantz.item.component.BrainzAlloyCost
+import joshxviii.plantz.item.component.AlmanacDataComponent
 import joshxviii.plantz.item.component.BlockBreakChanceComponent
 import joshxviii.plantz.item.component.DoorShieldComponent
 import joshxviii.plantz.item.component.LetterDataComponent
 import joshxviii.plantz.item.component.ProtectsHeadDataComponent
+import joshxviii.plantz.item.component.RewardLetterDataComponent
 import joshxviii.plantz.item.component.StoredSun
 import joshxviii.plantz.item.component.StoredWater
 import joshxviii.plantz.item.component.SunCost
@@ -67,10 +69,26 @@ object PazComponents {
     }
 
     @JvmField
+    val REWARD_LETTER_DATA: DataComponentType<RewardLetterDataComponent> = register(
+        "reward_letter_data"
+    ) { it.persistent(RewardLetterDataComponent.CODEC)
+        .networkSynchronized(RewardLetterDataComponent.STREAM_CODEC)
+        .cacheEncoding()
+    }
+
+    @JvmField
     val LETTER_DATA: DataComponentType<LetterDataComponent> = register(
         "letter_data"
     ) { it.persistent(LetterDataComponent.CODEC)
         .networkSynchronized(LetterDataComponent.STREAM_CODEC)
+        .cacheEncoding()
+    }
+
+    @JvmField
+    val ALMANAC_DATA: DataComponentType<AlmanacDataComponent> = register(
+        "almanac_data"
+    ) { it.persistent(AlmanacDataComponent.CODEC)
+        .networkSynchronized(AlmanacDataComponent.STREAM_CODEC)
         .cacheEncoding()
     }
 

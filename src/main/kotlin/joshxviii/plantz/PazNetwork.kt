@@ -5,6 +5,8 @@ import joshxviii.plantz.networking.SendMailRequestPayload
 import joshxviii.plantz.networking.SendMailRequestPayload.Companion.handleSendMailPacket
 import joshxviii.plantz.networking.SendMailResponsePayload
 import joshxviii.plantz.networking.OpenOptionsScreenPayload
+import joshxviii.plantz.networking.ReleaseLawnMowerPayload
+import joshxviii.plantz.networking.ReleaseLawnMowerPayload.Companion.handleReleaseLawnMowerPacket
 import joshxviii.plantz.networking.ServerConfigResponsePayload
 import joshxviii.plantz.networking.UpdateCollectionBoxPayload
 import joshxviii.plantz.networking.UpdateCollectionBoxPayload.Companion.handleUpdateCollectionBoxPacket
@@ -34,6 +36,7 @@ object PazNetwork {
         registrar.playToServer(SendMailRequestPayload.ID, SendMailRequestPayload.STREAM_CODEC, ::handleSendMailPacket)
         registrar.playToServer(UpdateCollectionBoxPayload.ID, UpdateCollectionBoxPayload.STREAM_CODEC, ::handleUpdateCollectionBoxPacket)
         registrar.playToServer(UpdateLetterPayload.ID, UpdateLetterPayload.STREAM_CODEC, ::handleUpdateLetterPacket)
+        registrar.playToServer(ReleaseLawnMowerPayload.ID, ReleaseLawnMowerPayload.STREAM_CODEC, ::handleReleaseLawnMowerPacket)
 
         // Clientbound payloads (handlers are registered on the client, see PazClientNetwork)
         registrar.playToClient(SendMailResponsePayload.ID, SendMailResponsePayload.STREAM_CODEC)

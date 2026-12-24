@@ -36,13 +36,13 @@ import net.minecraft.client.renderer.rendertype.RenderSetup
 import net.minecraft.client.renderer.rendertype.RenderType
 import net.minecraft.client.renderer.rendertype.RenderTypes
 import net.minecraft.client.renderer.texture.OverlayTexture
+import net.minecraft.core.component.DataComponents
 import net.minecraft.resources.Identifier
 import net.minecraft.util.ARGB
 import net.minecraft.util.Mth
-import net.minecraft.world.entity.EquipmentSlot
 import net.minecraft.world.item.ItemDisplayContext
 import net.minecraft.world.item.ItemStack
-import org.joml.Vector3f
+import net.minecraft.world.item.component.CustomModelData
 import kotlin.math.pow
 
 class SpecialEffectsLayer<S : LivingEntityRenderState, M : EntityModel<in S>>(private val renderer: RenderLayerParent<S, M>) : RenderLayer<S, M>(
@@ -217,7 +217,7 @@ class PlantHeadAttachmentRenderLayer<S : LivingEntityRenderState, M : EntityMode
             val id = (entity as PlantHeadAttachment).`plantz$getPlantId`()
             if (id < 0) return null
             val plant = entity.level().getEntity(id) as? Plant ?: return null
-            return plant.takeIf { it.isAlive && it.attachedEntity === entity }
+            return plant.takeIf { it.attachedEntity === entity }
         }
 
         fun wearerRendersPlant(wearer: LivingEntity): Boolean {
@@ -243,7 +243,7 @@ class PlantHeadAttachmentRenderLayer<S : LivingEntityRenderState, M : EntityMode
             val plantYaw = plantState.bodyRot + plantState.yRot
             plantState.renderedByWearer = false
             plantState.embeddedOnWearer = true
-            plantState.rotations = Quaternionf()
+            plantState.rotations.identity()
             plantState.bodyRot = 180f
             plantState.yRot = Mth.wrapDegrees(plantYaw - wearerYaw).coerceIn(-MAX_LOOK_YAW, MAX_LOOK_YAW)
             plantState.xRot = (plantState.xRot - wearerPitch).coerceIn(-MAX_LOOK_PITCH, MAX_LOOK_PITCH)
@@ -298,8 +298,8 @@ abstract class FeetItemAttachmentRenderLayer<S : LivingEntityRenderState, M : En
 
         poseStack.pushPose()
         humanoidModel.root().translateAndRotate(poseStack)
-        renderLegItem(poseStack, collector, itemStack, lightCoords, humanoidModel.leftLeg, false)
-        renderLegItem(poseStack, collector, itemStack, lightCoords, humanoidModel.rightLeg, true)
+        renderLegItem(poseStack, collector, itemStack, lightCoords, humanoidModel.leftLeg, true)
+        renderLegItem(poseStack, collector, itemStack, lightCoords, humanoidModel.rightLeg, false)
         poseStack.popPose()
     }
 
@@ -309,7 +309,7 @@ abstract class FeetItemAttachmentRenderLayer<S : LivingEntityRenderState, M : En
         itemStack: ItemStack,
         lightCoords: Int,
         leg: ModelPart,
-        flipped: Boolean,
+        left: Boolean,
     ) {
         poseStack.pushPose()
 
@@ -320,8 +320,14 @@ abstract class FeetItemAttachmentRenderLayer<S : LivingEntityRenderState, M : En
         itemRenderState.clear()
         minecraft.itemModelResolver.updateForTopItem(
             itemRenderState,
-            itemStack,
-            if (flipped) ItemDisplayContext.THIRD_PERSON_RIGHT_HAND else ItemDisplayContext.THIRD_PERSON_LEFT_HAND,
+            itemStack.copy().apply { set(DataComponents.CUSTOM_MODEL_DATA, CustomModelData(
+                listOf(),
+                listOf(),
+                listOf(if (left) "left" else "right"),
+                listOf()
+            )
+            )},
+            ItemDisplayContext.HEAD,
             minecraft.level,
             null,
             0

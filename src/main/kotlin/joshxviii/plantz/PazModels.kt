@@ -1,12 +1,14 @@
 package joshxviii.plantz
 
 import joshxviii.plantz.item.model.PlantIconItemModel
+import joshxviii.plantz.item.model.SeedPacketItemModel
 import joshxviii.plantz.model.BalloonModel
 import joshxviii.plantz.model.FlagBlockModel
 import joshxviii.plantz.model.GnomeArmorModel
 import joshxviii.plantz.model.GnomeModel
 import joshxviii.plantz.model.blueprint_machines.ElectroTurretModel
 import joshxviii.plantz.model.blueprint_machines.LawnMowerModel
+import net.minecraft.client.renderer.entity.NoopRenderer
 import joshxviii.plantz.model.blueprint_machines.ZombieDroneModel
 import joshxviii.plantz.model.blueprint_machines.ZombieTurretModel
 import joshxviii.plantz.model.plants.*
@@ -61,6 +63,8 @@ object PazModels {
     val PAINT_COLORS_KEY: ContextKey<Map<Int, Int>> = ContextKey(pazResource("painted"))
     @JvmField
     val IS_SKATING: ContextKey<Boolean> = ContextKey(pazResource("skating"))
+    @JvmField
+    val IS_RAIL_GRINDING: ContextKey<Boolean> = ContextKey(pazResource("rail_grinding"))
 
     private val PAINT_OVERLAY_TEXTURE_1: Identifier = pazResource("textures/gui/overlay/paint1.png")
     private val PAINT_OVERLAY_TEXTURE_2: Identifier = pazResource("textures/gui/overlay/paint2.png")
@@ -100,6 +104,7 @@ object PazModels {
 
     fun registerItemModels(event: RegisterItemModelsEvent) {
         event.register(pazResource("plant_icon"), PlantIconItemModel.Unbaked.MAP_CODEC)
+        event.register(pazResource("seed_packet"), SeedPacketItemModel.Unbaked.MAP_CODEC)
         event.register(pazResource("door_shield_model"), DoorShieldItemModel.Unbaked.MAP_CODEC)
     }
 
@@ -152,6 +157,7 @@ object PazModels {
         event.registerLayerDefinition(SmallProjectileModel.LAYER_LOCATION) { SmallProjectileModel.createBodyLayer() }
         event.registerLayerDefinition(LaserBulletModel.LAYER_LOCATION) { LaserBulletModel.createBodyLayer() }
         event.registerLayerDefinition(MissileModel.LAYER_LOCATION) { MissileModel.createBodyLayer() }
+        event.registerLayerDefinition(PumpkinHelmetModel.LAYER_LOCATION) { PumpkinHelmetModel.createBodyLayer() }
 
         event.registerLayerDefinition(PazZombieModel.LAYER_LOCATION) { PazZombieModel.createBodyLayer() }
         event.registerLayerDefinition(DiggerZombieModel.LAYER_LOCATION) { DiggerZombieModel.createBodyLayer() }
@@ -160,6 +166,7 @@ object PazModels {
         event.registerLayerDefinition(DiscoZombieModel.LAYER_LOCATION) { DiscoZombieModel.createBodyLayer() }
         event.registerLayerDefinition(AllStarModel.LAYER_LOCATION) { AllStarModel.createBodyLayer() }
         event.registerLayerDefinition(GraveDiggerModel.LAYER_LOCATION) { GraveDiggerModel.createBodyLayer() }
+        event.registerLayerDefinition(RaZombieModel.LAYER_LOCATION) { RaZombieModel.createBodyLayer() }
         event.registerLayerDefinition(SoldierZombieModel.LAYER_LOCATION) { SoldierZombieModel.createBodyLayer() }
         event.registerLayerDefinition(PirateCaptainModel.LAYER_LOCATION) { PirateCaptainModel.createBodyLayer() }
         event.registerLayerDefinition(PirateCaptainGhostModel.LAYER_LOCATION) { PirateCaptainGhostModel.createBodyLayer() }
@@ -245,27 +252,29 @@ object PazModels {
         event.registerEntityRenderer(PazEntities.BROWN_COAT) { PazZombieRenderer(it) }
         event.registerEntityRenderer(PazEntities.NEWSPAPER_ZOMBIE) { PazZombieRenderer(it) }
         event.registerEntityRenderer(PazEntities.DIGGER_ZOMBIE) { DiggerZombieRenderer(it) }
-        event.registerEntityRenderer(PazEntities.ENGINEER_ZOMBIE) { PazZombieRenderer(it, EngineerZombieModel(it.bakeLayer(EngineerZombieModel.LAYER_LOCATION))) }
-        event.registerEntityRenderer(PazEntities.ZOMBIE_YETI) { PazZombieRenderer(it, ZombieYetiModel(it.bakeLayer(ZombieYetiModel.LAYER_LOCATION))) }
-        event.registerEntityRenderer(PazEntities.BACKUP_DANCER) { PazZombieRenderer(it, DiscoZombieModel(it.bakeLayer(DiscoZombieModel.LAYER_LOCATION))) }
-        event.registerEntityRenderer(PazEntities.DISCO_ZOMBIE) { PazZombieRenderer(it, DiscoZombieModel(it.bakeLayer(DiscoZombieModel.LAYER_LOCATION))) }
-        event.registerEntityRenderer(PazEntities.ALL_STAR) { PazZombieRenderer(it, AllStarModel(it.bakeLayer(AllStarModel.LAYER_LOCATION)), AllStarModel(it.bakeLayer(AllStarModel.LAYER_LOCATION))) }
-        event.registerEntityRenderer(PazEntities.GRAVE_DIGGER) { PazZombieRenderer(it, GraveDiggerModel(it.bakeLayer(GraveDiggerModel.LAYER_LOCATION))) }
-        event.registerEntityRenderer(PazEntities.SOLDIER_ZOMBIE) { PazZombieRenderer(it, SoldierZombieModel(it.bakeLayer(SoldierZombieModel.LAYER_LOCATION)), SoldierZombieModel(it.bakeLayer(SoldierZombieModel.LAYER_LOCATION))) }
+        event.registerEntityRenderer(PazEntities.ENGINEER_ZOMBIE) { PazZombieRenderer(it, EngineerZombieModel(it.bakeLayer(EngineerZombieModel.LAYER_LOCATION)), null) }
+        event.registerEntityRenderer(PazEntities.ZOMBIE_YETI) { PazZombieRenderer(it, ZombieYetiModel(it.bakeLayer(ZombieYetiModel.LAYER_LOCATION)), null) }
+        event.registerEntityRenderer(PazEntities.BACKUP_DANCER) { PazZombieRenderer(it, DiscoZombieModel(it.bakeLayer(DiscoZombieModel.LAYER_LOCATION)), null) }
+        event.registerEntityRenderer(PazEntities.DISCO_ZOMBIE) { PazZombieRenderer(it, DiscoZombieModel(it.bakeLayer(DiscoZombieModel.LAYER_LOCATION)), null) }
+        event.registerEntityRenderer(PazEntities.ALL_STAR) { PazZombieRenderer(it, AllStarModel(it.bakeLayer(AllStarModel.LAYER_LOCATION)), null) }
+        event.registerEntityRenderer(PazEntities.GRAVE_DIGGER) { PazZombieRenderer(it, GraveDiggerModel(it.bakeLayer(GraveDiggerModel.LAYER_LOCATION)), null) }
+        event.registerEntityRenderer(PazEntities.SOLDIER_ZOMBIE) { PazZombieRenderer(it, SoldierZombieModel(it.bakeLayer(SoldierZombieModel.LAYER_LOCATION)), null) }
+        event.registerEntityRenderer(PazEntities.RA_ZOMBIE) { PazZombieRenderer(it, RaZombieModel(it.bakeLayer(RaZombieModel.LAYER_LOCATION)), null) }
         event.registerEntityRenderer(PazEntities.PIRATE_CAPTAIN) { PirateCaptainRenderer(it) }
         event.registerEntityRenderer(PazEntities.PIRATE_CAPTAIN_GHOST) { PirateCaptainRenderer(it, PirateCaptainGhostModel(it.bakeLayer(PirateCaptainGhostModel.LAYER_LOCATION))) }
         event.registerEntityRenderer(PazEntities.ROBO_ZOMBIE) { RoboZombieRenderer(it) }
         event.registerEntityRenderer(PazEntities.SUPER_BRAINZ) { SuperBrainzRenderer(it) }
-        event.registerEntityRenderer(PazEntities.IMP) { PazZombieRenderer(it, ImpModel(it.bakeLayer(ImpModel.LAYER_LOCATION)), ImpModel(it.bakeLayer(ImpModel.LAYER_LOCATION))) }
+        event.registerEntityRenderer(PazEntities.IMP) { PazZombieRenderer(it, ImpModel(it.bakeLayer(ImpModel.LAYER_LOCATION)), null) }
         event.registerEntityRenderer(PazEntities.GARGANTUAR) { GargantuarRenderer(it) }
         event.registerEntityRenderer(PazEntities.BARON_VON_BATS) { BaronVonBatsRenderer(it) }
-        event.registerEntityRenderer(PazEntities.ELECTRIC_SLIDE) { PazZombieRenderer(it, ElectricSlideModel(it.bakeLayer(ElectricSlideModel.LAYER_LOCATION))) }
+        event.registerEntityRenderer(PazEntities.ELECTRIC_SLIDE) { PazZombieRenderer(it, ElectricSlideModel(it.bakeLayer(ElectricSlideModel.LAYER_LOCATION)), null) }
         event.registerEntityRenderer(PazEntities.ZOMBAT) { ZombatRenderer(it) }
         event.registerEntityRenderer(PazEntities.ZOMBIE_GOAT) { ZombieGoatRenderer(it) }
 
         event.registerEntityRenderer(PazEntities.ZOMBIE_TURRET) { BlueprintMachineRenderer(it) }
         event.registerEntityRenderer(PazEntities.ELECTRO_TURRET) { BlueprintMachineRenderer(it, ElectroTurretModel(it.bakeLayer(ElectroTurretModel.LAYER_LOCATION))) }
         event.registerEntityRenderer(PazEntities.ZOMBIE_DRONE) { BlueprintMachineRenderer(it, ZombieDroneModel(it.bakeLayer(ZombieDroneModel.LAYER_LOCATION))) }
+        event.registerEntityRenderer(PazEntities.LAWN_MOWER_HANDLE) { NoopRenderer(it) }
         event.registerEntityRenderer(PazEntities.LAWN_MOWER) { BlueprintMachineRenderer(it, LawnMowerModel(it.bakeLayer(LawnMowerModel.LAYER_LOCATION))) }
 
         event.registerEntityRenderer(PazEntities.GNOME) { GnomeRenderer(it) }

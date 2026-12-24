@@ -9,9 +9,9 @@ A single-use plant that leaps onto a nearby zombie and flattens it. In the origi
 | | |
 |---|---|
 | Id | `sproutsquad:squash` |
-| Health | 20 |
+| Health | 35 |
 | Sun cost | 4 |
-| Size | 0.8 × 0.9 blocks |
+| Size | 0.98 × 1.1 blocks |
 | Attack | one slam: 1000 damage (40 to bosses) to every valid target under it; single use |
 | Trigger | a target within 3 blocks horizontally and 1.5 blocks up or down |
 | At night | stays awake |

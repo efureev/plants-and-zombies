@@ -3,18 +3,13 @@
   "category": "misc",
   "group": "brainz_alloy",
   "ingredients": [
-    "sproutsquad:brainzium",
+    "sproutsquad:brain",
+    "minecraft:gold_ingot",
     "minecraft:copper_ingot",
-    "minecraft:copper_ingot",
-    "minecraft:copper_ingot",
-    "minecraft:copper_ingot",
-    "minecraft:iron_ingot",
-    "minecraft:iron_ingot",
-    "minecraft:iron_ingot",
     "minecraft:iron_ingot"
   ],
   "result": {
-    "count": 16,
+    "count": 1,
     "id": "sproutsquad:brainz_alloy"
   }
 }

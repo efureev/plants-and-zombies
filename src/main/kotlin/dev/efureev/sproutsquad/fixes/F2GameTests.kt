@@ -55,9 +55,9 @@ object F2GameTests {
 
         // Every new or changed loot table must load (a broken file silently turns into LootTable.EMPTY).
         val tables = listOf(
-            "raid/mail_reward_bonus", "raid/mail_reward_disco", "raid/mail_reward_zomboween", "raid/mail_reward_zomboss",
+            "raid/mail_reward_bonus", "raid/mail_reward_disco_party", "raid/mail_reward_zomboween", "raid/mail_reward_zomboss",
             "raid/army/treasure", "raid/league/treasure", "raid/disco/treasure", "raid/winter/treasure",
-            "raid/zomboween/treasure", "raid/zomboween/seeds", "raid/zomboss/treasure",
+            "raid/zomboween/treasure", "raid/zomboss/treasure",
             "entities/backup_dancer", "entities/imp", "entities/pirate_captain",
             "entities/pirate_captain_ghost", "entities/zombat", "entities/zombie_goat", "entities/gnome", "entities/grave_digger",
             "blocks/smooth_brainz_alloy_block", "blocks/lawn_flamingo",

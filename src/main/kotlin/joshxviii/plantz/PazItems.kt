@@ -1,6 +1,5 @@
 package joshxviii.plantz
 
-import joshxviii.plantz.item.component.BlockBreakChanceComponent
 import joshxviii.plantz.PazEntities.ALL_STAR
 import joshxviii.plantz.PazEntities.BACKUP_DANCER
 import joshxviii.plantz.PazEntities.BARON_VON_BATS
@@ -17,6 +16,7 @@ import joshxviii.plantz.PazEntities.IMP
 import joshxviii.plantz.PazEntities.NEWSPAPER_ZOMBIE
 import joshxviii.plantz.PazEntities.PIRATE_CAPTAIN
 import joshxviii.plantz.PazEntities.PIRATE_CAPTAIN_GHOST
+import joshxviii.plantz.PazEntities.RA_ZOMBIE
 import joshxviii.plantz.PazEntities.ROBO_ZOMBIE
 import joshxviii.plantz.PazEntities.SOLDIER_ZOMBIE
 import joshxviii.plantz.PazEntities.SUPER_BRAINZ
@@ -48,6 +48,8 @@ import net.minecraft.sounds.SoundEvents
 import net.minecraft.tags.DamageTypeTags
 import net.minecraft.tags.ItemTags
 import net.minecraft.world.damagesource.DamageType
+import net.minecraft.world.effect.MobEffectInstance
+import net.minecraft.world.effect.MobEffects
 import net.minecraft.world.entity.*
 import net.minecraft.world.entity.ai.attributes.AttributeModifier
 import net.minecraft.world.entity.ai.attributes.Attributes
@@ -56,29 +58,24 @@ import net.minecraft.world.item.*
 import net.minecraft.world.item.Item.BASE_ATTACK_DAMAGE_ID
 import net.minecraft.world.item.Item.BASE_ATTACK_SPEED_ID
 import net.minecraft.world.item.Items.GLASS_BOTTLE
-import net.minecraft.world.item.component.BlocksAttacks
+import net.minecraft.world.item.component.*
 import net.minecraft.world.item.component.BlocksAttacks.DamageReduction
 import net.minecraft.world.item.component.BlocksAttacks.ItemDamageFunction
-import net.minecraft.world.item.component.CookingFuel
-import net.minecraft.world.item.component.ItemAttributeModifiers
-import net.minecraft.world.item.component.UseCooldown
+import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect
 import net.minecraft.world.item.enchantment.Enchantable
 import net.minecraft.world.item.equipment.ArmorMaterials
 import net.minecraft.world.item.equipment.ArmorType
 import net.minecraft.world.item.equipment.EquipmentAssets
 import net.minecraft.world.item.equipment.Equippable
-import net.minecraft.world.level.block.ComposterBlock
 import net.minecraft.world.level.block.DispenserBlock
 import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProviders
 import net.minecraft.world.level.storage.loot.providers.number.floats.ResolvableFloat
-import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders
 import net.minecraft.world.level.storage.loot.providers.number.ints.ResolvableInt
 import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.Vec3
 import java.util.*
 import java.util.function.Function
-import kotlin.jvm.java
 
 object PazItems {
     @JvmField
@@ -86,6 +83,22 @@ object PazItems {
         "sun", ::SunItem,
         properties = Item.Properties()
             .cookingFuel(ContextIntProviders.COOKING_TIME_BAMBOO)
+    )
+    @JvmField
+    val BRAIN: Item = registerItem(
+        "brain",
+        properties = Item.Properties()
+            .food(FoodProperties.Builder().nutrition(5).saturationModifier(0.1F).build(), Consumables.defaultFood()
+                .sound(SoundEvents.GENERIC_EAT)// TODO custom sounds
+                .onConsume(
+                    ApplyStatusEffectsConsumeEffect(
+                        listOf(
+                            MobEffectInstance(MobEffects.HUNGER, 180, 3),
+                            MobEffectInstance(MobEffects.NAUSEA, 200, 0)
+                        )
+                    )
+                )
+                .build())
     )
     @JvmField
     val SUN_BOTTLE: Item = registerItem(
@@ -162,7 +175,7 @@ object PazItems {
     @JvmField
     val TACO: Item = registerItem(
         "taco",
-        properties = Item.Properties().food(FoodProperties.Builder().nutrition(9).saturationModifier(1.1f).build())
+        properties = Item.Properties().food(FoodProperties.Builder().nutrition(10).saturationModifier(1.1f).build())
     )
     @JvmField
     val DOOR_SHIELD: Item = registerItem(
@@ -215,7 +228,7 @@ object PazItems {
     val COFFIN: Item = registerItem(
         "coffin",
         properties = Item.Properties()
-            .durability(80)
+            .durability(60)
             .repairable(ItemTags.PLANKS)
             .enchantable(1)
             .component(DataComponents.EQUIPPABLE,
@@ -271,14 +284,23 @@ object PazItems {
         DyeColor.MAGENTA to    MAGENTA_BALLOON,
         DyeColor.PINK to       PINK_BALLOON
     )
-
     @JvmField
     val DYE_BLASTER: Item = registerItem(
         "dye_blaster", ::DyeBlasterItem,
         properties = Item.Properties()
-            .durability(685)
+            .durability(855)
             .enchantable(1)
             .repairable(BRAINZ_ALLOY)
+            .stacksTo(1)
+    )
+    @JvmField
+    val SUN_STAFF: Item = registerItem(
+        "sun_staff", ::SunStaffItem,
+        properties = Item.Properties()
+            .rarity(Rarity.RARE)
+            .useCooldown(2f)
+            .durability(560)
+            .enchantable(1)
             .stacksTo(1)
     )
     @JvmField
@@ -297,8 +319,8 @@ object PazItems {
         "roller_skates", ::RollerSkatesItem,
         properties = Item.Properties()
             .rarity(Rarity.RARE)
-            .durability(350)
-            .repairable(Items.PHANTOM_MEMBRANE)
+            .durability(750)
+            .repairable(BRAINZ_ALLOY)
             .enchantable(1)
             .attributes(
                 ItemAttributeModifiers.builder()
@@ -337,6 +359,8 @@ object PazItems {
     val PARTY_HAT: Item = registerItem(
         "party_hat",
         properties = Item.Properties()
+            .durability(85)
+            .enchantable(1)
             .component(
                 DataComponents.EQUIPPABLE, Equippable.builder(EquipmentSlot.HEAD)
                     .setEquipSound(SoundEvents.ARMOR_EQUIP_LEATHER)
@@ -367,6 +391,18 @@ object PazItems {
             .component(PazComponents.LETTER_DATA, LetterDataComponent())
     )
     @JvmField
+    val REWARD_LETTER: Item = registerItem(
+        "reward_letter", ::RewardLetterItem,
+        properties = Item.Properties()
+            .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)
+    )
+    @JvmField
+    val ALMANAC: Item = registerItem(
+        "almanac", ::AlmanacItem,
+        properties = Item.Properties().stacksTo(1)
+            .component(PazComponents.ALMANAC_DATA, AlmanacDataComponent())
+    )
+    @JvmField
     val SEED_PACKET: Item = registerItem(
         "seed_packet", ::SeedPacketItem,
         properties = Item.Properties()
@@ -382,7 +418,7 @@ object PazItems {
     val PLANT_POT_HELMET: Item = registerItem(
         "plant_pot_helmet", ::PlantPotHelmetItem,
         properties = Item.Properties()
-            .durability(185)
+            .durability(385)
             .enchantable(1)
             .rarity(Rarity.UNCOMMON)
             .repairable(Items.BRICK)
@@ -409,6 +445,7 @@ object PazItems {
     @JvmField val BACKUP_DANCER_SPAWN_EGG: Item = registerSpawnEgg(BACKUP_DANCER)
     @JvmField val ALL_STAR_SPAWN_EGG: Item = registerSpawnEgg(ALL_STAR)
     @JvmField val GRAVE_DIGGER_SPAWN_EGG: Item = registerSpawnEgg(GRAVE_DIGGER)
+    @JvmField val RA_ZOMBIE_SPAWN_EGG: Item = registerSpawnEgg(RA_ZOMBIE)
     @JvmField val SOLDIER_ZOMBIE_SPAWN_EGG: Item = registerSpawnEgg(SOLDIER_ZOMBIE)
     @JvmField val ROBO_ZOMBIE_SPAWN_EGG: Item = registerSpawnEgg(ROBO_ZOMBIE)
     @JvmField val PIRATE_CAPTAIN_SPAWN_EGG: Item = registerSpawnEgg(PIRATE_CAPTAIN)
@@ -473,6 +510,7 @@ object PazItems {
 
     /** Custom data components shown in item tooltips (Fabric: ItemComponentTooltipProviderRegistry). */
     fun registerTooltipAppenders(event: RegisterTooltipAppendersEvent) {
+        event.registerComponentAppenderBeforeAll(PazComponents.REWARD_LETTER_DATA, TooltipAppender.createComponentAppender(PazComponents.REWARD_LETTER_DATA))
         event.registerComponentAppenderBeforeAll(PazComponents.PROTECTS_HEAD, TooltipAppender.createComponentAppender(PazComponents.PROTECTS_HEAD))
         event.registerComponentAppenderBeforeAll(PazComponents.WORN_BODY_BLOCKER, TooltipAppender.createComponentAppender(PazComponents.WORN_BODY_BLOCKER))
         event.registerComponentAppenderAfterAll(PazComponents.DOOR_SHIELD, TooltipAppender.createComponentAppender(PazComponents.DOOR_SHIELD))
@@ -482,6 +520,7 @@ object PazItems {
         event.registerComponentAppenderAfterAll(PazComponents.SUN_COST, TooltipAppender.createComponentAppender(PazComponents.SUN_COST))
         event.registerComponentAppenderAfterAll(PazComponents.BRAINZ_ALLOY_COST, TooltipAppender.createComponentAppender(PazComponents.BRAINZ_ALLOY_COST))
         event.registerComponentAppenderAfterAll(PazComponents.LETTER_DATA, TooltipAppender.createComponentAppender(PazComponents.LETTER_DATA))
+        event.registerComponentAppenderAfterAll(PazComponents.ALMANAC_DATA, TooltipAppender.createComponentAppender(PazComponents.ALMANAC_DATA))
     }
 
     /** Fabric: DefaultItemComponentEvents.MODIFY. */

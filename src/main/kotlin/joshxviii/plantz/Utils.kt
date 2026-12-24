@@ -4,24 +4,17 @@ import joshxviii.plantz.PazMain.MODID
 import joshxviii.plantz.entity.Balloon
 import joshxviii.plantz.entity.plant.Plant
 import joshxviii.plantz.entity.plant.saveAsCompoundTag
-import net.minecraft.ChatFormatting
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
-import net.minecraft.world.InteractionHand
-import net.neoforged.neoforge.common.NeoForge
-import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent
 import net.minecraft.core.Vec3i
 import net.minecraft.core.component.DataComponents
-import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.chat.Component
 import net.minecraft.resources.Identifier
 import net.minecraft.server.level.ServerEntityGetter
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
-import net.minecraft.sounds.SoundEvents
 import net.minecraft.util.ARGB
 import net.minecraft.util.Mth
-import net.minecraft.world.InteractionResult
 import net.minecraft.world.damagesource.DamageSource
 import net.minecraft.world.damagesource.DamageTypes
 import net.minecraft.world.entity.*
@@ -47,6 +40,7 @@ import java.time.LocalDate
 import java.time.Month
 import java.time.MonthDay
 import java.time.temporal.ChronoUnit
+import java.util.Locale
 import kotlin.math.abs
 import kotlin.math.atan2
 import kotlin.math.pow
@@ -76,56 +70,6 @@ object SeasonalEvents {
 
     fun isChristmas(): Boolean =
         isNear(MonthDay.of(Month.DECEMBER, 25))
-}
-
-interface PlantHeadAttachment {
-    fun `plantz$hasPlantOnHead`(): Boolean
-    fun `plantz$getPlant`(): Plant?
-    /** Synced entity id of the worn plant, or -1. Valid on both sides. */
-    fun `plantz$getPlantId`(): Int
-
-    fun `plantz$setPlant`(value: Plant?)
-    fun `plantz$getPlantData`(): CompoundTag
-    fun `plantz$setPlantData`(value: CompoundTag)
-    companion object {
-        fun register() {
-            NeoForge.EVENT_BUS.addListener(PlayerInteractEvent.RightClickBlock::class.java) { event ->
-                val player = event.entity
-                if (event.hand != InteractionHand.MAIN_HAND || !player.mainHandItem.isEmpty) return@addListener
-                val result = placeWornPlant(player, event.level, event.pos, event.hitVec.direction)
-                if (result != InteractionResult.PASS) {
-                    event.isCanceled = true
-                    event.cancellationResult = result
-                }
-            }
-        }
-
-        fun wornPlant(player: Player): Plant? =
-            player.level().getEntity((player as PlantHeadAttachment).`plantz$getPlantId`()) as? Plant
-
-        fun placeWornPlant(player: Player, level: Level, clickedPos: BlockPos, face: Direction): InteractionResult {
-            if (!player.isSecondaryUseActive || player.isSpectator || face != Direction.UP) return InteractionResult.PASS
-            val plant = wornPlant(player) ?: return InteractionResult.PASS
-            if (!plant.canPlaceOn(level.getBlockState(clickedPos))) return InteractionResult.PASS
-
-            val placePos = clickedPos.above()
-            val spaceFree = level.getBlockState(placePos).getCollisionShape(level, placePos).isEmpty
-            if (!spaceFree || !plant.hasRoomAt(level, placePos)) return InteractionResult.FAIL // Sprout Squad: tall plants
-            if (level.getEntitiesOfClass(Plant::class.java, AABB(placePos)).any { it !== plant }) {
-                if (!level.isClientSide) {
-                    player.sendOverlayMessage(Component.translatable("message.sproutsquad.already_planted").withStyle(ChatFormatting.RED))
-                }
-                return InteractionResult.FAIL
-            }
-            if (level.isClientSide) return InteractionResult.SUCCESS
-
-            plant.detachFromEntity()
-            plant.deltaMovement = Vec3.ZERO
-            plant.snapTo(Vec3.atBottomCenterOf(placePos))
-            plant.playSound(SoundEvents.HARNESS_UNEQUIP)// TODO custom sounds
-            return InteractionResult.SUCCESS_SERVER
-        }
-    }
 }
 
 data class HSV(
@@ -209,6 +153,30 @@ fun Vec3.toAngle(): Float {
 
 fun Item.name(): Component = Component.translatable(this.descriptionId)
 
+fun AABB.clampSize(
+    maxSizeX: Double = 1.0,
+    maxSizeY: Double = 1.0,
+    maxSizeZ: Double = 1.0,
+): AABB {
+    val sx = xsize
+    val sy = ysize
+    val sz = zsize
+
+    if (sx <= maxSizeX && sy <= maxSizeY && sz <= maxSizeZ) return this
+
+    val cx = (minX + maxX) * 0.5
+    // Sprout Squad: from the feet up; around its middle a tall plant's box left the block the plant stands in
+    val cy = minY + sy.coerceAtMost(maxSizeY) * 0.5
+    val cz = (minZ + maxZ) * 0.5
+
+    return AABB.ofSize(
+        Vec3(cx, cy, cz),
+        sx.coerceAtMost(maxSizeX),
+        sy.coerceAtMost(maxSizeY),
+        sz.coerceAtMost(maxSizeZ),
+    )
+}
+
 fun Entity.getHeldBalloons(): List<Balloon> {
     return Leashable.leashableLeashedTo(this).filterIsInstance<Balloon>()
 }
@@ -218,14 +186,6 @@ fun Entity.canWearPlant(): Boolean {
             && this.isAlive && !this.isDeadOrDying && !this.isRemoved
             && !(this is ServerPlayer && (this.isSpectator))
 }
-fun Entity.tryToSetPlantOnHead(entityTag: CompoundTag): Boolean {
-    if (this.canWearPlant() && !(this as PlantHeadAttachment).`plantz$hasPlantOnHead`()) {
-        this.`plantz$setPlantData`(entityTag)
-        return true
-    }
-    return false
-}
-
 fun Entity.positionPlant(plant: Plant) {
     val moveFunction: MoveFunction = { entity: Entity, x: Double, y: Double, z: Double -> entity.setPos(x, y, z) }
     val living = this as? LivingEntity
@@ -308,7 +268,9 @@ fun Player.removeItemFromInventory(itemType: Item?, amount: Int = 1): Int {
     return inventory.clearOrCountMatchingItems({ it.`is`(itemType) }, false, amount, inventoryMenu.getCraftSlots())
 }
 
-fun clampYRot(yaw: Float): Float = Direction.fromYRot(yaw.toDouble()).toYRot()
+fun clampYRot(yaw: Float, flip: Boolean = false): Float = Direction.fromYRot(yaw.toDouble()).apply { if(flip) opposite }.toYRot()
+
+fun String.capitalize() = replaceFirstChar { if (it.isLowerCase()) it.titlecase(Locale.getDefault()) else it.toString() }
 
 fun Float.percentFormat(): String = "%.0f%%".format(this * 100)
 

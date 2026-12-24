@@ -330,7 +330,7 @@ object NeedleSpruceGameTests {
     private fun standOn(helper: GameTestHelper, ground: net.minecraft.world.level.block.Block): NeedleSpruce {
         helper.setBlock(SPOT.below(), ground)
         for (y in 0..3) helper.setBlock(SPOT.above(y), Blocks.AIR)
-        return helper.spawn(SquadEntities.NEEDLE_SPRUCE.get(), SPOT)
+        return helper.spawn(SquadEntities.NEEDLE_SPRUCE.get(), SPOT).also { it.setOnGround(true) } // a plant in the air is not on valid ground
     }
 
     private fun around(helper: GameTestHelper): AABB = AABB(helper.absolutePos(SPOT)).inflate(3.0)

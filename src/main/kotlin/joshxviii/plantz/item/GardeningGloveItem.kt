@@ -3,6 +3,7 @@ package joshxviii.plantz.item
 import joshxviii.plantz.PlantHeadAttachment
 import joshxviii.plantz.PazEnchantments
 import joshxviii.plantz.applyImpulse
+import joshxviii.plantz.entity.plant.Plant
 import joshxviii.plantz.entity.plant.WallNut
 import joshxviii.plantz.pazResource
 import joshxviii.plantz.removeItemFromInventory
@@ -10,6 +11,7 @@ import net.minecraft.ChatFormatting
 import net.minecraft.core.component.DataComponentGetter
 import net.minecraft.core.component.DataComponents
 import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.chat.Component
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.tags.BlockTags
@@ -66,7 +68,10 @@ class GardeningGloveItem(properties: Properties) : Item(properties) {
         /** The plant held by a glove that is about to break, dropped as its seed packet. */
         fun dropHeldPlant(item: ItemStack, owner: LivingEntity) {
             item.get(DataComponents.ENTITY_DATA)?.let { data ->
-                val breakItem = SeedPacketItem.stackFor(data.type())
+                // Sprout Squad: with what a dug-up plant keeps (its tier, a Marigold's colour)
+                val retained = CompoundTag()
+                (data.type().create(owner.level(), EntitySpawnReason.LOAD) as? Plant)?.let { data.loadInto(it); it.saveRetainedData(retained) }
+                val breakItem = SeedPacketItem.stackFor(data.type(), retained)
                 ItemEntity(owner.level(), owner.x, owner.eyeY, owner.z, breakItem).let {
                     owner.level().addFreshEntity(it)
                 }
@@ -170,12 +175,12 @@ class GardeningGloveItem(properties: Properties) : Item(properties) {
         plantData.loadInto(plantEntity)
         plantEntity.snapTo(pos)
         plantEntity.playSound(SoundEvents.SNOWBALL_THROW,  0.4f, 0.6f)
-        if (plantEntity is WallNut) plantEntity.roll(lookAngle, power = 0.7f * lobbingLevel)
-        else plantEntity.applyImpulse(lookAngle.scale(0.65 + 0.5 * lobbingLevel))
         if (!level.addFreshEntity(plantEntity)) {
             plantEntity.discard()
             return
         }
+        if (plantEntity is WallNut) plantEntity.roll(lookAngle, power = 0.7f * lobbingLevel)
+        else plantEntity.applyImpulse(lookAngle.scale(0.65 + 0.5 * lobbingLevel))
         removePlant(stack, livingEntity, livingEntity.usedItemHand)
     }
 

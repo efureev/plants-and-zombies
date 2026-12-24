@@ -12,6 +12,20 @@
         }
       },
       {
+        "when": "mummy",
+        "model": {
+          "type": "minecraft:model",
+          "model": "sproutsquad:item/spawn_egg/imp/mummy"
+        }
+      },
+      {
+        "when": "disco_ball",
+        "model": {
+          "type": "minecraft:model",
+          "model": "sproutsquad:item/spawn_egg/imp/disco_ball"
+        }
+      },
+      {
         "when": "pirate",
         "model": {
           "type": "minecraft:model",

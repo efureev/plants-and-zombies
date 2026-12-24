@@ -2,10 +2,11 @@ package joshxviii.plantz.item
 
 import joshxviii.plantz.*
 import joshxviii.plantz.block.entity.SunBatteryBlockEntity
+import joshxviii.plantz.entity.PlantPotMinecart
 import joshxviii.plantz.entity.plant.GraveBuster
-import joshxviii.plantz.entity.plant.PacketInteractionResult
+import joshxviii.plantz.entity.plant.MarigoldColor
 import joshxviii.plantz.entity.plant.Plant
-import joshxviii.plantz.entity.plant.processSeedPacketInteraction
+import joshxviii.plantz.entity.plant.PlantTier
 import net.minecraft.ChatFormatting
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
@@ -18,9 +19,10 @@ import net.minecraft.sounds.SoundEvents
 import net.minecraft.stats.Stats
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.InteractionResult
+import net.minecraft.world.entity.Entity
+import net.minecraft.world.entity.EntitySelector
 import net.minecraft.world.entity.EntitySpawnReason
 import net.minecraft.world.entity.EntityType
-import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.TamableAnimal
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.Item
@@ -36,16 +38,23 @@ import net.minecraft.world.level.gameevent.GameEvent
 import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.HitResult
 import java.util.*
-import kotlin.compareTo
 import kotlin.jvm.optionals.getOrNull
 
+/**
+ *TODO: create a centralized way to place / use plants
+ * Should work for [PlantHeadAttachment], [GardeningGloveItem], and [SeedPacketItem]
+ * Should work with Plant Interactions, Plant Pot Helmet.
+**/
 class SeedPacketItem(properties: Properties) : Item(properties) {
 
     override fun getName(itemStack: ItemStack): Component {
         val entityData = itemStack.get(DataComponents.ENTITY_DATA) ?: return super.getName(itemStack)
         val entityId = BuiltInRegistries.ENTITY_TYPE.getKey(entityData.type())
-
-        val entityName = Component.translatable("entity.${entityId.namespace}.${entityId.path}")
+        var entityName: Component = Component.translatable("entity.${entityId.namespace}.${entityId.path}")
+//        if (entityData.type() == PazEntities.MARIGOLD) {
+//            val color = MarigoldColor.fromName(entityData.copyTagWithoutId().getString("color").getOrNull())
+//            if (color != MarigoldColor.NONE) entityName = Component.translatable("entity.sproutsquad.marigold.color.${color.name.lowercase()}")
+//        }
         return Component.translatable("item.sproutsquad.seed_packet.entity", entityName)
     }
 
@@ -58,6 +67,8 @@ class SeedPacketItem(properties: Properties) : Item(properties) {
     }
 
     companion object {
+        val previewEntities = HashMap<EntityType<*>, Entity?>()
+
         fun use(level: Level, player: Player, hand: InteractionHand): InteractionResult {
             val itemStack = player.getItemInHand(hand)
 
@@ -137,6 +148,8 @@ class SeedPacketItem(properties: Properties) : Item(properties) {
                 face == Direction.UP
             )?: return InteractionResult.FAIL
             entityData.loadInto(entity)
+            // Sprout Squad: not for a glove that moves a plant (it healed it for free)
+            (entity as? Plant)?.applyAffinity(healToFull = consumeItem)
 
             if (entity is Plant) {
 
@@ -175,15 +188,15 @@ class SeedPacketItem(properties: Properties) : Item(properties) {
                 entity.yRot = yaw
                 entity.yHeadRot = yaw
                 entity.yBodyRot = yaw
-            }
 
-            entity.let {
-                val existingPlants = level.getEntitiesOfClass(Plant::class.java, AABB(it.blockPosition()))
-                if (existingPlants.isNotEmpty()) {
-                    player.sendOverlayMessage(
-                        Component.translatable("message.sproutsquad.already_planted").withStyle(ChatFormatting.RED)
-                    )
-                    return InteractionResult.FAIL
+                entity.let {
+                    // Sprout Squad: also not into the side of a plant wider than its block (a Corn Cannon)
+                    if (entity.isOverlappingWithOther() || entity.isInsideAnother()) {
+                        player.sendOverlayMessage(
+                            Component.translatable("message.sproutsquad.already_planted").withStyle(ChatFormatting.RED)
+                        )
+                        return InteractionResult.FAIL
+                    }
                 }
             }
 
@@ -224,6 +237,9 @@ class SeedPacketItem(properties: Properties) : Item(properties) {
             if (!level.getBlockState(pos).getCollisionShape(level, pos).isEmpty) return false
             val spawnPos = pos
 
+            val plantPotCart = level.getEntitiesOfClass(PlantPotMinecart::class.java, AABB(spawnPos), EntitySelector.NO_SPECTATORS).firstOrNull()
+            if (plantPotCart != null && plantPotCart.passengers.isNotEmpty()) return false // Sprout Squad: plants piled up in one cart
+
             val entity = entityType.create(
                 level,
                 EntityType.createDefaultStackConfig(level, itemStack, null),
@@ -234,8 +250,9 @@ class SeedPacketItem(properties: Properties) : Item(properties) {
             ) ?: return false
 
             entityData.loadInto(entity)
+            (entity as? Plant)?.applyAffinity(healToFull = true)
 
-            if (entity is Plant) {
+            if (plantPotCart == null && entity is Plant) {
                 val blockBelow = level.getBlockState(spawnPos.below())
                 if (!entity.canPlaceOn(blockBelow) || !entity.hasRoomAt(level, spawnPos)) return false // Sprout Squad: tall plants
 
@@ -255,6 +272,8 @@ class SeedPacketItem(properties: Properties) : Item(properties) {
                 entity.setOwnerReference(net.minecraft.world.entity.EntityReference.of(owner))
                 if (entity.isOverEntityLimit()) return false
             }
+            // Sprout Squad: only now that nothing refuses the plant; a refused one stayed in the cart, unseen, and blocked it
+            plantPotCart?.addPlant(entity)
 
             if (!level.addFreshEntity(entity)) {
                 entity.discard()
@@ -281,11 +300,17 @@ class SeedPacketItem(properties: Properties) : Item(properties) {
             }
         }
 
-        fun stackFor(type: EntityType<*>): ItemStack {
+        fun stackFor(type: EntityType<*>, retainedData: CompoundTag = CompoundTag()): ItemStack {
             val stack = ItemStack(PazItems.SEED_PACKET)
-            stack.set(DataComponents.ENTITY_DATA, TypedEntityData.of(type, CompoundTag()))
+            stack.set(DataComponents.ENTITY_DATA, TypedEntityData.of(type, retainedData))
 
             return stack
+        }
+
+        fun addToTooltip(lines: MutableList<Component>, itemStack: ItemStack) {
+            val type = typeFromStack(itemStack) ?: return
+            val tier = PlantTier.fromOrdinal(itemStack.get(DataComponents.ENTITY_DATA)?.copyTagWithoutId()?.getInt("tier")?.orElse(0) ?: 0)
+            lines.add(1, Component.translatable("item.sproutsquad.seed_packet.description", type.description.copy().withStyle(ChatFormatting.GRAY), tier.title))
         }
 
         fun typeFromStack(itemStack: ItemStack): EntityType<*>? {

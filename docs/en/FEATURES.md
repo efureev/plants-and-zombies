@@ -21,7 +21,7 @@ Contents: [Quick start](#quick-start) · [Plants](#plants) · [Zombies](#zombies
 
 - A seed packet ("Peashooter Seeds" and so on) holds one plant. Right-click the top of a block to plant it. Water plants (Sea-shroom, Tangle Kelp) are placed on the water surface.
 - Planting costs sun: the cost is shown in the packet's tooltip. Sun is taken from Sun items in your inventory and from Solar Batteries you carry. In creative mode planting is free and ignores limits.
-- The block below must suit the plant. Every plant grows on dirt, grass, mud, moss, clay, soul soil, nylium, dirt paths, flower pots, lily pads, farmland and plant pots. Some accept more: Cactus (sand, soul sand), Potato Mine (sand, gravel), Snow Pea, Ice-shroom and Needle Spruce (snow), Doom-shroom (gravel, basalt), Grave Buster (gravestones), Cherry Bomb and Coffee Bean (any solid block), Squash and Pumpkin (anything).
+- The block below must suit the plant. Every plant grows on dirt, grass, mud, moss, clay, soul soil, nylium, dirt paths, flower pots, lily pads, farmland and plant pots. Some accept more: Cactus (sand, soul sand), Potato Mine (sand, gravel), Snow Pea, Ice-shroom and Needle Spruce (snow), Doom-shroom (gravel, basalt), Grave Buster (gravestones), Cherry Bomb, Coffee Bean, Squash and Pumpkin (anything).
 - One plant per block. A plant standing on unsuitable ground or overlapping another one slowly dries out and takes damage.
 - A new plant faces you; in a pot it faces the same way as the pot.
 - A plant you plant is tamed to you.
@@ -58,7 +58,7 @@ Costs are defaults (server option `sunCosts`). Plant names link to their cards.
 |---|---|---|---|---|
 | <img src="../images/characters/sunflower.png" alt="" width="112"> | [Sunflower](characters/sunflower.md) | 5 | Makes sun by day | Plains, flower forests, oak and birch forests; Browncoat drop (1%) |
 | <img src="../images/characters/double_sunflower.png" alt="" width="112"> | [Double Sunflower](characters/double_sunflower.md) | 8 | Two heads, twice the Sunflower's sun | Sunflower seed mutation; crafting: 2 Sunflower seed packets, 7 sun; Poppy Rattle by day |
-| <img src="../images/characters/marigold.png" alt="" width="112"> | [Marigold](characters/marigold.md) | 5 | Does not fight; when "grown" gives treasure instead of seeds (see below) | Raid rewards of later waves |
+| <img src="../images/characters/marigold.png" alt="" width="112"> | [Marigold](characters/marigold.md) | 5 | Does not fight; when "grown" gives treasure instead of seeds (see below) | Boss bonus of a raid (a random color) |
 | <img src="../images/characters/potling.png" alt="" width="112"> | [Potling](characters/potling.md) | 3 | Sprout Squad's mascot: cheap sun maker | Crafting: flower pot, wheat seeds, 3 sun |
 | <img src="../images/characters/poppy_rattle.png" alt="" width="112"> | [Poppy Rattle](characters/poppy_rattle.md) | 6 | Grows a random plant's seed packet once by day and once by night, holds up to two | Crafting: poppy, torch, 6 sun |
 | <img src="../images/characters/sunshroom.png" alt="" width="112"> | [Sun-shroom](characters/sunshroom.md) | 6 | Mushroom that makes sun | Lush caves, dark forests, warped and crimson forests, mushroom fields; rarely plains |
@@ -66,7 +66,7 @@ Costs are defaults (server option `sunCosts`). Plant names link to their cards.
 | <img src="../images/characters/repeater.png" alt="" width="112"> | [Repeater](characters/repeater.md) | 7 | Shoots two peas | Peashooter seed mutation; early raid rewards |
 | <img src="../images/characters/ice_peashooter.png" alt="" width="112"> | [Snow Pea](characters/ice_peashooter.md) | 7 | Ice peas that Chill | Snowy and icy biomes; Zombie Yeti drop (6%); Winter Wonderland rewards |
 | <img src="../images/characters/fire_peashooter.png" alt="" width="112"> | [Fire Peashooter](characters/fire_peashooter.md) | 7 | Fire peas | Crimson Forest; Peashooter mutation there |
-| <img src="../images/characters/electric_peashooter.png" alt="" width="112"> | [Electric Peashooter](characters/electric_peashooter.md) | 8 | Electric peas (Electrified) | A Peashooter struck by lightning turns into one; mutation during thunderstorms; late raid rewards |
+| <img src="../images/characters/electric_peashooter.png" alt="" width="112"> | [Electric Peashooter](characters/electric_peashooter.md) | 8 | Electric peas (Electrified) | A Peashooter struck by lightning turns into one; mutation during thunderstorms; League of Awesome rewards |
 | <img src="../images/characters/cactus.png" alt="" width="112"> | [Cactus](characters/cactus.md) | 6 | Shoots needles | Deserts, badlands |
 | <img src="../images/characters/needle_spruce.png" alt="" width="112"> | [Needle Spruce](characters/needle_spruce.md) | 7 | Fires three needles at once; 40 health, 20-block range | Snowy slopes, groves; crafting: spruce sapling, 7 sun |
 | <img src="../images/characters/corn_cannon.png" alt="" width="112"> | [Corn Cannon](characters/corn_cannon.md) | 14 | Launches its cob like a rocket: a blast of 8 damage that spares players, pets and plants; 90 health, 5 to 40 blocks | Crafting: Kernel Pult seed packet, 8 sun |
@@ -75,22 +75,22 @@ Costs are defaults (server option `sunCosts`). Plant names link to their cards.
 | <img src="../images/characters/melonpult.png" alt="" width="112"> | [Melon-pult](characters/melonpult.md) | 10 | Lobs heavy melons | Jungles |
 | <img src="../images/characters/winter_melon.png" alt="" width="112"> | [Winter Melon](characters/winter_melon.md) | 12 | Lobs frozen melons (Chilled) | Melon-pult mutation in cold biomes; Winter Wonderland rewards |
 | <img src="../images/characters/wallnut.png" alt="" width="112"> | [Wall-nut](characters/wallnut.md) | 5 | Blocks zombies, deflects arrows, tridents, wind charges and rockets; can be rolled | Plains, forests; Browncoat drop (1%) |
-| <img src="../images/characters/explode_o_nut.png" alt="" width="112"> | [Explode-o-nut](characters/explode_o_nut.md) | 5 | A Wall-nut that explodes when it rolls into a mob or is killed by a hit | Wall-nut mutation |
+| <img src="../images/characters/explode_o_nut.png" alt="" width="112"> | [Explode-o-nut](characters/explode_o_nut.md) | 5 | A Wall-nut that explodes when it rolls into a mob or is killed by a hit | Wall-nut mutation; Half-Time rewards |
 | <img src="../images/characters/chomper.png" alt="" width="112"> | [Chomper](characters/chomper.md) | 7 | Swallows a mob whole and chews for a while (large mobs are immune) | Swamps, jungles |
 | <img src="../images/characters/cherrybomb.png" alt="" width="112"> | [Cherry Bomb](characters/cherrybomb.md) | 7 | Explodes | Basalt Deltas; bastion and village chests; Farmer; Digger Zombie drop (8%) |
 | <img src="../images/characters/potatomine.png" alt="" width="112"> | [Potato Mine](characters/potatomine.md) | 3 | Arms after about 10 s and explodes on contact; zombies do not target it | Farmer; village chests; Imp drop (5%); early raid rewards |
 | <img src="../images/characters/squash.png" alt="" width="112"> | [Squash](characters/squash.md) | 4 | Leaps onto a zombie within 3 blocks and squashes it, then is gone (single use) | Plains, savannas |
 | <img src="../images/characters/bonkchoy.png" alt="" width="112"> | [Bonk Choy](characters/bonkchoy.md) | 4 | Punches up close | Bamboo jungles, savannas; early raid rewards |
-| <img src="../images/characters/lightning_reed.png" alt="" width="112"> | [Lightning Reed](characters/lightning_reed.md) | 8 | Electric zaps (Electrified) | Swamps, rivers |
+| <img src="../images/characters/lightning_reed.png" alt="" width="112"> | [Lightning Reed](characters/lightning_reed.md) | 8 | Electric zaps (Electrified) | Swamps, rivers; League of Awesome rewards |
 | <img src="../images/characters/tanglekelp.png" alt="" width="112"> | [Tangle Kelp](characters/tanglekelp.md) | 2 | Water plant: grabs a mob and holds it (Tangled); zombies do not target it | Swamps, mangroves |
 | <img src="../images/characters/puffshroom.png" alt="" width="112"> | [Puff-shroom](characters/puffshroom.md) | 0 | Short-range spores | Dark forests, taigas, mushroom fields, caves |
 | <img src="../images/characters/scaredyshroom.png" alt="" width="112"> | [Scaredy-shroom](characters/scaredyshroom.md) | 3 | Long-range spores, hides when enemies come close | Same as Puff-shroom |
 | <img src="../images/characters/fumeshroom.png" alt="" width="112"> | [Fume-shroom](characters/fumeshroom.md) | 6 | A stream of toxic fumes (Toxic) | Same as Puff-shroom; mausoleum chests |
-| <img src="../images/characters/hypnoshroom.png" alt="" width="112"> | [Hypno-shroom](characters/hypnoshroom.md) | 7 | Whoever hits it is Hypnotized; releases a hypnosis cloud when it dies | Lush caves, dark and warped forests, mushroom fields; Disco Zombie drop (4%); early raid rewards |
-| <img src="../images/characters/iceshroom.png" alt="" width="112"> | [Ice-shroom](characters/iceshroom.md) | 5 | Freezes everything around it (Frozen) | Snowy taigas, groves, ice spikes, frozen peaks and oceans |
-| <img src="../images/characters/doomshroom.png" alt="" width="112"> | [Doom-shroom](characters/doomshroom.md) | 14 | Huge explosion | Basalt Deltas; bastion chests; late raid rewards |
+| <img src="../images/characters/hypnoshroom.png" alt="" width="112"> | [Hypno-shroom](characters/hypnoshroom.md) | 7 | Whoever hits it is Hypnotized; releases a hypnosis cloud when it dies | Lush caves, dark and warped forests, mushroom fields; early raid rewards; Disco rewards |
+| <img src="../images/characters/iceshroom.png" alt="" width="112"> | [Ice-shroom](characters/iceshroom.md) | 5 | Freezes everything around it (Frozen) | Snowy taigas, groves, ice spikes, frozen peaks and oceans; Winter Wonderland rewards |
+| <img src="../images/characters/doomshroom.png" alt="" width="112"> | [Doom-shroom](characters/doomshroom.md) | 14 | Huge explosion | Basalt Deltas; bastion chests |
 | <img src="../images/characters/seashroom.png" alt="" width="112"> | [Sea-shroom](characters/seashroom.md) | 0 | Water plant: water spores | Rivers, deep oceans; fishing; Pirate Captain Ghost drop (3%) |
-| <img src="../images/characters/coffeebean.png" alt="" width="112"> | [Coffee Bean](characters/coffeebean.md) | 2 | Wakes up a sleeping plant | Jungles; Winter Wonderland rewards |
+| <img src="../images/characters/coffeebean.png" alt="" width="112"> | [Coffee Bean](characters/coffeebean.md) | 2 | Wakes up a sleeping plant | Jungles |
 | <img src="../images/characters/grave_buster.png" alt="" width="112"> | [Grave Buster](characters/grave_buster.md) | 3 | Planted on a gravestone, eats it and leaves grave loot; zombies do not target it | Graveyard, Pale Garden; Grave Digger (10%) and Zombat (3%) drops; raid rewards; mausoleum chests |
 | <img src="../images/characters/pumpkin.png" alt="" width="112"> | [Pumpkin](characters/pumpkin.md) | 6 | Armor for another plant | Carving pumpkins (5.5%); Zomboween rewards |
 
@@ -103,6 +103,14 @@ About wild plants:
 **Pumpkin armor.** Use a Pumpkin seed packet on one of your plants (it costs the Pumpkin's 6 sun): the plant gets a pumpkin shell that absorbs 35 damage before breaking. You can also use another plant's seed packet on a planted Pumpkin to put that plant inside. Shears take the shell off a plant you may tend and give the Pumpkin seed packet back; they wear by 1.
 
 **Plantz Flag power-up.** Plants within 5 blocks of a [Plantz Flag](#flags) act 20% faster.
+
+### Tiers
+
+A plant has a tier, from I to V. Every tier above the first adds to what the plant is good at: its strength, armor, health, action speed or its speciality (the amount of sun, for example). How much is each plant's own, a "growth per tier" in `data/<namespace>/plant_affinity/<plant>.json`: a Peashooter gains 80% strength, 25% health and 15% speed with every tier, a Wall-nut 50% health, 25% armor and 20% strength.
+
+- From tier II the name of the plant and of its seed packet shows the tier, and the packet has a look of its own. A plant keeps its tier when it is dug up, carried or worn. [Jade](https://modrinth.com/mod/jade) shows it too.
+- A higher tier brings more rolls when a plant gives seeds, a Marigold its treasure or a Grave Buster its loot.
+- There is no way to raise a tier in survival yet: the original has not added one. With commands: `/summon sproutsquad:peashooter ~ ~ ~ {tier:2}` (0 is tier I, 4 is tier V).
 
 ### Sleep, mushrooms and coffee
 
@@ -176,10 +184,12 @@ Server option `coopPlanting` (on by default): any player can dig up, feed and co
 <!-- pictures: gardening_glove -->
 <p><img src="../images/items/gardening_glove.png" alt="Gardening Glove" title="Gardening Glove" width="112"></p>
 
+Leaving the game, changing dimension or getting into a boat keeps the plant on your head.
+
 **Gardening Glove** (Farmer level 3, late raid rewards; 325 durability, repaired with leather):
 
 - right-click your plant to pet it;
-- sneak and right-click to pick the plant up with all its data, then right-click a block to put it down without paying sun again;
+- sneak and right-click to pick the plant up with all its data, then right-click a block or a Minecart with Plant Pot to put it down without paying sun again;
 - right-click a fully grown crop to harvest it, and it is replanted if you have its seeds;
 - punch a Wall-nut to roll it;
 - +1.5 blocks of reach to mobs;
@@ -204,6 +214,7 @@ Zombies spawn in the dark like vanilla monsters, never on Peaceful. In the Grave
 | <img src="../images/characters/all_star.png" alt="" width="112"> | [All Star](characters/all_star.md) | Common biomes | Charges and tramples |
 | <img src="../images/characters/grave_digger.png" alt="" width="112"> | [Grave Digger](characters/grave_digger.md) | Common biomes | Digs up gravestones while chasing you, then retreats |
 | <img src="../images/characters/imp.png" alt="" width="112"> | [Imp](characters/imp.md) | Common biomes | Small and quick, its bite can be Toxic |
+| <img src="../images/characters/electric_slide.png" alt="" width="112"> | [Electric Slide](characters/electric_slide.md) | Common biomes above sea level, only in a thunderstorm | Roller skater with electric attacks |
 | <img src="../images/characters/zombie_yeti.png" alt="" width="112"> | [Zombie Yeti](characters/zombie_yeti.md) | Snowy and cold biomes, icy peaks | Throws powder snow (Chilled) |
 | <img src="../images/characters/zombat.png" alt="" width="112"> | [Zombat](characters/zombat.md) | Graveyard, even by day | Flies, heals itself when it hurts a mob |
 | <img src="../images/characters/zombie_goat.png" alt="" width="112"> | [Zombie Goat](characters/zombie_goat.md) | Snowy slopes, peaks, groves, windswept hills, at night | 40% of them carry an Imp rider (Sprout Squad) |
@@ -220,7 +231,6 @@ Only in raids (or from spawn eggs):
 | <img src="../images/characters/super_brainz.png" alt="" width="112"> | [Super Brainz](characters/super_brainz.md) | Energy beams and punches |
 | <img src="../images/characters/gargantuar.png" alt="" width="112"> | [Gargantuar](characters/gargantuar.md) | Huge, smashes and throws Imps |
 | <img src="../images/characters/baron_von_bats.png" alt="" width="112"> | [Baron Von Bats](characters/baron_von_bats.md) | Boss: summons Zombats, transforms |
-| <img src="../images/characters/electric_slide.png" alt="" width="112"> | [Electric Slide](characters/electric_slide.md) | Roller skater with electric attacks |
 
 ### Variants
 
@@ -233,11 +243,16 @@ Only in raids (or from spawn eggs):
 | <img src="../images/characters/browncoat_balloon.png" alt="" width="112"> | Browncoat | Balloon Zombie | floats on balloons; drops balloons |
 | <img src="../images/characters/imp_yeti.png" alt="" width="112"> | Imp | Yeti Imp | snowy biomes, Winter Wonderland; its bite Chills |
 | <img src="../images/characters/imp_pirate.png" alt="" width="112"> | Imp | Pirate Imp | Pirate Invasion; arrives in an explosive barrel |
+| <img src="../images/characters/imp_mummy.png" alt="" width="112"> | Imp | Mummy Imp | deserts and badlands; its bite can Wither |
+| <img src="../images/characters/imp_disco_ball.png" alt="" width="112"> | Imp | Disco Ball Imp | Disco of the Undead; rolls up in a mirror ball and explodes |
+| <img src="../images/characters/digger_zombie_explorer.png" alt="" width="112"> | Digger Zombie | Explorer Zombie | deserts and badlands |
 | <img src="../images/characters/gargantuar_pirate.png" alt="" width="112"> | Gargantuar | Pirate Gargantuar | Gargantuar boss of a Pirate Invasion |
 | <img src="../images/characters/super_brainz_toxic.png" alt="" width="112"> <img src="../images/characters/super_brainz_electro.png" alt="" width="112"> | Super Brainz | Toxic, Electro | League of Awesome; Toxic also in Zomboween |
 | <img src="../images/characters/all_star_giga.png" alt="" width="112"> | All Star | Giga-Football Zombie | boss |
 | <img src="../images/characters/electric_slide_boogaloo.png" alt="" width="112"> | Electric Slide | Electric Boogaloo | boss |
 | <img src="../images/characters/robo_zombie_general.png" alt="" width="112"> | Robo-Zombie | Robo-General | boss |
+
+A plain Browncoat may crackle with electricity (up to about 1% of natural spawns, more on high local difficulty). Come within 10 blocks, and lightning turns it into a Super Brainz.
 
 The Halloween season is from 14 days before to 1 day after 31 October (by the real date).
 
@@ -263,7 +278,7 @@ A rare leader zombie (zombie, husk, drowned, Browncoat, Newspaper Zombie, Soldie
 <!-- pictures: gravestone -->
 <p><img src="../images/items/gravestone.png" alt="Gravestone" title="Gravestone" width="112"></p>
 
-A Gravestone raises a zombie every 20–30 seconds when it is dark and a player is within 24 blocks (server option `graveStoneActivationRange`); in the Graveyard it works by day too. It keeps no more than two of its own zombies alive and waits while three zombies are near. It can only be picked up with Silk Touch. Plant a Grave Buster on it to remove it and get grave loot: Ominous Bottles, cones, newspapers, Ducky Tubes, Brainz Alloy, ingots and emeralds.
+A Gravestone raises a zombie every 20–30 seconds when it is dark and a player is within 24 blocks (server option `graveStoneActivationRange`); in the Graveyard it works by day too. It keeps no more than two of its own zombies alive and waits while three zombies are near. It can only be picked up with Silk Touch. Plant a Grave Buster on it to remove it and get grave loot: Ominous Bottles, cones, newspapers, Ducky Tubes, brains, ingots and emeralds.
 
 ## Raids
 
@@ -271,7 +286,7 @@ A Gravestone raises a zombie every 20–30 seconds when it is dark and a player 
 
 | | Flag | How to get | What it does |
 |---|---|---|---|
-| <img src="../images/items/brainz_flag.png" alt="" width="112"> | Brainz Flag | Leader zombies, Grave Digger (5%), Wandering Trader (12 emeralds), Graveyard mausoleum chest (always) | Decoration; ingredient of the Plantz Flag |
+| <img src="../images/items/brainz_flag.png" alt="" width="112"> | Brainz Flag | Leader zombies, Grave Digger (5%), Wandering Trader (12 emeralds), Graveyard mausoleum chest (always), or 8 brains around a Plantz Flag | Decoration; ingredient of the Plantz Flag |
 | <img src="../images/items/plantz_flag.png" alt="" width="112"> | Plantz Flag | Brainz Flag + 8 sun | Center of a raid; plants within 5 blocks act 20% faster; held in hand: +20% movement and attack speed |
 
 - Both flags are placed while sneaking.
@@ -307,7 +322,7 @@ After the credits ("The Zombies are coming back stronger...") waves are about 20
 |---|---|---|
 | Bucket Brigade (`bucket_brigade`) | 1–4 | Browncoats and Newspaper Zombies with buckets, iron armor and iron door shields |
 | Half-Time Showdown (`halftime_showdown`) | 2–6 | All Stars, Imps in football helmets, Browncoats on balloons |
-| Disco of the Undead (`disco_party`) | 4–15 | Disco Zombies, party hats, balloons; Electric Slide from wave 8 |
+| Disco of the Undead (`disco_party`) | 4–15 | Disco Zombies, Disco Ball Imps, party hats, balloons; Electric Slide from wave 8 |
 | Zomboween (`zomboween`) | 4–11 | Halloween season only: Vampire Zombies, pumpkin heads, Zombats, Grave Diggers, then Toxic Super Brainz or Pirate Captain Ghosts |
 | Winter Wonderland (`winter_wonderland`) | 5–9 | Snowcoats in frost-walking boots, Yeti Imps, Zombie Yetis |
 | Pirate Invasion (`pirate_invasion`) | 9–15 | Buccaneers with swords, Pirate Imps, Pirate Captains |
@@ -334,26 +349,27 @@ The Giga-Football Zombie, Electric Boogaloo and Robo-General are enlarged versio
 
 - **Victory**: when the last zombie of the final wave dies, fireworks go off and every player in the raid gets **Hero of the Garden** for 60 minutes.
 - **Defeat**: if the flag is destroyed, the remaining zombies vanish and there are no rewards.
-- **Collecting the reward**: while you have Hero of the Garden, right-click any Mailbox. It throws out one reward for every completed wave, chosen by the type of that wave, plus a bonus for every wave that had a boss. The effect ends then. Rewards of several raids add up until you collect them.
+- **Collecting the reward**: while you have Hero of the Garden, right-click any Mailbox. It throws out a reward for every completed wave: things for a default wave, a **reward letter** for a special one, plus a bonus for every wave that had a boss. The effect ends then. Rewards of several raids add up until you collect them.
+- **Reward letter**: named after its wave and glowing. Right-click with it to open it: treasure of that wave and brains fall out. Letters can be kept, traded and sent by mail unopened.
 
-| Rewards of | Typical contents |
-|---|---|
-| Default waves 1–8 | Food, iron, gold, emeralds; Bottles of Sun; Potato Mine, Bonk Choy, Repeater and Hypno-shroom seeds; tools, experience bottles, Brainz Alloy, cones, Ducky Tube |
-| Default waves from 9 | Golden apples, Brainz Alloy, emeralds, diamonds; Marigold, Grave Buster, Doom-shroom and Electric Peashooter seeds; diamond tools, potions, Smite and Lobbing books, Watering Can, Gardening Glove, Plant Pot Helmet |
-| Bucket Brigade | Buckets, cones, Brainz Alloy, Ducky Tube |
-| Half-Time Showdown | Football Helmet, balloons |
-| Disco of the Undead | Party Hat, balloons, fireworks, a jukebox, the music disc |
-| Zomboween | Pumpkin and Grave Buster seeds, jack o'lanterns, candles, pumpkin pie |
-| Winter Wonderland | Coffee Bean, Snow Pea and Winter Melon seeds; powder snow, blue ice, Frost Walker books |
-| Pirate Invasion | Gold, TNT, Protection, Looting and Fortune books, treasure maps, a trident, a crossbow, enchanted golden apples, diamonds |
-| Robo Army | Netherite scrap, diamonds, gold blocks; Brainzium, Dye Blaster, blueprints of all four machines |
-| League of Awesome | Enchanted golden apples, diamonds, gold blocks; Brainzium, balloons |
-| Boss bonus | 12–24 tacos, balloons, garden gnomes or a lawn flamingo; Brainzium (25%) |
+| Rewards of | Typical contents | Brains |
+|---|---|---|
+| Default waves 1–8 | Food, iron, gold, emeralds; Bottles of Sun; Potato Mine, Bonk Choy, Repeater and Hypno-shroom seeds; tools, potions, experience bottles | rarely 1–2 |
+| Default waves from 9 | Golden apples, emeralds, diamonds; Grave Buster seeds; diamond tools, potions, Smite and Lobbing books, Watering Can, Gardening Glove, Plant Pot Helmet | rarely 1–2 |
+| Bucket Brigade | Sunflower, Peashooter and Wall-nut seeds | 1–2 |
+| Half-Time Showdown | Football Helmet, Explode-o-nut seeds, enchanted books | 1–3 |
+| Disco of the Undead | Party Hat, balloons, cake, Hypno-shroom seeds, Roller Skates; fireworks, a jukebox, the music disc | 3–10, and as many again |
+| Zomboween | Pumpkin and Grave Buster seeds, rarely Baron's Staff; jack o'lanterns, candles, pumpkin pie | 5–10 |
+| Winter Wonderland | Snow Pea, Ice-shroom and Winter Melon seeds, enchanted books; powder snow, blue ice, Frost Walker books | 2–5 |
+| Pirate Invasion | Gold blocks, emeralds, TNT, enchanted books, Cherry Bomb seeds | 3–8 |
+| Robo Army | Brainz Alloy, Dye Blaster, a Solar Battery, Fire Peashooter seeds, enchanted books; Brainzium and blueprints of all four machines | 10–16 |
+| League of Awesome | Brainz Alloy, diamonds, Electric Peashooter and Lightning Reed seeds; Brainzium, balloons | 10–16 |
+| Boss bonus | 12–24 tacos, balloons, garden gnomes, a lawn flamingo or Marigold seeds of a random color; Brainzium (25%) | 2–5 (40%) |
 
 ### Raid screen and music
 
 - The raid screen shows the waves, the zombies' remaining health, the flag's health and the boss chance. The client option `showRaidUi` hides it.
-- The raid has its own layered soundtrack, "Loon Griefers" by Patrika: calmer or more intense layers depending on the wave, a theme for every special wave, and a faster tempo in the last minute of a final or boss wave. It plays on the Music volume.
+- The raid has its own layered soundtrack, "Loon Griefers" by Patrika: calmer or more intense layers depending on the wave, a theme for every special wave, and a faster tempo in the last minute of a final or boss wave. It plays on the Music volume, or on the Ambient or UI one: a client option (`raidMusicChannel`).
 
 ## Battle machines and blueprints
 
@@ -367,20 +383,25 @@ A blueprint builds a machine. Right-click a block with it: the machine appears f
 | <img src="../images/characters/zombie_turret.png" alt="" width="112"> | [Zombie Turret](characters/zombie_turret.md) | 12 | Shoots laser bolts |
 | <img src="../images/characters/electro_turret.png" alt="" width="112"> | [Electro Turret](characters/electro_turret.md) | 10 | Zaps mobs within about 8 blocks and Electrifies them |
 | <img src="../images/characters/zombie_drone.png" alt="" width="112"> | [Zombie Drone](characters/zombie_drone.md) | 8 | Flies and attacks |
-| <img src="../images/characters/lawn_mower.png" alt="" width="112"> | [Lawn Mower](characters/lawn_mower.md) | 14 | The last line of defence: waits until a monster comes right up to its front, then drives up to 40 blocks (or until it hits a wall) and mows down every monster on its way; bosses take 40 damage. Used up after one run, placed with its handle toward you, and only a player can break it |
+| <img src="../images/characters/lawn_mower.png" alt="" width="112"> | [Lawn Mower](characters/lawn_mower.md) | 14 | The last line of defence: waits until a monster comes right up to its front, then drives up to 40 blocks (or until it hits a wall) and mows down every monster on its way; bosses take 40 damage. Used up after one run, placed with its handle toward you, and only a player can break it. Can also be pushed by its handle to mow grass, or started with redstone |
 
 - Blueprints: Engineer Zombie (8.5%, one of its three machines), the Robo Army treasure (all four machines, the Lawn Mower is rare) and the workshop chest of the [Robo Junkyard](STRUCTURES.md#robo-junkyard) (always one, the Lawn Mower is rare). Costs are set by the server option `alloyCosts`.
 - In Sprout Squad a machine you build is **yours**: it attacks only hostile mobs (not creepers, not neutral mobs such as endermen), never hurts players, plants or other players' machines, ignores the raid flag and never despawns, even on Peaceful. No machine calls reinforcements when it is hit. A one-shot attack deals 40 damage to bosses instead of killing them. Machines built by Engineer Zombies stay hostile.
 
+<!-- pictures: brain -->
+<p><img src="../images/items/brain.png" alt="Brain" title="Brain" width="112"></p>
+
+**Brains** drop from any zombie, vanilla ones included, killed by a player or a plant: 1.5% (not from Zombats, Zombie Goats and robots). A Gargantuar always drops 3–5, Super Brainz 2–3 (15%). They are in grave loot, mausoleum chests and raid rewards. Brains make Brainz Alloy and the Brainz Flag.
+
 <!-- pictures: brainz_alloy -->
 <p><img src="../images/items/brainz_alloy.png" alt="Brainz Alloy" title="Brainz Alloy" width="112"></p>
 
-**Brainz Alloy** comes from zombies: a Gargantuar always drops 18–25, a Robo-Zombie 2–5 (90%), Super Brainz 1–3 (70%), an Engineer 1–2 (30%). It is also found in grave loot, mausoleum chests, Robo Junkyard chests and barrels and raid rewards, and 1 Brainzium + 4 copper ingots + 4 iron ingots make 16. It builds machines, repairs the Dye Blaster and is used for Brainz Alloy blocks (block, stairs, slab, smooth, treaded, reinforced, fence, door, trapdoor), the Solar Battery, the Collection Box and the Time Machine.
+**Brainz Alloy** is made from a brain, a gold ingot, a copper ingot and an iron ingot: one piece of alloy. A Robo-Zombie drops 2–5 (90%), an Engineer 1–2 (15%); it is also found in mausoleum chests, Robo Junkyard chests and barrels and the rewards of the Robo Army and the League of Awesome. It builds machines, repairs the Dye Blaster and is used for Brainz Alloy blocks (block, stairs, slab, smooth, treaded, reinforced, fence, door, trapdoor), the Solar Battery, the Collection Box and the Time Machine.
 
 <!-- pictures: brainzium -->
 <p><img src="../images/items/brainzium.png" alt="Brainzium" title="Brainzium" width="112"></p>
 
-**Brainzium** is a rare glowing material: 25% in a boss bonus, and in the Robo Army and League of Awesome treasure. It is used for Brainz Alloy and the Time Machine.
+**Brainzium** is a rare glowing material: 25% in a boss bonus, and in the Robo Army and League of Awesome treasure. It is used for the Time Machine.
 
 ## Items and blocks
 
@@ -430,9 +451,9 @@ Potions are brewed from an Awkward Potion; gunpowder turns them into splash poti
 | <img src="../images/items/door_shield.png" alt="" width="112"> | Door Shield | Any door + a shield | A shield that looks like the door |
 | <img src="../images/items/newspaper.png" alt="" width="112"> | Newspaper | Newspaper Zombie (5%), grave loot | Blocks from the front like a flimsy shield; used for Mailboxes |
 | <img src="../images/items/ducky_tube.png" alt="" width="112"> | Ducky Tube | Fishing treasure, grave loot, raid rewards | Worn as leggings, keeps you afloat in water |
-| <img src="../images/items/roller_skates.png" alt="" width="112"> | Roller Skates | Electric Slide (2%) | Much faster, even more so while sprinting |
+| <img src="../images/items/roller_skates.png" alt="" width="112"> | Roller Skates | Electric Slide (1%), Disco rewards | Much faster, even more so while sprinting. Jump onto a rail, a chain, iron bars or a Brainz Alloy fence at speed to grind along it, round bends and uphill too; jump off for a boost |
 | <img src="../images/items/dye_blaster.png" alt="" width="112"> | Dye Blaster | Soldier Zombie (2%), Robo Army rewards | Hold use to fire paint balls; uses dye from your inventory as ammo, a 40% chance per shot to use up the loaded dye; Painted |
-| <img src="../images/items/baron_staff.png" alt="" width="112"> | Baron's Staff | Baron Von Bats (8.5%) | Fires an energy beam (7 damage, 14 blocks) |
+| <img src="../images/items/baron_staff.png" alt="" width="112"> | Baron's Staff | Baron Von Bats (4%), rarely Zomboween rewards | Fires an energy beam (7 damage, 14 blocks) |
 
 <!-- pictures: taco -->
 <p><img src="../images/items/taco.png" alt="Taco" title="Taco" width="112"></p>
@@ -451,6 +472,16 @@ Taco: food (9 hunger). Recipe: bread, cooked beef, beetroot, carrot; there is a 
 - **Collection Box**: 5 Brainz Alloy, a newspaper, 2 redstone and a mailbox. Choose a target mailbox in it; a redstone pulse sends its contents there.
 - Mail for a mailbox in an area that is not loaded waits and arrives when that area loads. The list shows the mailboxes whose area has been loaded since the server started, by the name and color they had then.
 - A Mailbox is also where raid rewards are collected.
+- **Letter**: 3 newspapers and 3 paper. Write a text, attach one item if you like, and sign it: after that it cannot be changed. Send it through a Mailbox. A blank letter can be taken apart into 3 newspapers.
+
+### Almanac
+
+<!-- pictures: almanac -->
+<p><img src="../images/items/almanac.png" alt="Almanac" title="Almanac" width="112"></p>
+
+A book to collect seed packets in, one of every plant. Open it and put a packet in its place (or shift-click it); choose a plant to see its portrait and how it grows with its tier. An Almanac belongs to the first player who opens it: others can look, but not take. The collection belongs to the player, not to the book, so a lost Almanac loses nothing. The zombie bestiary has a tab, but no content yet: the original is still working on it.
+
+The Almanac has no recipe yet; it is in the creative tab.
 
 ### Decorations and other blocks
 
@@ -571,10 +602,11 @@ Zombie drops (seed packets, Brainz Alloy, equipment) need a kill by a player or 
 |---|---|---|
 | `showSunInfo` | `false` | Sun Info HUD: your total sun and the cost of the held seed packet |
 | `showRaidUi` | `true` | Raid screen |
-| `splitItemTabs` | `false` | Separate creative tabs for seed packets and zombies, plus eggs for every variant and loadout, blueprints and machine eggs |
+| `raidMusicChannel` | `MUSIC` | Which volume slider raid music follows: `MUSIC`, `AMBIENT` or `UI` |
+| `splitItemTabs` | `true` | Separate creative tabs for seed packets and zombies, plus eggs for every variant and loadout, blueprints and machine eggs |
 | `showDebugInfo` | `false` | Debug labels over plants, zombies and flags |
 
-The first three can be changed in game with `/pz options`.
+All but the last can be changed in game with `/pz options`.
 
 ## Characters
 
@@ -595,7 +627,7 @@ A name tag with one of these names gives a character a special look; letter case
 | <img src="../images/characters/browncoat_tugboat.png" alt="" width="112"> | [Browncoat](characters/browncoat.md) | `Tugboat` |
 | <img src="../images/characters/browncoat_mustache.png" alt="" width="112"> | [Browncoat](characters/browncoat.md) | `Mustache` |
 
-A Marigold can also be dyed: right-click your own one with any dye (16 colors, see [its card](characters/marigold.md)).
+A Marigold can also be dyed: right-click your own one with any dye (16 colors, see [its card](characters/marigold.md)). Its seed packet keeps the color.
 
 ## Not available in survival
 
@@ -603,4 +635,5 @@ A Marigold can also be dyed: right-click your own one with any dye (16 colors, s
 - **Gnome Space** has no entrance.
 - **Zomboss**: the wave and the boss exist in the command lists, but they contain no zombies and never come up by themselves.
 - **[Garden Gnome](characters/gnome.md)** (the mob) does not spawn naturally; its spawn egg is shown only with `splitItemTabs`.
-- **[Royal Sunflower](characters/royal_sunflower.md)**, **[Citron](characters/citron.md)** and the **Letter** appear in the creative tabs only with `enableExperimentalFeatures`.
+- **[Royal Sunflower](characters/royal_sunflower.md)**, **[Citron](characters/citron.md)**, **[Ra Zombie](characters/ra_zombie.md)** and his **Sun Staff** appear in the creative tabs only with `enableExperimentalFeatures`.
+- **Plant tiers** above the first and the **Almanac** have no way to get them in survival yet.

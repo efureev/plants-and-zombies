@@ -49,7 +49,7 @@ interface GardenHeroRewards {
     companion object {
         fun collectRewards(player: ServerPlayer): MutableList<CompletedWave> {
             player as GardenHeroRewards
-            return player.`plantz$getWaveList`()
+            return player.`plantz$getWaveList`().toMutableList()
         }
         fun setPlayerRewards(player: ServerPlayer, waves: List<CompletedWave>) {
             player as GardenHeroRewards
@@ -94,15 +94,19 @@ data class RaiderRecord(val uuid: UUID, val wave: Int, val health: Float, val po
 
 class PazZombieGroupData(
     val isRaider: Boolean = false,
+    val isBoss: Boolean = false,
     val isCountedTowardRaidHealth: Boolean = true,
     val ignoreFlag: Boolean = false,
-    isBaby: Boolean = false
+    /** Sprout Squad: null leaves it to chance; false for everyone meant no baby Browncoats in raids. */
+    val babies: Boolean? = null,
 ) : Zombie.ZombieGroupData(
-    isBaby,
+    babies ?: false,
     false
 )
 
 interface ZombieRaider {
+    fun `plantz$getRaidPoints`(): Int
+    fun `plantz$setRaidPoints`(value: Int)
     fun `plantz$getIsFromRaid`(): Boolean
     fun `plantz$setIsFromRaid`(value: Boolean)
     fun `plantz$getAddsHealthToRaid`(): Boolean

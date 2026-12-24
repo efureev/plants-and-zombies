@@ -2,29 +2,40 @@
   "type": "minecraft:generic",
   "pools": [
     {
-      "rolls": {
-        "type": "minecraft:uniform",
-        "min": 1,
-        "max": 2
-      },
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "sproutsquad:seed_packet",
+          "weight": 22,
+          "modifier": [
+            { "type": "minecraft:set_components", "components": { "minecraft:entity_data": { "id": "sproutsquad:pumpkin" } } }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "sproutsquad:seed_packet",
+          "weight": 22,
+          "modifier": [
+            { "type": "minecraft:set_components", "components": { "minecraft:entity_data": { "id": "sproutsquad:grave_buster" } } }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "sproutsquad:baron_staff",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "rolls": 1,
       "entries": [
         {
           "type": "minecraft:loot_table",
-          "value": "sproutsquad:raid/default_hard/materials",
-          "weight": 15
-        },
-        {
-          "type": "minecraft:loot_table",
-          "value": "sproutsquad:raid/zomboween/seeds",
-          "weight": 6
-        },
-        {
-          "type": "minecraft:loot_table",
-          "value": "sproutsquad:raid/zomboween/treasure",
-          "weight": 12
+          "value": "sproutsquad:raid/zomboween/treasure"
         }
       ]
     }
   ],
-  "random_sequence": "sproutsquad:raid/default_mail_rewards"
+  "random_sequence": "sproutsquad:raid/mail_reward_zomboween"
 }

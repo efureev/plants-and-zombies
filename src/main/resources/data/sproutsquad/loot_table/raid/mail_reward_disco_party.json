@@ -1,0 +1,65 @@
+{
+  "type": "minecraft:generic",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "sproutsquad:brain",
+          "weight": 60,
+          "modifier": [
+            { "type": "minecraft:set_count", "count": { "type": "minecraft:uniform", "min": 3, "max": 10 } }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.45
+      },
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "sproutsquad:balloons",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:cake",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "name": "sproutsquad:seed_packet",
+          "weight": 10,
+          "modifier": [
+            { "type": "minecraft:set_components", "components": { "minecraft:entity_data": { "id": "sproutsquad:hypnoshroom" } } }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "sproutsquad:party_hat",
+          "weight": 7
+        },
+        {
+          "type": "minecraft:item",
+          "name": "sproutsquad:roller_skates",
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "sproutsquad:raid/disco/treasure"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "sproutsquad:raid/mail_reward_disco_party"
+}

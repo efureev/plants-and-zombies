@@ -12,6 +12,8 @@ import dev.efureev.sproutsquad.fixes.OriginalBugsGameTests
 import dev.efureev.sproutsquad.fixes.OriginalGapsGameTests
 import dev.efureev.sproutsquad.fixes.PortGameTests
 import dev.efureev.sproutsquad.fixes.RaidGameTests
+import dev.efureev.sproutsquad.fixes.UpstreamPortGameTests
+import dev.efureev.sproutsquad.fixes.UpstreamReviewGameTests
 import dev.efureev.sproutsquad.machines.MachinesGameTests
 import dev.efureev.sproutsquad.structures.StructuresGameTests
 import joshxviii.plantz.PazMain
@@ -222,6 +224,25 @@ object SquadGameTests {
         Test("item_alloy_drops", ItemGameTests::alloyDrops),
         Test("item_glove_leaves_stems", ItemGameTests::gloveLeavesStems),
         Test("item_watering_can_keeps_adventure_rules", ItemGameTests::wateringCanKeepsAdventureRules),
+        Test("port_tier_survives_reload", UpstreamPortGameTests::tierSurvivesReload),
+        Test("port_own_plants_have_affinity", UpstreamPortGameTests::ownPlantsHaveAffinity),
+        Test("port_marigold_color_migrates", UpstreamPortGameTests::marigoldColorMigrates),
+        Test("port_reward_letters", UpstreamPortGameTests::rewardLetters),
+        Test("port_almanac_keeps_packets", UpstreamPortGameTests::almanacKeepsPackets),
+        Test("port_skates_grind_rails", UpstreamPortGameTests::skatesGrindRails, structure = id("gametest/lane")),
+        Test("port_mower_drives_on_redstone", UpstreamPortGameTests::mowerDrivesOnRedstone, maxTicks = 400, structure = id("gametest/lane")),
+        Test("port_mower_follows_its_handle", UpstreamPortGameTests::mowerFollowsItsHandle, maxTicks = 400, structure = id("gametest/lane")),
+        Test("port_brains_drop", UpstreamPortGameTests::brainsDrop),
+        Test("port_worn_plant_leaves_with_player", UpstreamPortGameTests::wornPlantLeavesWithItsPlayer),
+        Test("review_almanac_stays_with_opened", UpstreamReviewGameTests::almanacStaysWithTheOpenedOne),
+        Test("review_dispenser_fills_a_cart_once", UpstreamReviewGameTests::dispenserFillsACartOnce),
+        Test("review_one_plant_per_block", UpstreamReviewGameTests::onePlantPerBlock, structure = id("gametest/lane")),
+        Test("review_tier_in_a_pumpkin", UpstreamReviewGameTests::tierInAPumpkin),
+        Test("review_teleport_ends_the_grind", UpstreamReviewGameTests::teleportEndsTheGrind, structure = id("gametest/lane")),
+        Test("review_mower_asks_for_leave", UpstreamReviewGameTests::mowerAsksForLeave),
+        Test("review_raid_browncoats_may_be_babies", UpstreamReviewGameTests::raidBrowncoatsMayBeBabies),
+        Test("review_old_imp_keeps_no_barrel", UpstreamReviewGameTests::oldImpKeepsNoBarrel),
+        Test("review_newspaper_only_of_a_blank_letter", UpstreamReviewGameTests::newspaperOnlyOfABlankLetter),
         Test("hang_watchdog_dumps_stuck_thread", HangWatchdogGameTests::dumpsStuckThread),
         Test("hang_watchdog_quiet_while_beating", HangWatchdogGameTests::quietWhileBeating),
         Test("hang_watchdog_skips_suspension", HangWatchdogGameTests::skipsSuspension),

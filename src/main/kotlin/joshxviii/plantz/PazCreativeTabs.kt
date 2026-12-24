@@ -1,9 +1,13 @@
 package joshxviii.plantz
 
+import joshxviii.plantz.entity.plant.MarigoldColor
 import joshxviii.plantz.item.BlueprintItem
 import joshxviii.plantz.item.DoorShieldItem.Companion.stackFor
+import joshxviii.plantz.item.RewardLetterItem
 import joshxviii.plantz.item.SeedPacketItem
 import joshxviii.plantz.item.ZombieSpawnEggs
+import joshxviii.plantz.raid.CompletedWave
+import joshxviii.plantz.raid.WaveType
 import net.minecraft.core.Registry
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
@@ -20,7 +24,6 @@ object PazCreativeTabs {
     fun plantEntities(output: CreativeModeTab.Output) {
         // plant seed packets
         output.accept(SeedPacketItem.stackFor(PazEntities.SUNFLOWER))
-        output.accept(SeedPacketItem.stackFor(PazEntities.MARIGOLD))
         output.accept(SeedPacketItem.stackFor(PazEntities.PEA_SHOOTER))
         output.accept(SeedPacketItem.stackFor(PazEntities.WALL_NUT))
         output.accept(SeedPacketItem.stackFor(PazEntities.EXPLODE_O_NUT))
@@ -51,6 +54,8 @@ object PazCreativeTabs {
         output.accept(SeedPacketItem.stackFor(PazEntities.GRAVE_BUSTER))
         output.accept(SeedPacketItem.stackFor(PazEntities.PUMPKIN))
         output.accept(SeedPacketItem.stackFor(PazEntities.SQUASH))
+        output.accept(SeedPacketItem.stackFor(PazEntities.MARIGOLD))
+        if (PazConfig.SPLIT_ITEM_TABS) customSpawnItems(output, MarigoldColor.seedPackets())
         if (PazConfig.EXPERIMENTAL_FEATURES_ENABLED) {
             output.accept(SeedPacketItem.stackFor(PazEntities.CITRON))
             output.accept(SeedPacketItem.stackFor(PazEntities.ROYAL_SUNFLOWER))
@@ -58,42 +63,44 @@ object PazCreativeTabs {
         dev.efureev.sproutsquad.registry.SquadEntities.addSeedPackets(output)
     }
 
-    private fun customEggs(output: CreativeModeTab.Output, stacks: List<ItemStack>) {
+    private fun customSpawnItems(output: CreativeModeTab.Output, stacks: List<ItemStack>) {
         stacks.forEach { output.accept(it) }
     }
 
     fun zombieEntities(output: CreativeModeTab.Output) {
         // zombie spawn eggs
         output.accept(PazItems.BROWN_COAT_SPAWN_EGG)
-        if (PazConfig.SPLIT_ITEM_TABS) customEggs(output, ZombieSpawnEggs.brownCoat())
+        if (PazConfig.SPLIT_ITEM_TABS) customSpawnItems(output, ZombieSpawnEggs.brownCoat())
         output.accept(PazItems.NEWSPAPER_ZOMBIE_SPAWN_EGG)
         output.accept(PazItems.DIGGER_ZOMBIE_SPAWN_EGG)
+        if (PazConfig.SPLIT_ITEM_TABS) customSpawnItems(output, ZombieSpawnEggs.diggerZombie())
         output.accept(PazItems.ENGINEER_ZOMBIE_SPAWN_EGG)
         output.accept(PazItems.BACKUP_DANCER_SPAWN_EGG)
         output.accept(PazItems.DISCO_ZOMBIE_SPAWN_EGG)
         output.accept(PazItems.ALL_STAR_SPAWN_EGG)
-        if (PazConfig.SPLIT_ITEM_TABS) customEggs(output, ZombieSpawnEggs.allStar())
+        if (PazConfig.SPLIT_ITEM_TABS) customSpawnItems(output, ZombieSpawnEggs.allStar())
         output.accept(PazItems.GRAVE_DIGGER_SPAWN_EGG)
         output.accept(PazItems.ZOMBIE_YETI_SPAWN_EGG)
         output.accept(PazItems.IMP_SPAWN_EGG)
-        if (PazConfig.SPLIT_ITEM_TABS) customEggs(output, ZombieSpawnEggs.imp())
+        if (PazConfig.SPLIT_ITEM_TABS) customSpawnItems(output, ZombieSpawnEggs.imp())
+        if (PazConfig.EXPERIMENTAL_FEATURES_ENABLED) output.accept(PazItems.RA_ZOMBIE_SPAWN_EGG)
         output.accept(PazItems.SOLDIER_ZOMBIE_SPAWN_EGG)
         output.accept(PazItems.ROBO_ZOMBIE_SPAWN_EGG)
-        if (PazConfig.SPLIT_ITEM_TABS) customEggs(output, ZombieSpawnEggs.roboZombie())
+        if (PazConfig.SPLIT_ITEM_TABS) customSpawnItems(output, ZombieSpawnEggs.roboZombie())
         output.accept(PazItems.PIRATE_CAPTAIN_SPAWN_EGG)
         if (PazConfig.SPLIT_ITEM_TABS) output.accept(PazItems.PIRATE_CAPTAIN_GHOST_SPAWN_EGG)
         output.accept(PazItems.SUPER_BRAINZ_SPAWN_EGG)
-        if (PazConfig.SPLIT_ITEM_TABS) customEggs(output, ZombieSpawnEggs.superBrainz())
+        if (PazConfig.SPLIT_ITEM_TABS) customSpawnItems(output, ZombieSpawnEggs.superBrainz())
         output.accept(PazItems.BARON_VON_BATS_SPAWN_EGG)
         output.accept(PazItems.ELECTRIC_SLIDE_SPAWN_EGG)
-        if (PazConfig.SPLIT_ITEM_TABS) customEggs(output, ZombieSpawnEggs.electricSlide())
+        if (PazConfig.SPLIT_ITEM_TABS) customSpawnItems(output, ZombieSpawnEggs.electricSlide())
         output.accept(PazItems.GARGANTUAR_SPAWN_EGG)
-        if (PazConfig.SPLIT_ITEM_TABS) customEggs(output, ZombieSpawnEggs.gargantuar())
+        if (PazConfig.SPLIT_ITEM_TABS) customSpawnItems(output, ZombieSpawnEggs.gargantuar())
         output.accept(PazItems.ZOMBAT_SPAWN_EGG)
 
         // Robots
         if (PazConfig.SPLIT_ITEM_TABS) {
-            output.accept(PazItems.ZOMBIE_GOAT_SPAWN_EGG)
+            if (PazConfig.EXPERIMENTAL_FEATURES_ENABLED) output.accept(PazItems.ZOMBIE_GOAT_SPAWN_EGG)
             output.accept(PazItems.ZOMBIE_TURRET_SPAWN_EGG)
             output.accept(PazItems.ZOMBIE_DRONE_SPAWN_EGG)
             output.accept(PazItems.ELECTRO_TURRET_SPAWN_EGG)
@@ -103,6 +110,7 @@ object PazCreativeTabs {
     fun miscItems(output: CreativeModeTab.Output) {
         // items
         output.accept(PazItems.SUN)
+        output.accept(PazItems.BRAIN)
         output.accept(PazItems.SUN_BOTTLE)
         output.accept(PazItems.SUN_BATTERY)
         output.accept(PazItems.WATERING_CAN)
@@ -119,14 +127,25 @@ object PazCreativeTabs {
         output.accept(PazItems.PARTY_HAT)
         output.accept(PazItems.DYE_BLASTER)
         output.accept(PazItems.ROLLER_SKATES)
+        if (PazConfig.EXPERIMENTAL_FEATURES_ENABLED) output.accept(PazItems.SUN_STAFF)
         output.accept(PazItems.BARON_STAFF)
         if (PazConfig.SPLIT_ITEM_TABS) BuiltInRegistries.BLOCK.forEach { if (it.defaultBlockState().`is`(BlockTags.DOORS)) output.accept(stackFor(it)) }
         else output.accept(PazItems.DOOR_SHIELD)
         output.accept(PazBlocks.BRAINZ_FLAG_BLOCK)
         output.accept(PazBlocks.PLANTZ_FLAG_BLOCK)
         output.accept(PazItems.TACO)
-        output.accept(PazItems.BRAINZ_ALLOY)
-        if (PazConfig.EXPERIMENTAL_FEATURES_ENABLED) output.accept(PazItems.LETTER)
+        output.accept(PazItems.ALMANAC)
+        output.accept(PazItems.LETTER)
+        if (PazConfig.SPLIT_ITEM_TABS) {
+            output.accept(RewardLetterItem.create(CompletedWave(WaveType.BUCKET_BRIGADE)))
+            output.accept(RewardLetterItem.create(CompletedWave(WaveType.HALFTIME_SHOWDOWN)))
+            output.accept(RewardLetterItem.create(CompletedWave(WaveType.DISCO_PARTY)))
+            output.accept(RewardLetterItem.create(CompletedWave(WaveType.WINTER_WONDERLAND)))
+            output.accept(RewardLetterItem.create(CompletedWave(WaveType.PIRATE_INVASION)))
+            output.accept(RewardLetterItem.create(CompletedWave(WaveType.ROBO_ARMY)))
+            output.accept(RewardLetterItem.create(CompletedWave(WaveType.LEAGUE_OF_AWESOME)))
+            output.accept(RewardLetterItem.create(CompletedWave(WaveType.ZOMBOWEEN)))
+        }
 
         // music
         output.accept(PazItems.MUSIC_DISC_GRASSY_GROOVE)
@@ -139,6 +158,7 @@ object PazCreativeTabs {
         output.accept(PazBlocks.MAIL_COLLECTION_BOX)
 
         // blocks
+        output.accept(PazItems.BRAINZ_ALLOY)
         output.accept(PazBlocks.BRAINZ_ALLOY_BLOCK)
         output.accept(PazBlocks.BRAINZ_ALLOY_STAIRS)
         output.accept(PazBlocks.BRAINZ_ALLOY_SLAB)
@@ -164,7 +184,7 @@ object PazCreativeTabs {
         if (PazConfig.SPLIT_ITEM_TABS) output.accept(PazItems.GNOME_SPAWN_EGG)
 
         // blueprints
-        if (PazConfig.SPLIT_ITEM_TABS) {
+        if (PazConfig.SPLIT_ITEM_TABS && PazConfig.EXPERIMENTAL_FEATURES_ENABLED) {
             output.accept(BlueprintItem.stackFor(PazEntities.ZOMBIE_TURRET))
             output.accept(BlueprintItem.stackFor(PazEntities.ELECTRO_TURRET))
             output.accept(BlueprintItem.stackFor(PazEntities.ZOMBIE_DRONE))

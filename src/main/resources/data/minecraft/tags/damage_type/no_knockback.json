@@ -4,6 +4,7 @@
     "#sproutsquad:plant_damage",
     "#sproutsquad:is_electric",
     "sproutsquad:zombie_energy",
-    "sproutsquad:toxic"
+    "sproutsquad:toxic",
+    "sproutsquad:mowed"
   ]
 }

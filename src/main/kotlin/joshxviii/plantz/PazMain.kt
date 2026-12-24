@@ -1,10 +1,11 @@
 package joshxviii.plantz
 
+import joshxviii.plantz.entity.blueprint_machines.LawnMower
 import joshxviii.plantz.command.PazCommands
 import joshxviii.plantz.block.entity.MailboxBlockEntity
-import joshxviii.plantz.block.entity.MailboxManager
-import joshxviii.plantz.block.entity.getMailboxMailQueue
-import joshxviii.plantz.block.entity.getTimeMachineManager
+import joshxviii.plantz.api.MailboxManager
+import joshxviii.plantz.api.getMailboxMailQueue
+import joshxviii.plantz.api.getTimeMachineManager
 import joshxviii.plantz.block.entity.TimeMachineBlockEntity
 import joshxviii.plantz.networking.ServerConfigResponsePayload
 import joshxviii.plantz.recipe.DoorShieldRecipe
@@ -66,6 +67,7 @@ object PazMain {
 		joshxviii.plantz.neoforge.PazSyncedData.initialize()
 		PazCreativeTabs.initialize()
 		PazEntities.initialize()
+		LawnMower.registerInteractionLock()
 		PazDamageTypes.initialize()
 		PazCriteria.initialize()
 		PazDataSerializers.initialize()

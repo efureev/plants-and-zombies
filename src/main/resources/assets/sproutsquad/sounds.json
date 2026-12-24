@@ -29,6 +29,31 @@
     ], "subtitle": "sproutsquad.subtitles.item.balloon.pop"
   },
 
+  "item.roller_skates.grind": {
+    "sounds": [{ "name": "sproutsquad:item/roller_skates/railgrind", "volume": 1.0, "pitch": 1.0}], "subtitle": "sproutsquad.subtitles.item.roller_skates.grind"
+  },
+  "item.roller_skates.grind_start": {
+    "sounds": [
+      { "name": "sproutsquad:item/roller_skates/railgrind_start_01", "volume": 1.0, "pitch": 1.0},
+      { "name": "sproutsquad:item/roller_skates/railgrind_start_02", "volume": 1.0, "pitch": 1.0},
+      { "name": "sproutsquad:item/roller_skates/railgrind_start_03", "volume": 1.0, "pitch": 1.0}
+    ], "subtitle": "sproutsquad.subtitles.item.roller_skates.grind_start"
+  },
+
+  "entity.lawn_mower.start": {
+    "sounds": [
+      { "name": "sproutsquad:entity/lawn_mower/start1", "volume": 1.0, "pitch": 1.0},
+      { "name": "sproutsquad:entity/lawn_mower/start2", "volume": 1.0, "pitch": 1.0},
+      { "name": "sproutsquad:entity/lawn_mower/start3", "volume": 1.0, "pitch": 1.0}
+    ], "subtitle": "sproutsquad.subtitles.entity.lawn_mower.start"
+  },
+
+  "entity.lawn_mower.mow": {
+    "sounds": [
+      { "name": "sproutsquad:entity/lawn_mower/mow", "volume": 1.0, "pitch": 1.0}
+    ], "subtitle": "sproutsquad.subtitles.entity.lawn_mower.mow"
+  },
+
   "entity.projectile.hit_paper": {
     "sounds": [
       { "name": "sproutsquad:projectile/hit_paper1", "volume": 1.0},
@@ -71,6 +96,48 @@
     ], "subtitle": "sproutsquad.subtitles.projectile.missile.explode"
   },
 
+  "entity.sun.pickup": {
+    "sounds": [
+      { "name": "sproutsquad:entity/sun/pickup_01", "volume": 1.0},
+      { "name": "sproutsquad:entity/sun/pickup_02", "volume": 1.0},
+      { "name": "sproutsquad:entity/sun/pickup_03", "volume": 1.0}
+    ], "subtitle": "sproutsquad.subtitles.entity.sun.pickup"
+  },
+
+  "entity.plant.glow": {
+    "sounds": [
+      { "name": "sproutsquad:entity/plant/shine_01", "volume": 1.0},
+      { "name": "sproutsquad:entity/plant/shine_02", "volume": 1.0},
+      { "name": "sproutsquad:entity/plant/shine_03", "volume": 1.0},
+      { "name": "sproutsquad:entity/plant/shine_04", "volume": 1.0},
+      { "name": "sproutsquad:entity/plant/shine_05", "volume": 1.0},
+      { "name": "sproutsquad:entity/plant/shine_06", "volume": 1.0},
+      { "name": "sproutsquad:entity/plant/shine_07", "volume": 1.0}
+    ], "subtitle": "sproutsquad.subtitles.entity.plant.glow"
+  },
+
+  "entity.plant.generate_sun": {
+    "sounds": [
+      { "name": "sproutsquad:entity/plant/generate_sun_01", "volume": 1.0},
+      { "name": "sproutsquad:entity/plant/generate_sun_02", "volume": 1.0},
+      { "name": "sproutsquad:entity/plant/generate_sun_03", "volume": 1.0},
+      { "name": "sproutsquad:entity/plant/generate_sun_04", "volume": 1.0}
+    ], "subtitle": "sproutsquad.subtitles.entity.plant.generate_sun"
+  },
+
+  "entity.plant.hurt": {
+    "sounds": [
+      { "name": "sproutsquad:entity/plant/hurt_01", "volume": 1.0 },
+      { "name": "sproutsquad:entity/plant/hurt_02", "volume": 1.0 },
+      { "name": "sproutsquad:entity/plant/hurt_03", "volume": 1.0 },
+      { "name": "sproutsquad:entity/plant/hurt_04", "volume": 1.0 }
+    ], "subtitle": "sproutsquad.subtitles.entity.plant.hurt"
+  },
+
+  "entity.plant.create_sun": {
+    "sounds": [{ "name": "sproutsquad:entity/plant/shine_01", "volume": 1.0, "pitch": 1.0 }], "subtitle": "sproutsquad.subtitles.entity.plant.create_sun"
+  },
+
   "entity.chomper.attack": {
     "sounds": [{ "name": "mob/evocation_illager/fangs", "volume": 1.0, "pitch": 0.8 }], "subtitle": "sproutsquad.subtitles.entity.chomper.attack"
   },
@@ -80,6 +147,32 @@
   },
   "entity.scaredyshroom.hide": {
     "sounds": [{ "name": "sproutsquad:entity/plant/scaredyshroom/hide", "volume": 1.0, "pitch": 1.2 }], "subtitle": "sproutsquad.subtitles.entity.scaredyshroom.hide"
+  },
+
+  "entity.bonkchoy.windup": {
+    "sounds": [
+      { "name": "sproutsquad:entity/plant/bonkchoy/hardpunch_windup_01", "volume": 0.3, "pitch": 1.2 },
+      { "name": "sproutsquad:entity/plant/bonkchoy/hardpunch_windup_02", "volume": 0.3, "pitch": 1.2 },
+      { "name": "sproutsquad:entity/plant/bonkchoy/hardpunch_windup_03", "volume": 0.3, "pitch": 1.2 }
+    ], "subtitle": "sproutsquad.subtitles.entity.bonkchoy.windup"
+  },
+
+  "entity.bonkchoy.hardpunch": {
+    "sounds": [
+      { "name": "sproutsquad:entity/plant/bonkchoy/hardpunch_impact_01", "volume": 1.5, "pitch": 1.0 },
+      { "name": "sproutsquad:entity/plant/bonkchoy/hardpunch_impact_02", "volume": 1.5, "pitch": 1.0 },
+      { "name": "sproutsquad:entity/plant/bonkchoy/hardpunch_impact_03", "volume": 1.5, "pitch": 1.0 }
+    ], "subtitle": "sproutsquad.subtitles.entity.bonkchoy.hardpunch"
+  },
+
+  "entity.bonkchoy.lightpunch": {
+    "sounds": [
+      { "name": "sproutsquad:entity/plant/bonkchoy/lightpunch_impact_01", "volume": 1.0, "pitch": 1.0 },
+      { "name": "sproutsquad:entity/plant/bonkchoy/lightpunch_impact_02", "volume": 1.0, "pitch": 1.0 },
+      { "name": "sproutsquad:entity/plant/bonkchoy/lightpunch_impact_03", "volume": 1.0, "pitch": 1.0 },
+      { "name": "sproutsquad:entity/plant/bonkchoy/lightpunch_impact_04", "volume": 1.0, "pitch": 1.0 },
+      { "name": "sproutsquad:entity/plant/bonkchoy/lightpunch_impact_05", "volume": 1.0, "pitch": 1.0 }
+    ], "subtitle": "sproutsquad.subtitles.entity.bonkchoy.lightpunch"
   },
 
   "entity.potatomine.explode": {
@@ -279,6 +372,13 @@
     "sounds": [{ "name": "sproutsquad:entity/zombie/imp/death", "volume": 0.8 }], "subtitle": "sproutsquad.subtitles.entity.imp.death"
   },
 
+  "entity.engineer.build": {
+    "sounds": [
+      { "name": "sproutsquad:entity/zombie/engineer/build1", "volume": 1.0 },
+      { "name": "sproutsquad:entity/zombie/engineer/build2", "volume": 1.0 }
+    ], "subtitle": "sproutsquad.subtitles.entity.engineer.build"
+  },
+
   "entity.pirate_captain.ambient": {
     "sounds": [
       { "name": "sproutsquad:entity/zombie/pirate_captain/ambient1", "volume": 1.0 },
@@ -464,11 +564,14 @@
   "music.raid.halftime": {
     "sounds": [{ "name": "sproutsquad:music/raid/loon_griefers_medium", "volume": 1.0, "pitch": 1.0 }], "subtitle": "sproutsquad.subtitles.music.raid.halftime"
   },
+  "music.raid.disco": {
+    "sounds": [{ "name": "sproutsquad:music/raid/loon_griefers_medium", "volume": 1.0, "pitch": 1.0 }], "subtitle": "sproutsquad.subtitles.music.raid.disco"
+  },
   "music.raid.winter": {
     "sounds": [{ "name": "sproutsquad:music/raid/loon_griefers_high", "volume": 1.0, "pitch": 1.0 }], "subtitle": "sproutsquad.subtitles.music.raid.winter"
   },
   "music.raid.zomboween": {
-    "sounds": [{ "name": "sproutsquad:music/raid/loon_griefers_high", "volume": 1.0, "pitch": 1.0 }], "subtitle": "sproutsquad.subtitles.music.raid.zomboween"
+    "sounds": [{ "name": "sproutsquad:music/raid/loon_griefers_zomboween", "volume": 1.0, "pitch": 1.0 }], "subtitle": "sproutsquad.subtitles.music.raid.zomboween"
   },
   "music.raid.pirate": {
     "sounds": [{ "name": "sproutsquad:music/raid/loon_griefers_high", "volume": 1.0, "pitch": 1.0 }], "subtitle": "sproutsquad.subtitles.music.raid.pirate"

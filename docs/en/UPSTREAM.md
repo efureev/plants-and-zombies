@@ -6,7 +6,16 @@ Fork point: `977cfb46` (tag `upstream-base-977cfb46`, mod v1.5.2).
 
 Changes from the original are brought over only via `git cherry-pick`.
 
-Since milestone M8 the fork has its own mod id `sproutsquad`, while the original uses `plantz`. After every cherry-pick:
+Brought over up to `4f9319c4` (8 December 2026; the original was at version 1.5.3).
+
+Since milestone M8 the fork has its own mod id `sproutsquad`, while the original uses `plantz`, so its commits are translated first: paths, ids and structures, with the author, date and message kept. What still conflicts then is a real clash of two changes; the fork's version wins.
+
+```bash
+python3 tools/upstream/translate_commits.py <last brought over>..upstream/26.3 > commits.txt   # requires nbtlib
+git cherry-pick <translated hash>                        # each of them, oldest first
+```
+
+A commit picked without that needs, afterwards:
 
 ```bash
 python3 tools/upstream/rename_modid.py .                 # strings in code and resources
@@ -19,14 +28,140 @@ Move any files that land in `assets/plantz` or `data/plantz` to `assets/sproutsq
 
 ```bash
 git fetch upstream
-git log --oneline upstream-base-977cfb46..upstream/26.3
+git log --oneline 4f9319c4..upstream/26.3
 ```
+
+The original's branch `neoforge-port` (its own NeoForge build of the mod, together with newer content) is not brought over.
 
 ## Log
 
+"Conflicts" lists the files where both sides had changed the same lines. After the commits, one more (`24077327`) fits them to NeoForge and to the fork's own changes.
+
+What the fork kept against the original: its single-use Squash attack, the Lawn Mower's last-defence run and its sparing of friends, the plant limits and planting rules, raids that wait and are called off, and the Time Machine recipe. What it took: the reward letters for special waves, brains and the new Brainz Alloy recipe, the smaller panic distances of plants, and the Browncoat's equipment rules.
+
 | Date | Upstream commit | Fork commit | What | Note |
 |---|---|---|---|---|
-| — | — | — | — | nothing brought over yet |
+| 2026-11-10 | `ed7c5270` | `dbd27958` | Electric spin attack | conflicts: `PazModels.kt` |
+| 2026-11-10 | `745de9c1` | `60bf79a7` | Squash attack | conflicts: `PazEntities.kt`, `Squash.kt` |
+| 2026-11-10 | `b90b237b` | `c10429dd` | gameplay tweaks | conflicts: `PazEntities.kt`, `Squash.kt`, `ZombieRaids.kt`, `mausoleum.nbt` |
+| 2026-11-10 | `416fa3a4` | `4aab5899` | Plant attachment updates | conflicts: `LivingEntityMixin.java`, `ServerLevelMixin.java`, `Utils.kt`, `Plant.kt` +1 |
+| 2026-11-11 | `1c733fd5` | `b433bc61` | gameplay tweaks |  |
+| 2026-11-12 | `a4bb97e3` | `3bc765e5` | Almanac setup | conflicts: `EntityProjectileDeflectionMixin.java`, `PazScreens.kt`, `Plant.kt`, `MailCollectionBoxScreen.kt` +3 |
+| 2026-11-12 | `0bbbc64a` | `4aaa1fc4` | sun sfx |  |
+| 2026-11-12 | `8311c509` | `68b3d130` | dispenser minecraft + save data | conflicts: `PlantPotMinecart.kt`, `Plant.kt`, `PlantUtils.kt`, `SeedPacketItem.kt` |
+| 2026-11-12 | `817e4d55` | `eb43c028` | Raid music fix |  |
+| 2026-11-13 | `4d16f4e8` | `b2609965` | Garg pirate update | conflicts: `SunBatteryBlock.kt`, `MailboxManager.kt`, `AbstractMailboxMenu.kt` |
+| 2026-11-13 | `76054a64` | `fed2da7f` | almanac assets |  |
+| 2026-11-09 | `d9344f5c` | `e2b6f7e2` | updated languages (Chinese/Japanese) |  |
+| 2026-11-09 | `3babdcab` | `8c8517ea` | minor adjustment (zh_hk/zh_tw) |  |
+| 2026-11-09 | `6500935b` | `3c8a450a` | minor adjustment |  |
+| 2026-11-10 | `b8c1cb77` | `8334c93d` | updated languages (Chinese/Japanese) |  |
+| 2026-11-10 | `dffb7a88` | `6398ea84` | minor adjustment (zh_hk) |  |
+| 2026-11-10 | `5444d695` | `00caa09b` | Update pt_br.json | conflicts: `pt_br.json` |
+| 2026-11-14 | `36ef674a` | `2a3e43ab` | Electric Slide spawning |  |
+| 2026-11-14 | `be9a8c18` | `12a87b3c` | Almanac updates | conflicts: `PazEntities.kt`, `PazItems.kt` |
+| 2026-11-14 | `ac41bab8` | `67f8b646` | almanac entry tag list |  |
+| 2026-11-14 | `83ba94f5` | `4779ca66` | Music updates | conflicts: `RaidMusicManager.kt`, `en_us.json` |
+| 2026-11-14 | `3e8a43c6` | `b012c56d` | Flag render fix |  |
+| 2026-11-15 | `abf329e8` | `134b5782` | gameplay tweaks | conflicts: `PlantModel.java`, `ZombieRaid.kt` |
+| 2026-11-15 | `2596592e` | `0f3c4540` | rail grinding init | conflicts: `HumanoidModelMixin.java`, `LivingEntityRendererMixin.java`, `PazModels.kt` |
+| 2026-11-15 | `e5d1cfba` | `dd83f3b3` | rail grinding behavior | conflicts: `LivingEntityMixin.java` |
+| 2026-11-15 | `7f12bda2` | `5d2a3370` | Updated pt_br.json | conflicts: `pt_br.json` |
+| 2026-11-15 | `d33cd5b8` | `e9babf27` | updated languages (Chiense/Japanese) | conflicts: `ja_jp.json`, `zh_cn.json`, `zh_hk.json`, `zh_tw.json` |
+| 2026-11-15 | `63da0421` | — | updated Chinese | nothing taken: ours is kept |
+| 2026-11-15 | `803d3dde` | `829382c4` | Pumpkin Head assets |  |
+| 2026-11-16 | `79499ed4` | `43f7b74a` | Ra Zombie init | conflicts: `PlantModel.java`, `PazDataSerializers.kt`, `PazModels.kt`, `PlantRenderer.kt` |
+| 2026-11-16 | `cef9605d` | `af710404` | Digger zombie variant init |  |
+| 2026-11-16 | `45786db3` | `7b1d14eb` | Grind spark particle |  |
+| 2026-11-16 | `ea6829e7` | `55ffa851` | Engineer / Digger zombie texture adjustments |  |
+| 2026-11-16 | `4f55e365` | `85cc4285` | Explorer zombie assets |  |
+| 2026-11-16 | `3fa58245` | `e19d27b9` | Imp mummy assets |  |
+| 2026-11-16 | `687e322e` | `b7cd0b92` | Ra zombie assets |  |
+| 2026-11-16 | `99b28d1a` | `b91562d0` | desert zombies |  |
+| 2026-11-16 | `b28ce82c` | `ef7d5a80` | Marigold Colors | conflicts: `PazDataSerializers.kt`, `PlantRenderer.kt` |
+| 2026-11-16 | `9d6a48f1` | `e397f2af` | spark particle | conflicts: `PazParticles.kt`, `Plant.kt` |
+| 2026-11-16 | `42c472ab` | `e9504063` | pumpkin helemet update |  |
+| 2026-11-16 | `61eea5cf` | `ae2b4f3e` | optional data retention for packets + colors | conflicts: `Plant.kt` |
+| 2026-11-16 | `b5ce3059` | `2d811130` | Marigold seed packet colors |  |
+| 2026-11-16 | `f68d4e41` | `c6d9fabb` | Letter asset changes |  |
+| 2026-11-16 | `cba88502` | `e49df5bc` | Lawn mower texture adjustment |  |
+| 2026-11-17 | `f941674a` | `51e2d369` | gameplay tweaks |  |
+| 2026-11-17 | `5669e5f9` | `ed25d6bb` | letter mail rewards | conflicts: `MailboxBlockEntity.kt`, `WaveType.kt` |
+| 2026-11-17 | `86b3a28b` | `afa6bea8` | Engineer Model fix |  |
+| 2026-11-17 | `a0cb1388` | — | Update CHANGELOG.md | nothing for the fork in it |
+| 2026-11-17 | `52e3e5d1` | `a8895dcf` | graveyard spawn location updates | conflicts: `MailboxBlockEntity.kt` |
+| 2026-11-17 | `e738cdc8` | `e74508af` | lawn mower behavior init | conflicts: `PazClientNetwork.kt`, `PazModels.kt`, `PazNetwork.kt`, `LawnMower.kt` |
+| 2026-11-17 | `df4120ff` | `7e5dcae3` | mowing blocks + auto mow | conflicts: `LawnMower.kt` |
+| 2026-11-17 | `d01931a7` | — | Update LawnMower.kt | nothing taken: ours is kept |
+| 2026-11-18 | `11967cc6` | `14c933be` | Bot explosions | conflicts: `LawnMower.kt` |
+| 2026-11-18 | `a52d508b` | `75964a66` | new bonkchoy sfx |  |
+| 2026-11-18 | `ae8e8e7a` | `e7f73b52` | mower damage tags | conflicts: `LawnMower.kt` |
+| 2026-11-18 | `551142a2` | `66775d54` | Add files via upload | conflicts: `uk_ua.json` |
+| 2026-11-18 | `37ecf531` | `00f340e0` | slightly updated zombie variant names |  |
+| 2026-11-18 | `caee1d4a` | `61b233a1` | Disco Imp |  |
+| 2026-11-18 | `335a43da` | `c8831059` | Browncoat Super Brainz transformation |  |
+| 2026-11-18 | `b10dde71` | `7822e949` | updated CHANGELOG.md |  |
+| 2026-11-18 | `848cb2f2` | `6e63d4e2` | Disco Ball Imp assets |  |
+| 2026-11-18 | `555a5922` | `fbd5d1ed` | Imp model update + texture updates |  |
+| 2026-11-18 | `64d75f1b` | `517ec13f` | expolsion texture change |  |
+| 2026-11-18 | `d435a4de` | `b0934b90` | letter crafting | conflicts: `WaveType.kt`, `treasure.json`, `treasure.json`, `mail_reward_zomboween.json` +5 |
+| 2026-11-18 | `9f5a146d` | `1b0710fe` | Added Brain item material |  |
+| 2026-11-18 | `5cd6825c` | `d34e7fa3` | brain crafting |  |
+| 2026-11-18 | `04376310` | `33867dd9` | more brain implementation | conflicts: `PazZombie.kt`, `WaveType.kt`, `mail_reward_zomboween.json` |
+| 2026-11-18 | `9ac99d8e` | `10f40fe2` | Update PazCreativeTabs.kt |  |
+| 2026-11-18 | `ef05948a` | `f25510f2` | Mausoleum loot update |  |
+| 2026-11-19 | `6900fb8a` | `96fabb0a` | Add files via upload |  |
+| 2026-11-16 | `c99d91b9` | `7e9cabd5` | updated languages (Chinese/Japanese) |  |
+| 2026-11-16 | `f390d419` | `5c4fd43a` | bruh |  |
+| 2026-11-17 | `56ea8ae8` | `622a0e74` | new things |  |
+| 2026-11-17 | `80cbb2e8` | `5a3f1123` | adjustment |  |
+| 2026-11-17 | `6b2c965a` | `0c87b602` | adjustment (place holder) |  |
+| 2026-11-17 | `c10bb34b` | `ea8999eb` | delete place holder |  |
+| 2026-11-18 | `af8e25c1` | `fc9e1700` | maybe finished |  |
+| 2026-11-18 | `441de5b1` | `b900170e` | minor adjustment |  |
+| 2026-11-19 | `2c7b7d60` | `d51a2973` | finished |  |
+| 2026-11-19 | `a753361b` | `b15615ef` | gameplay tweaks |  |
+| 2026-11-19 | `e80f9b9f` | `6731aedd` | Marigold texture fixes | conflicts: `brain.png` |
+| 2026-11-20 | `2ff2ef19` | `adb28c75` | more gameplay tweaks | conflicts: `LawnMower.kt` |
+| 2026-11-20 | `436b96de` | `925be3e7` | Jade compat | conflicts: `Plant.kt` |
+| 2026-11-20 | `e21e908c` | `e6efee2f` | Rail grinding sounds | conflicts: `PazClient.kt` |
+| 2026-11-21 | `b695e24e` | `73ee40d6` | Add files via upload |  |
+| 2026-11-20 | `1c5a17b8` | `d88c539b` | Updated pt_br.json |  |
+| 2026-11-20 | `3c176642` | `fbff8f7f` | miinor adjustment (zh_tw/ja_jp) |  |
+| 2026-11-20 | `cd10ffb2` | `0357e61a` | maybe last changes |  |
+| 2026-11-20 | `fa5d7adf` | `60582779` | ahh some adjustment |  |
+| 2026-11-22 | `6470e8f9` | `ec4619b4` | Rending optimizations | conflicts: `PazClient.kt`, `RenderingUtils.kt`, `PlantRenderer.kt` |
+| 2026-11-23 | `0c853d80` | `503c9e3d` | Head Marker improvements |  |
+| 2026-11-23 | `c048001e` | `4ceeac84` | Head marker render head items fix | conflicts: `newspaper_zombie.json` |
+| 2026-11-23 | `a2a956e2` | `f1ba27e1` | Head markers for non-humanoid models |  |
+| 2026-11-23 | `081e35be` | `7c5090f2` | Raid join logic + more rendering | conflicts: `PazZombie.kt`, `ZombieRaid.kt` |
+| 2026-11-24 | `a2c4c791` | `efee1418` | Marigold colors for creative tab |  |
+| 2026-11-24 | `99bae5eb` | `746f8e37` | Drone model update |  |
+| 2026-11-24 | `cd938956` | `5601b928` | Wallnut damage type | conflicts: `BrownCoat.kt` |
+| 2026-11-24 | `19e5a775` | `c2b1d81f` | Update PazZombie.kt |  |
+| 2026-11-24 | `a43f789f` | `1a2e2851` | more rail grindable block options |  |
+| 2026-11-24 | `e6e5dcad` | `31458cc3` | Update Imp.kt |  |
+| 2026-11-24 | `0efc6e63` | `c084d99d` | door loot table fix | conflicts: `brainz_alloy_door.json` |
+| 2026-11-24 | `d6ddc4ff` | `ebdcaa5d` | collision check updates | conflicts: `Utils.kt`, `Plant.kt` |
+| 2026-11-25 | `10c941ac` | `77181ae6` | classic mode |  |
+| 2026-11-25 | `0e463338` | `35bcb369` | last minute game breaking changes | conflicts: `PazItems.kt`, `mail_reward_zomboween.json` |
+| 2026-11-25 | `527340f8` | — | Update gradle.properties | nothing for the fork in it |
+| 2026-11-25 | `66449776` | `21f39176` | Terrablender incompatibility fix | conflicts: `PazWorldGen.kt` |
+| 2026-11-25 | `ad08d250` | `bf5a88fb` | Water plants behavior fix |  |
+| 2026-11-25 | `5ce583e1` | `4499b84f` | i didn't see that the Marigolds changed!! |  |
+| 2026-11-25 | `feedafc5` | `cfed6f86` | Squash knockback fix |  |
+| 2026-11-25 | `4edb21f9` | `5d969edc` | walking plants valid ground fix |  |
+| 2026-12-07 | `bc4159f0` | `5f39eeb7` | 1.5.3 init | conflicts: `ZombieMixin.java`, `Plant.kt` |
+| 2026-11-27 | `411f5762` | `effca2f8` | update languages (Chinese/Japanese) |  |
+| 2026-11-28 | `59997925` | `6dc525bd` | collection box fix |  |
+| 2026-12-04 | `382f2e12` | `5e4fd44f` | minor adjustment |  |
+| 2026-12-05 | `0a5c2c33` | `3295eaf5` | Add files via upload |  |
+| 2026-12-05 | `fe9d7064` | `93e0351f` | Add files via upload |  |
+| 2026-12-05 | `2752241f` | `8af79107` | Add files via upload |  |
+| 2026-12-05 | `04294d99` | `a3b18a64` | Add files via upload |  |
+| 2026-12-07 | `051f6d41` | `6a857770` | mower / engi sounds | conflicts: `PazClient.kt`, `LawnMower.kt` |
+| 2026-12-07 | `8a0e9d93` | `a63a9ef9` | Plant tier icons | conflicts: `PazDataSerializers.kt`, `PazModels.kt`, `Plant.kt`, `BatteryFullness.kt` |
+| 2026-12-08 | `4f9319c4` | `176c56d8` | Plant Affinities and Tiers | conflicts: `PazClient.kt`, `PazEntities.kt`, `PazRegistries.kt`, `WakeUpSleepingPlantsGoal.kt` +3 |
 
 ## Original-mod bugs fixed in the fork
 
@@ -161,7 +296,7 @@ Found while launching the port; they are present in the Fabric version too. Fixe
 | A Mailbox could stay stuck throwing out rewards, and breaking it lost the mail and rewards still to come | It recovers by itself and drops them (`MailboxBlockEntity`) |
 | A config file with a typo was silently replaced by the defaults | A copy is kept as `<name>.broken` (`PazConfig`) |
 | Zombies retreating or vanishing at the end of a raid took the gear they had picked up from players with them | They drop it (`PazZombie.vanish`) |
-| Loot tables used the old field names `conditions` / `functions`, which 26.3 ignores: a Brainz Alloy Door dropped two doors, the Gargantuar 1 Brainz Alloy instead of 18–25, Super Brainz its alloy always instead of 70% of the time | `condition` / `modifier` |
+| Loot tables used the old field names `conditions` / `functions`, which 26.3 ignores: a Brainz Alloy Door dropped two doors, the Gargantuar 1 Brainz Alloy instead of 18–25 (the original later made them brains), Super Brainz its alloy always instead of 70% of the time | `condition` / `modifier` |
 | Plants shot zombies hypnotized to fight for them | They spare them, and shots fly through (`Plant.canAttack`, `PazProjectile`) |
 | A plant's beam (Fume-shroom, Citron, Royal Sunflower) hurt villagers, pets and players in its way, and its kills counted for nobody | It hurts only monsters and its target; the plant is the killer (`BeamAttackGoal`) |
 | Pults did not aim at a zombie behind a wall, though they throw over it: vanilla's target goal looks for new targets only in line of sight | They do when both stand under open sky (`PultTargetGoal`) |
@@ -172,4 +307,17 @@ Found while launching the port; they are present in the Fabric version too. Fixe
 | The Balloon Zombie's look was replaced by the biome's; the Pirate Captain's ghost no longer went through walls after a reload; a Grave Digger summoned by a command left at once; the Gargantuar's Imp could start inside a wall | Fixed in `BrownCoat`, `PirateCaptainGhost`, `GraveDigger`, `Gargantuar` |
 | A Door Shield made from an enchanted or named shield lost its enchantments and name; its recipe could not be sent to a client | Both kept; one shared recipe instance (`DoorShieldRecipe`) |
 | The Lime Mailbox recipe gave another color; the Gardening Glove harvested things that are not crops; the Watering Can put out lava in protected areas | Fixed (`lime_mailbox.json`, `GardeningGloveItem`, `WateringCanItem`) |
+| A worn plant was both saved with its player and dropped as a seed packet when the player left the game: endless seeds | Only saved (`PlantHeadAttachment.onWearerRemoved`) |
+| A plant of a high tier lost health with every load of its chunk; its name showed the tier twice | The health is read once the tier has raised the maximum; the tier is named once (`Plant`) |
+| The Almanac saved packets by their place in the list, so a new plant (an addon, an update) moved every packet to a wrong one | Saved by plant (`AlmanacMenu`) |
+| A letter swapped in the hand with its screen open got a copy of the first letter's attachment | Only the letter the screen was opened on (`LetterMenu`) |
 | Raid music reset the player's Music Frequency option | It leaves it alone (`RaidMusicManager`) |
+| With another Almanac swapped into the hand while its screen was open, one player's packets came out of another's; a reader's old copy was saved over the owner's | The menu stays with the Almanac it was opened on and closes without it; a reader never saves (`AlmanacMenu`) |
+| A dispenser put any number of plants into one Minecart with Plant Pot, and a plant refused by the limit stayed in it unseen | One plant to a cart; it gets in only when nothing refuses it (`SeedPacketItem.tryPlantFromDispenser`) |
+| A skater moved away while grinding (an ender pearl, a command) was put back on the old rail | The grind ends (`RailGrinding.tick`) |
+| The Lawn Mower cut plants in protected areas, in Adventure mode and with `mobGriefing` off, and also light blocks and structure voids | It asks the same permissions as its player, or as a mob when alone (`LawnMower.mowBlocks`, `lawn_mowable.json`) |
+| Two plants could stand in one block when one of them was tall or wide: the box was cut around its middle | Cut from the feet; whole boxes count when planting (`clampSize`, `Plant.isInsideAnother`) |
+| A plant planted into a Pumpkin took the Pumpkin's tier, and the Pumpkin's seed packet lost its own | Each keeps its own (`PlantUtils`, `Plant.pumpkinTier`) |
+| Browncoats of a raid or called by another zombie were never babies | One in twenty, as everywhere (`PazZombieGroupData.babies`) |
+| An Imp saved without its barrel by an older version got it back | The old field is read too (`Imp`) |
+| Newspapers were made of any letter, and an item attached to it was lost | Of a blank letter only (`newspaper.json`) |

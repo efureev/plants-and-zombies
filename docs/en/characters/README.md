@@ -6,7 +6,7 @@ Every plant, zombie and machine of the mod has its own card. How to add a new ch
 
 | | Character | Role | Status | What it does |
 |---|---|---|---|---|
-| <img src="../../images/characters/corn_cannon.png" alt="" width="112"> | [Corn Cannon](corn_cannon.md) | artillery | in code | A long corn husk lying on a rosette of leaves, with an eye on each side, a curly tendril at the back and a big corn cob sticking out of the… |
+| <img src="../../images/characters/corn_cannon.png" alt="" width="112"> | [Corn Cannon](corn_cannon.md) | artillery | in code | An ear of corn whose husk has opened at the front into a cannon's mouth, with a big corn cob looking out of it. |
 | <img src="../../images/characters/double_sunflower.png" alt="" width="112"> | [Double Sunflower](double_sunflower.md) | sun producer | in code | A Sunflower with two stems and a flower on each: a tall one at the back with the Sunflower's face and a short one in front that winks. |
 | <img src="../../images/characters/needle_spruce.png" alt="" width="112"> | [Needle Spruce](needle_spruce.md) | shooter | in code | A three-block mountain spruce with two eyes on its bottom tier and four sharp fangs hanging under its front. |
 | <img src="../../images/characters/poppy_rattle.png" alt="" width="112"> | [Poppy Rattle](poppy_rattle.md) | seed producer | in code | A poppy seed head with a face, a crown-shaped lid and four red petals. |
@@ -44,14 +44,14 @@ Every plant, zombie and machine of the mod has its own card. How to add a new ch
 | <img src="../../images/characters/scaredyshroom.png" alt="" width="112"> | [Scaredy Shroom](scaredyshroom.md) | long-range shooter | 18 | A long-range spore shooter that hides as soon as an enemy gets too close. |
 | <img src="../../images/characters/seashroom.png" alt="" width="112"> | [Sea Shroom](seashroom.md) | aquatic shooter | 12 | A free mushroom that sits on the water and shoots water spores at nearby zombies. |
 | <img src="../../images/characters/ice_peashooter.png" alt="" width="112"> | [Snow Pea](ice_peashooter.md) | shooter | 20 | A Peashooter from snowy lands whose frozen peas slow enemies down. |
-| <img src="../../images/characters/squash.png" alt="" width="112"> | [Squash](squash.md) | crusher | 20 | A single-use plant that leaps onto a nearby zombie and flattens it. |
+| <img src="../../images/characters/squash.png" alt="" width="112"> | [Squash](squash.md) | crusher | 35 | A single-use plant that leaps onto a nearby zombie and flattens it. |
 | <img src="../../images/characters/sunshroom.png" alt="" width="112"> | [Sun Shroom](sunshroom.md) | sun producer | 20 | A sun maker for the dark: it produces sun at night, in caves and under a roof, and gives more once it has grown up. |
 | <img src="../../images/characters/sunflower.png" alt="" width="112"> | [Sunflower](sunflower.md) | sun producer | 20 | The basic economy plant: it does not fight, but regularly drops sun that pays for planting everything else. |
 | <img src="../../images/characters/tanglekelp.png" alt="" width="112"> | [Tangle Kelp](tanglekelp.md) | aquatic trapper | 25 | A water plant that bites a nearby enemy, roots it in place and drags it towards itself. |
 | <img src="../../images/characters/wallnut.png" alt="" width="112"> | [Wall Nut](wallnut.md) | wall | 50 | A sturdy living wall: it does not attack, but blocks the way and keeps zombies busy chewing on it. |
 | <img src="../../images/characters/winter_melon.png" alt="" width="112"> | [Winter Melon](winter_melon.md) | catapult | 35 | A frost version of the Melon Pult that lobs frozen melons and chills everything around the impact. |
 
-## Zombies (20)
+## Zombies (21)
 
 | | Character | Role | Health | What it does |
 |---|---|---|---|---|
@@ -69,6 +69,7 @@ Every plant, zombie and machine of the mod has its own card. How to add a new ch
 | <img src="../../images/characters/newspaper_zombie.png" alt="" width="112"> | [Newspaper Zombie](newspaper_zombie.md) | shielded | 25 | A zombie that hides behind a Newspaper. |
 | <img src="../../images/characters/pirate_captain.png" alt="" width="112"> | [Pirate Captain](pirate_captain.md) | shooter | 80 | The commander of the Pirate Invasion: a sturdy zombie with a crossbow that fires firework rockets. |
 | <img src="../../images/characters/pirate_captain_ghost.png" alt="" width="112"> | [Pirate Captain Ghost](pirate_captain_ghost.md) | ghost | 50 | The second life of the Pirate Captain: a flying ghost with a sword that passes through walls. |
+| <img src="../../images/characters/ra_zombie.png" alt="" width="112"> | [Ra Zombie](ra_zombie.md) | unfinished | 20 | A zombie of Ancient Egypt with a Sun Staff. |
 | <img src="../../images/characters/robo_zombie.png" alt="" width="112"> | [Robo-Zombie](robo_zombie.md) | machine | 128 | A heavily armoured war robot. |
 | <img src="../../images/characters/soldier_zombie.png" alt="" width="112"> | [Soldier Zombie](soldier_zombie.md) | shooter | 35 | An armoured ranged zombie with a Dye Blaster. |
 | <img src="../../images/characters/super_brainz.png" alt="" width="112"> | [Super Brainz](super_brainz.md) | superhero | 160 | A zombie superhero in heavy armour. |
@@ -81,7 +82,7 @@ Every plant, zombie and machine of the mod has its own card. How to add a new ch
 | | Character | Role | Health | What it does |
 |---|---|---|---|---|
 | <img src="../../images/characters/electro_turret.png" alt="" width="112"> | [Electro Turret](electro_turret.md) | electric | 8 | A stationary turret that strikes nearby targets with an electric arc and leaves them Electrified. |
-| <img src="../../images/characters/lawn_mower.png" alt="" width="112"> | [Lawn Mower](lawn_mower.md) | last line of defence | 20 (breaks from a single player hit) | A one-shot last line of defence, as in the original game. |
+| <img src="../../images/characters/lawn_mower.png" alt="" width="112"> | [Lawn Mower](lawn_mower.md) | last line of defence | 40; every hit counts tenfold (it breaks from a hit of more than 4 damage or a few weaker ones in a row, in Creative from any) | A one-shot last line of defence, as in the original game. |
 | <img src="../../images/characters/zombie_drone.png" alt="" width="112"> | [Zombie Drone](zombie_drone.md) | flying melee | 8 | A small flying robot that strikes its target in melee. |
 | <img src="../../images/characters/zombie_turret.png" alt="" width="112"> | [Zombie Turret](zombie_turret.md) | shooter | 8 | A stationary laser gun. |
 

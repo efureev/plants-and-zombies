@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipes": ["sproutsquad:brainz_alloy"]
+        "recipes": ["sproutsquad:time_machine"]
       },
       "trigger": "minecraft:recipe_unlocked"
     },
@@ -26,8 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "sproutsquad:time_machine",
-      "sproutsquad:brainz_alloy"
+      "sproutsquad:time_machine"
     ]
   }
 }

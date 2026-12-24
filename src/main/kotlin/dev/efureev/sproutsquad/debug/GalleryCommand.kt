@@ -9,6 +9,7 @@ import joshxviii.plantz.PazMain
 import joshxviii.plantz.entity.plant.Plant
 import joshxviii.plantz.entity.zombie.AllStarVariant
 import joshxviii.plantz.entity.zombie.BrownCoatVariant
+import joshxviii.plantz.entity.zombie.DiggerVariant
 import joshxviii.plantz.entity.zombie.ElectricSlideVariant
 import joshxviii.plantz.entity.zombie.GargantuarVariant
 import joshxviii.plantz.entity.zombie.ImpVariant
@@ -139,6 +140,7 @@ object GalleryCommand {
 
         return mapOf(
             PazEntities.BROWN_COAT to (base(PazEntities.BROWN_COAT, PazItems.BROWN_COAT_SPAWN_EGG, BrownCoatVariant.entries) to ZombieSpawnEggs.brownCoat()),
+            PazEntities.DIGGER_ZOMBIE to (base(PazEntities.DIGGER_ZOMBIE, PazItems.DIGGER_ZOMBIE_SPAWN_EGG, DiggerVariant.entries) to ZombieSpawnEggs.diggerZombie()),
             PazEntities.IMP to (base(PazEntities.IMP, PazItems.IMP_SPAWN_EGG, ImpVariant.entries) to ZombieSpawnEggs.imp()),
             PazEntities.GARGANTUAR to (base(PazEntities.GARGANTUAR, PazItems.GARGANTUAR_SPAWN_EGG, GargantuarVariant.entries) to ZombieSpawnEggs.gargantuar()),
             PazEntities.SUPER_BRAINZ to (base(PazEntities.SUPER_BRAINZ, PazItems.SUPER_BRAINZ_SPAWN_EGG, SuperBrainzVariant.entries) to ZombieSpawnEggs.superBrainz()),

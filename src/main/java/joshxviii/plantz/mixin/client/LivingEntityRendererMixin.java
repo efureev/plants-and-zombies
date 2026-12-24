@@ -64,6 +64,7 @@ abstract public class LivingEntityRendererMixin<T extends LivingEntity, S extend
         if (entity instanceof LivingEntity living && entityRenderState instanceof LivingEntityRenderState livingState) {
             PlantHeadAttachmentRenderLayer.extractWornPlant(living, livingState, v, this.getModel());
             entityRenderState.setRenderData(IS_SKATING, RollerSkatesItem.Companion.isSkating(living));
+            entityRenderState.setRenderData(IS_RAIL_GRINDING, RollerSkatesItem.Companion.isRailGrinding(living));
         }
 
         // Sprout Squad: the pose is kept per entity. It was kept per renderer, i.e. per entity type, so every

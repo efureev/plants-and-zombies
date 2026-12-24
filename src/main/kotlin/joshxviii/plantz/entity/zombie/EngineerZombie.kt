@@ -6,6 +6,7 @@ import joshxviii.plantz.PazItems
 import joshxviii.plantz.PazSounds
 import joshxviii.plantz.entity.plant.Plant
 import joshxviii.plantz.raid.PazZombieGroupData
+import joshxviii.plantz.raid.isActiveInRaid
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.Vec3i
@@ -75,6 +76,7 @@ class EngineerZombie(type: EntityType<out EngineerZombie>, level: Level) : PazZo
     override fun tick() {
         super.tick()
         if (buildingTime>0) {
+            if (buildingTime == 1) playSound(PazSounds.ENGINEER_BUILD)
             val buildPos = calculateUpVector(90f, this.yRot).scale(1.0).add(position())
             if (buildingTime<BUILD_TIME*.5) (level() as? ServerLevel)?.sendParticles(
                 ParticleTypes.CAMPFIRE_COSY_SMOKE, buildPos.x, buildPos.y, buildPos.z,
@@ -177,7 +179,7 @@ class EngineerZombie(type: EntityType<out EngineerZombie>, level: Level) : PazZo
                 val bot : ZombieRobot = ZOMBIE_BOTS.random().create(level, EntitySpawnReason.MOB_SUMMONED)?: return
                 bot.snapTo(buildPos, engineerZombie.yRot, 0.0f)
                 bot.finalizeSpawn(level, level.getCurrentDifficultyAt(buildPos), EntitySpawnReason.REINFORCEMENT,
-                    PazZombieGroupData(isRaider = true, isCountedTowardRaidHealth = false)
+                    PazZombieGroupData(isRaider = engineerZombie.isActiveInRaid(), isCountedTowardRaidHealth = false)
                 )
                 bot.owner = engineerZombie
                 level.addFreshEntity(bot)

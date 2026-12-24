@@ -1,5 +1,6 @@
 package joshxviii.plantz.ai.goal
 
+import joshxviii.plantz.PazConfig
 import joshxviii.plantz.entity.plant.Plant
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.entity.PathfinderMob
@@ -59,7 +60,9 @@ class WakeUpSleepingPlantsGoal(
     }
 
     override fun doAction(): Boolean {
-        for (plant in targets) plant.applyCoffeeBuff()
+        // Sprout Squad: the configured time, and all of the tier's bonus (it was 24000 ticks, times a whole number)
+        val amount = (PazConfig.COFFEE_BUFF_DURATION * ((usingEntity as? Plant)?.specialityScale ?: 1.0)).toInt()
+        for (plant in targets) plant.applyCoffeeBuff(amount)
         // Sprout Squad: a success only if somebody woke up; the Coffee Bean is used up on success
         return targets.isNotEmpty()
     }

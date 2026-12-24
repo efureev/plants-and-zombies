@@ -6,12 +6,10 @@
   "mixins": [
     "BlocksAttacksBreakChanceMixin",
     "EntityMixin",
-    "EntityProjectileDeflectionMixin",
     "LivingEntityMixin",
     "LivingEntityProtectsHeadMixin",
     "MobAccessor",
     "OverworldBiomeBuilderMixin",
-    "PlayerListMixin",
     "ServerLevelMixin",
     "ServerPlayerMixin",
     "VillagerHostilesSensorMixin",

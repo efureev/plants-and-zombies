@@ -12,7 +12,7 @@ The basic shooter: fires peas at zombies it can see. Cheap, and the starting poi
 | Health | 20 |
 | Sun cost | 5 |
 | Size | 0.6 × 1.0 blocks |
-| Attack | a pea about every 1.1 s, 1 damage |
+| Attack | a pea about every 1.1 s, 1.25 damage |
 | Range | 14 blocks, needs line of sight |
 | At night | stays awake |
 | Limit | 30 within 32 blocks |

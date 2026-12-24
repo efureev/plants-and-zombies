@@ -10,7 +10,7 @@ import joshxviii.plantz.ai.ZombieState
 import joshxviii.plantz.block.MailboxBlock
 import joshxviii.plantz.block.MailboxState
 import joshxviii.plantz.block.entity.MailboxBlockEntity
-import joshxviii.plantz.block.entity.getMailboxMailQueue
+import joshxviii.plantz.api.getMailboxMailQueue
 import joshxviii.plantz.raid.CompletedWave
 import joshxviii.plantz.raid.GardenHeroRewards
 import joshxviii.plantz.raid.WaveType
@@ -98,13 +98,18 @@ object RaidGameTests {
     fun calledOffWithoutGround(helper: GameTestHelper) {
         val level = helper.level
         val center = helper.absolutePos(BlockPos(0, 150, 0))
-        // every chunk a wave may come from; the runner lets go of forced chunks after the test
-        val chunks = (0 until 360).map {
-            val angle = Math.toRadians(it.toDouble())
+        // every chunk a wave may come from (a circle may cut off less than a block of a chunk's corner, so in steps of a
+        // hundredth of a block); the runner lets go of forced chunks after the test
+        val steps = 60_000
+        val chunks = (0 until steps).map {
+            val angle = Math.PI * 2 * it / steps
             SectionPos.blockToSectionCoord(center.x + Mth.floor(cos(angle) * ZombieRaid.SPAWN_DISTANCE)) to
                 SectionPos.blockToSectionCoord(center.z + Mth.floor(sin(angle) * ZombieRaid.SPAWN_DISTANCE))
         }.distinct()
         chunks.forEach { (x, z) -> level.setChunkForced(x, z, true) }
+        // loaded here and now, with the two chunks around each that a ticking one needs: test ticks run as fast as they can,
+        // so waiting for the background threads in ticks ran out of them on a busy computer
+        chunks.flatMap { (x, z) -> (-2..2).flatMap { dx -> (-2..2).map { dz -> x + dx to z + dz } } }.distinct().forEach { (x, z) -> level.getChunk(x, z) }
         helper.startSequence()
             .thenWaitUntil {
                 helper.assertTrue(chunks.all { (x, z) -> level.isPositionEntityTicking(BlockPos(x * 16, center.y, z * 16)) }, "the land around is not loaded yet")

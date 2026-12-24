@@ -50,10 +50,11 @@ class DoubleSunflower(type: EntityType<out Plant>, level: Level) : Plant(type, l
 
     /** One sun from each head; a baby (half the sun, like GenerateSunGoal) only from the tall one. Returns the sun made. */
     fun dropSun(level: ServerLevel): Int {
+        val perHead = (SUN_PER_HEAD * specialityScale).toInt().coerceAtLeast(1) // more with every tier, like GenerateSunGoal
         val heads = headPositions().let { if (isBaby) it.take(1) else it }
-        heads.forEach { level.addFreshEntity(sunInTheOpen(level, it)) }
+        heads.forEach { level.addFreshEntity(sunInTheOpen(level, it, perHead)) }
         playSound(SoundEvents.CHICKEN_EGG, 1.0f, 0.5f) // the Sunflower's sound
-        return heads.size * SUN_PER_HEAD
+        return heads.size * perHead
     }
 
     /**
@@ -62,10 +63,10 @@ class DoubleSunflower(type: EntityType<out Plant>, level: Level) : Plant(type, l
      * a block and be pushed out anywhere, even behind the wall. The sun is made first and its own box checked, at the
      * head, then above the plant's centre at the head's height, then at the plant's feet like the Sunflower's sun.
      */
-    private fun sunInTheOpen(level: ServerLevel, head: Vec3): Sun {
+    private fun sunInTheOpen(level: ServerLevel, head: Vec3, amount: Int): Sun {
         val spots = listOf(head, Vec3(x, head.y, z), position())
-        return spots.asSequence().map { Sun(level, it, Vec3.Y_AXIS, SUN_PER_HEAD) }
-            .firstOrNull { level.noCollision(it, it.boundingBox) } ?: Sun(level, position(), Vec3.Y_AXIS, SUN_PER_HEAD)
+        return spots.asSequence().map { Sun(level, it, Vec3.Y_AXIS, amount) }
+            .firstOrNull { level.noCollision(it, it.boundingBox) } ?: Sun(level, position(), Vec3.Y_AXIS, amount)
     }
 
     /**

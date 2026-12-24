@@ -44,9 +44,11 @@ enum class WaveType(
     private val creditsRequired: Boolean,
     private val weightFn: (ZombieRaid, Boolean) -> Float,
     private val spawnFn: (ZombieRaid, Boolean) -> List<WaveSpawnEntry>,
-    val lootTableFn: (Int) -> ResourceKey<LootTable> = { PazLootTables.MAIL_REWARD_DEFAULT_EASY }
+    val brains: IntRange = 0..0,
+    val lootTableFn: (Int) -> ResourceKey<LootTable> = { PazLootTables.MAIL_REWARD_DEFAULT_EASY },
+    val color: Int = 0xCA3D32,
 ): StringRepresentable {
-    //TODO: wave types should also be data-driven. A wave type should be defined in "sproutsquad/wave_type/[wave_name].json".
+    //TODO: wave types should also be data-driven. A wave type should be defined in "sproutsquad/zombie_raid/wave_type/[wave_name].json".
     // SpawnRequirements, Weights, WaveSpawnEntries, LootTables and Zombie Configurations should all be editable in the .json.
     // Parsing should be done in a new [PazAPI] class.
     DEFAULT(
@@ -104,7 +106,7 @@ enum class WaveType(
                 graveDiggerEntry(raid),
             )
         },
-        lootTableFn = { if (it > 7) PazLootTables.MAIL_REWARD_DEFAULT_HARD else PazLootTables.MAIL_REWARD_DEFAULT_EASY }
+        lootTableFn = { if (it > 7) PazLootTables.MAIL_REWARD_DEFAULT_HARD else PazLootTables.MAIL_REWARD_DEFAULT_EASY },
     ),
     BUCKET_BRIGADE(
         minWave = 1,
@@ -131,7 +133,8 @@ enum class WaveType(
                 )
             )
         },
-        lootTableFn = { PazLootTables.MAIL_REWARD_BUCKET }
+        brains = 1..2,
+        lootTableFn = { PazLootTables.MAIL_REWARD_BUCKET },
     ),
     HALFTIME_SHOWDOWN(
         minWave = 2,
@@ -164,7 +167,44 @@ enum class WaveType(
                 graveDiggerEntry(raid),
             )
         },
-        lootTableFn = { PazLootTables.MAIL_REWARD_HALFTIME }
+        brains = 1..3,
+        lootTableFn = { PazLootTables.MAIL_REWARD_HALFTIME },
+        color = 0xf72811,
+    ),
+    DISCO_PARTY(
+        minWave = 4,
+        maxWave = 15,
+        creditsRequired = false,
+        weightFn = { raid, credits ->
+            0.08f + (raid.zombieRaidOmenLevel * 0.03f)
+        },
+        spawnFn = { raid, credits ->
+            val wave = raid.currentWaveNumber()
+            val omen = raid.zombieRaidOmenLevel
+            listOf(
+                WaveSpawnEntry(
+                    PazEntities.BROWN_COAT,
+                    scaled(6.5f + wave * 1.4f, omen, credits, min = 5), {
+                        configureDiscoParty(it)
+                    }),
+                WaveSpawnEntry(
+                    PazEntities.IMP,
+                    scaled(3f + wave * 0.75f, omen, credits, min = 3), {
+                        configureDiscoParty(it)
+                    }),
+                WaveSpawnEntry(
+                    PazEntities.DISCO_ZOMBIE,
+                    if (wave > 2) scaled(0.4f + (wave - 2) * 0.35f, omen, credits) else 0
+                ),
+                WaveSpawnEntry(
+                    PazEntities.ELECTRIC_SLIDE,
+                    if (wave > 7) scaled(0.3f + wave * 0.2f, omen, credits, min = 0, max = 3) else 0,
+                ),
+            )
+        },
+        brains = 3..10,
+        lootTableFn = { PazLootTables.MAIL_REWARD_DISCO_PARTY },
+        color = 0xf792f4
     ),
     WINTER_WONDERLAND(
         minWave = 5,
@@ -198,40 +238,9 @@ enum class WaveType(
                 graveDiggerEntry(raid),
             )
         },
-        lootTableFn = { PazLootTables.MAIL_REWARD_WINTER }
-    ),
-    DISCO_PARTY(
-        minWave = 4,
-        maxWave = 15,
-        creditsRequired = false,
-        weightFn = { raid, credits ->
-            0.13f + (raid.zombieRaidOmenLevel * 0.04f)
-        },
-        spawnFn = { raid, credits ->
-            val wave = raid.currentWaveNumber()
-            val omen = raid.zombieRaidOmenLevel
-            listOf(
-                WaveSpawnEntry(
-                    PazEntities.BROWN_COAT,
-                    scaled(6.5f + wave * 1.4f, omen, credits, min = 5), {
-                        configureDiscoParty(it)
-                    }),
-                WaveSpawnEntry(
-                    PazEntities.IMP,
-                    scaled(3f + wave * 0.6f, omen, credits, min = 2), {
-                        configureDiscoParty(it)
-                    }),
-                WaveSpawnEntry(
-                    PazEntities.DISCO_ZOMBIE,
-                    if (wave > 2) scaled(0.4f + (wave - 2) * 0.35f, omen, credits) else 0
-                ),
-                WaveSpawnEntry(
-                    PazEntities.ELECTRIC_SLIDE,
-                    if (wave > 7) scaled(0.3f + wave * 0.2f, omen, credits, min = 0, max = 3) else 0,
-                ),
-            )
-        },
-        lootTableFn = { PazLootTables.MAIL_REWARD_DISCO }
+        brains = 2..5,
+        lootTableFn = { PazLootTables.MAIL_REWARD_WINTER },
+        color = 0x00cbeb,
     ),
     ZOMBOWEEN(
         minWave = 4,
@@ -276,7 +285,9 @@ enum class WaveType(
                 )
             )
         },
-        lootTableFn = { PazLootTables.MAIL_REWARD_ZOMBOWEEN }
+        brains = 5..10,
+        lootTableFn = { PazLootTables.MAIL_REWARD_ZOMBOWEEN },
+        color = 0xeb8500,
     ),
     PIRATE_INVASION(
         minWave = 9,
@@ -309,7 +320,9 @@ enum class WaveType(
                 graveDiggerEntry(raid),
             )
         },
-        lootTableFn = { PazLootTables.MAIL_REWARD_PIRATE }
+        brains = 3..8,
+        lootTableFn = { PazLootTables.MAIL_REWARD_PIRATE },
+        color = 0x000000,
     ),
     ROBO_ARMY(
         minWave = 10,
@@ -346,7 +359,9 @@ enum class WaveType(
                 ),
             )
         },
-        lootTableFn = { PazLootTables.MAIL_REWARD_ARMY }
+        brains = 10..16,
+        lootTableFn = { PazLootTables.MAIL_REWARD_ARMY },
+        color = 0x8c898f,
     ),
     LEAGUE_OF_AWESOME(
         minWave = 12,
@@ -372,7 +387,9 @@ enum class WaveType(
                 )
             )
         },
-        lootTableFn = { PazLootTables.MAIL_REWARD_LEAGUE }
+        brains = 10..16,
+        lootTableFn = { PazLootTables.MAIL_REWARD_LEAGUE },
+        color = 0xa53dff,
     ),
     ZOMBOSS(
         minWave = 20,
@@ -380,7 +397,7 @@ enum class WaveType(
         creditsRequired = true,
         weightFn = { raid, credits -> 0f },
         spawnFn = { raid, credits -> listOf() },
-        lootTableFn = { PazLootTables.MAIL_REWARD_ZOMBOSS }
+        lootTableFn = { PazLootTables.MAIL_REWARD_ZOMBOSS },
     );
 
 
@@ -487,6 +504,7 @@ enum class WaveType(
         }
 
         fun configureDiscoParty(zombie: Zombie) {
+            if (zombie is Imp) zombie.variant = ImpVariant.DISCO_BALL
             if (zombie is Imp || zombie is BrownCoat) {
                 if (zombie.random.nextFloat() < 0.45f) {
                     zombie.setItemSlot(EquipmentSlot.HEAD, PazItems.PARTY_HAT.defaultInstance)
@@ -510,7 +528,7 @@ enum class WaveType(
             if (zombie is BrownCoat) zombie.variant = BrownCoatVariant.VAMPIRE
 
             val pumpkinChance = random.nextFloat() < 0.65f || zombie is PirateCaptainGhost
-            if (zombie !is SuperBrainz && zombie.getItemBySlot(EquipmentSlot.HEAD).isEmpty && pumpkinChance) {
+            if (zombie !is SuperBrainz && zombie !is Zombat && zombie.getItemBySlot(EquipmentSlot.HEAD).isEmpty && pumpkinChance) {
                 if (random.nextFloat() < 0.4f) zombie.setItemSlot(EquipmentSlot.HEAD, Items.JACK_O_LANTERN.defaultInstance)
                 else zombie.setItemSlot(EquipmentSlot.HEAD, Items.CARVED_PUMPKIN.defaultInstance)
                 zombie.setDropChance(EquipmentSlot.HEAD, 0.0f)
@@ -648,7 +666,7 @@ enum class WaveType(
         }
 
     fun popupMessage(): Component {
-        return Component.translatable("event.sproutsquad.zombie_raid.special_wave.${name.lowercase()}")
+        return Component.translatable("event.sproutsquad.zombie_raid.wave.${name.lowercase()}")
     }
 
     data class WaveSpawnEntry(

@@ -11,6 +11,7 @@ import joshxviii.plantz.entity.PlantPotMinecart
 import joshxviii.plantz.entity.Sun
 import joshxviii.plantz.entity.blueprint_machines.ElectroTurret
 import joshxviii.plantz.entity.blueprint_machines.LawnMower
+import joshxviii.plantz.entity.blueprint_machines.LawnMowerHandle
 import joshxviii.plantz.entity.blueprint_machines.ZombieDrone
 import joshxviii.plantz.entity.blueprint_machines.ZombieTurret
 import joshxviii.plantz.entity.gnome.Gnome
@@ -133,8 +134,9 @@ object PazEntities {
     @JvmField val CHERRY_BOMB: EntityType<CherryBomb> = registerPlant(
         "cherrybomb",
         EntityType.Builder.of(::CherryBomb, MobCategory.AMBIENT),
-        width = 0.625f,
-        height = 0.75f,
+        width = 0.68f,
+        height = 0.78f,
+        eyeHeight = 0.35f,
         attributes = Plant.Companion.PlantAttributes(
             followRange = 3.75,
         )
@@ -152,30 +154,22 @@ object PazEntities {
     @JvmField val REPEATER: EntityType<Repeater> = registerPlant(
         "repeater",
         EntityType.Builder.of(::Repeater, MobCategory.AMBIENT),
-        attributes = Plant.Companion.PlantAttributes(
-            attackDamage = 1.0,
-        )
+        attributes = Plant.Companion.PlantAttributes()
     )
     @JvmField val ICE_PEA_SHOOTER: EntityType<IcePeaShooter> = registerPlant(
         "ice_peashooter",
         EntityType.Builder.of(::IcePeaShooter, MobCategory.AMBIENT),
-        attributes = Plant.Companion.PlantAttributes(
-            attackDamage = 1.0,
-        )
+        attributes = Plant.Companion.PlantAttributes()
     )
     @JvmField val FIRE_PEA_SHOOTER: EntityType<FirePeaShooter> = registerPlant(
         "fire_peashooter",
         EntityType.Builder.of(::FirePeaShooter, MobCategory.AMBIENT).fireImmune(),
-        attributes = Plant.Companion.PlantAttributes(
-            attackDamage = 1.25,
-        )
+        attributes = Plant.Companion.PlantAttributes()
     )
     @JvmField val ELECTRIC_PEA_SHOOTER: EntityType<ElectricPeaShooter> = registerPlant(
         "electric_peashooter",
         EntityType.Builder.of(::ElectricPeaShooter, MobCategory.AMBIENT),
-        attributes = Plant.Companion.PlantAttributes(
-            attackDamage = 1.0,
-        )
+        attributes = Plant.Companion.PlantAttributes()
     )
     @JvmField val CACTUS: EntityType<Cactus> = registerPlant(
         "cactus",
@@ -376,9 +370,13 @@ object PazEntities {
     )
     @JvmField val SQUASH: EntityType<Squash> = registerPlant(
         "squash", EntityType.Builder.of(::Squash, MobCategory.AMBIENT),
-        width = 0.8f,
-        height = 0.9f,
+        width = 0.98f,
+        height = 1.1f,
+        eyeHeight = 0.68f,
         attributes = Plant.Companion.PlantAttributes(
+            attackDamage = 10.0,
+            maxHealth = 35.0,
+            attackRange = 7.25,
         )
     )
     @JvmField val ROYAL_SUNFLOWER: EntityType<RoyalSunflower> = registerPlant(
@@ -539,6 +537,15 @@ object PazEntities {
             maxHealth = 35.0,
             movementSpeed = 0.237,
             spawnReinforcementsChance = 2.0,
+        )
+    )
+    @JvmField val RA_ZOMBIE: EntityType<RaZombie> = registerZombie(
+        "ra_zombie",
+        EntityType.Builder.of(::RaZombie, MobCategory.MONSTER)
+            .sized(0.6f, 1.95f)
+            .eyeHeight(1.74f)
+            .clientTrackingRange(8),
+        attributes = PazZombie.Companion.PazZombieAttributes(
         )
     )
     @JvmField val PIRATE_CAPTAIN: EntityType<PirateCaptain> =  registerZombie(
@@ -736,7 +743,12 @@ object PazEntities {
     )
     @JvmField val LAWN_MOWER: EntityType<LawnMower> = registerOther(
         "lawn_mower",
-        EntityType.Builder.of(::LawnMower, MobCategory.MISC).sized(0.8f, 0.6f),
+        EntityType.Builder.of(::LawnMower, MobCategory.MISC).sized(0.8f, 0.6f).updateInterval(1),
+    )
+
+    @JvmField val LAWN_MOWER_HANDLE: EntityType<LawnMowerHandle> = register(
+        "lawn_mower_handle",
+        EntityType.Builder.of(::LawnMowerHandle, MobCategory.MISC).sized(0.7f, 0.5f).noSave().noSummon().fireImmune().updateInterval(1)
     )
 
     @JvmField val GNOME: EntityType<Gnome> =  registerGnome(

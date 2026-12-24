@@ -2,29 +2,55 @@
   "type": "minecraft:generic",
   "pools": [
     {
-      "rolls": {
-        "type": "minecraft:uniform",
-        "min": 1,
-        "max": 2
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.4
       },
       "entries": [
         {
-          "type": "minecraft:loot_table",
-          "value": "sproutsquad:raid/default_hard/materials",
-          "weight": 15
+          "type": "minecraft:item",
+          "name": "sproutsquad:seed_packet",
+          "weight": 12,
+          "modifier": [
+            { "type": "minecraft:set_components", "components": { "minecraft:entity_data": { "id": "sproutsquad:iceshroom" } } }
+          ]
         },
         {
-          "type": "minecraft:loot_table",
-          "value": "sproutsquad:raid/winter/seeds",
-          "weight": 6
+          "type": "minecraft:item",
+          "name": "sproutsquad:seed_packet",
+          "weight": 10,
+          "modifier": [
+            { "type": "minecraft:set_components", "components": { "minecraft:entity_data": { "id": "sproutsquad:ice_peashooter" } } }
+          ]
         },
         {
+          "type": "minecraft:item",
+          "name": "sproutsquad:seed_packet",
+          "weight": 4,
+          "modifier": [
+            { "type": "minecraft:set_components", "components": { "minecraft:entity_data": { "id": "sproutsquad:winter_melon" } } }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:enchanted_book",
+          "weight": 10,
+          "modifier": [
+            { "type": "minecraft:set_enchantments", "enchantments": { "minecraft:frost_walker": { "type": "minecraft:uniform", "min": 1, "max": 2 } } }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
           "type": "minecraft:loot_table",
-          "value": "sproutsquad:raid/winter/treasure",
-          "weight": 12
+          "value": "sproutsquad:raid/winter/treasure"
         }
       ]
     }
   ],
-  "random_sequence": "sproutsquad:raid/default_mail_rewards"
+  "random_sequence": "sproutsquad:raid/mail_reward_winter"
 }

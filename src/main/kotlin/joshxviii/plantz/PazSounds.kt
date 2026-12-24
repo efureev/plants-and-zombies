@@ -15,6 +15,9 @@ object PazSounds {
     @JvmField val BALLOON_INFLATE = register("item.balloon.inflate")
     @JvmField val BALLOON_POP = register("item.balloon.pop")
 
+    @JvmField val ROLLER_SKATE_GRIND = register("item.roller_skates.grind")
+    @JvmField val ROLLER_SKATE_GRIND_START = register("item.roller_skates.grind_start")
+
     @JvmField val PROJECTILE_SHOOT = register("entity.projectile.shoot")
     @JvmField val PROJECTILE_HIT_CONE = register("entity.projectile.hit_cone")
     @JvmField val PROJECTILE_HIT_BUCKET = register("entity.projectile.hit_bucket")
@@ -26,6 +29,9 @@ object PazSounds {
     @JvmField val CHOMPER_ATTACK = register("entity.chomper.attack")
     @JvmField val SCAREDYSHROOM_HIDE = register("entity.scaredyshroom.hide")
     @JvmField val SCAREDYSHROOM_PEEK = register("entity.scaredyshroom.peek")
+    @JvmField val BONKCHOY_WINDUP = register("entity.bonkchoy.windup")
+    @JvmField val BONKCHOY_HARD_PUNCH = register("entity.bonkchoy.hardpunch")
+    @JvmField val BONKCHOY_LIGHT_PUNCH = register("entity.bonkchoy.lightpunch")
 
     @JvmField val ZOMBIE_EATS = register("entity.zombie.eat")
 
@@ -53,6 +59,7 @@ object PazSounds {
     @JvmField val ALL_STAR_HURT = register("entity.all_star.hurt")
     @JvmField val ALL_STAR_DEATH = register("entity.all_star.death")
     @JvmField val ALL_STAR_WHISTLE = register("entity.all_star.whistle")
+    @JvmField val ENGINEER_BUILD = register("entity.engineer.build")
     @JvmField val PIRATE_CAPTAIN_AMBIENT = register("entity.pirate_captain.ambient")
     @JvmField val PIRATE_CAPTAIN_HURT = register("entity.pirate_captain.hurt")
     @JvmField val PIRATE_CAPTAIN_DEATH = register("entity.pirate_captain.death")
@@ -76,9 +83,17 @@ object PazSounds {
     @JvmField var GNOME_SOUNDS: Map<GnomeSoundVariant, GnomeSoundVariant.GnomeSoundSet> = registerGnomeSoundVariants()
     @JvmField var GNOME_JUMP = register("entity.gnome.jump")
 
+    @JvmField val LAWN_MOWER_START = register("entity.lawn_mower.start")
+    @JvmField val LAWN_MOWER_MOW = register("entity.lawn_mower.mow")
+
     @JvmField val HYPNOTIZED = register("event.mob_effect.hypnotized")
     @JvmField val APPLY_ZOMBIE_OMEN = register("event.mob_effect.zombie_omen")
 
+    @JvmField val SUN_PICKUP = register("entity.sun.pickup")
+
+    @JvmField val PLANT_GLOW = register("entity.plant.glow")
+    @JvmField val PLANT_GENERATE_SUN = register("entity.plant.generate_sun")
+    @JvmField val PLANT_HURT = register("entity.plant.hurt")
     @JvmField val PLANT_EXPLODE = registerForHolder("entity.plant_explode")
     @JvmField val POTATOMINE_EXPLODE = registerForHolder("entity.potatomine.explode")
     @JvmField val SNOWCHUNK_HIT = registerForHolder("entity.snowchunk")
@@ -94,6 +109,7 @@ object PazSounds {
     @JvmField val RAID_MUSIC_HIGH = registerForHolder("music.raid.high")
     @JvmField val RAID_MUSIC_BUCKET = registerForHolder("music.raid.bucket")
     @JvmField val RAID_MUSIC_HALFTIME = registerForHolder("music.raid.halftime")
+    @JvmField val RAID_MUSIC_DISCO = registerForHolder("music.raid.disco")
     @JvmField val RAID_MUSIC_WINTER = registerForHolder("music.raid.winter")
     @JvmField val RAID_MUSIC_ZOMBOWEEN = registerForHolder("music.raid.zomboween")
     @JvmField val RAID_MUSIC_PIRATE = registerForHolder("music.raid.pirate")

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": [
+      "sproutsquad:plantz_flag"
+    ],
+    "*": [
+      "sproutsquad:brain"
+    ]
+  },
+  "pattern": [
+    "***",
+    "*#*",
+    "***"
+  ],
+  "result": {
+    "count": 1,
+    "id": "sproutsquad:brainz_flag"
+  }
+}

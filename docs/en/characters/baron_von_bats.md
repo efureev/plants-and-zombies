@@ -18,7 +18,7 @@ A vampire lord that appears only as a raid boss. It keeps its distance, shoots a
 | Spawns | no natural spawns |
 | Raids | not part of the wave lists |
 | Leader / boss | raid boss in waves 6–18 of regular and Zomboween waves, one per seven wave numbers (at least one) |
-| Drops | 8.5 %: Baron's Staff at 60–90 % durability, if killed by a player or a plant |
+| Drops | 4 %: Baron's Staff at 60–90 % durability, if killed by a player or a plant |
 
 ## Abilities
 

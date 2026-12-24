@@ -299,6 +299,9 @@ def render(entity_id, out, yaw=None, pitch=22.0, size=512, pose_name="idle", loo
         texture_path = texture_path.replace(".png", f"_{look}.png")
         if not os.path.exists(texture_path):
             sys.exit(f"no texture {texture_path}")
+        primed = texture_path.replace(".png", "_primed.png")  # as it appears, before it blows up: in its barrel or ball
+        if os.path.exists(primed):
+            texture_path = primed
     textures = [(Image.open(texture_path).convert("RGBA"), False)]
     emissive = texture_path.replace(".png", "_emissive.png")
     if os.path.exists(emissive):

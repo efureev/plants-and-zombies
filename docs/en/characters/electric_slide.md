@@ -11,20 +11,21 @@ A disco zombie on roller skates that zaps its targets with electricity. It is fa
 | Id | `sproutsquad:electric_slide` |
 | Health | 120 |
 | Armor | 8 |
-| Damage | 5 (attribute): electric punch 2.5, zap 1.25 per hit |
+| Damage | 5 (attribute): electric punch 2.5, zap 3.75, spin 2.5 per hit |
 | Speed | 0.31, plus Roller Skates (+75 %) |
 | Knockback resistance | 0.3 |
 | Size | 0.64 × 1.96 blocks |
-| Spawns | no natural spawns |
+| Spawns | in the dark above sea level, only in a thunderstorm, in the [Browncoat](browncoat.md) biomes: weight 10, alone |
 | Raids | Disco of the Undead from wave 8 (up to 3 per wave) |
 | Leader / boss | raid boss as the Electric Boogaloo in waves 6–18 of regular and Disco of the Undead waves, one per six wave numbers (at least one) |
-| Drops | 2 %: Roller Skates at 60–90 % durability, if killed by a player or a plant |
+| Drops | 1 %: Roller Skates at 60–90 % durability, if killed by a player or a plant |
 | Variants | Electric Slide, Electric Boogaloo |
 
 ## Abilities
 
-- Electric punch: half its attack damage as electric damage, about once a second, at close range.
-- Zap: it fires an electric arc up to 12 blocks long that hits every creature on the line for a quarter of its damage and makes them Electrified for 5 s. It keeps zapping for about 4 s, then waits 14–15 s before the next burst.
+- Electric punch: half its attack damage as electric damage, about once a second, at close range; makes the target Electrified for 7 s.
+- Zap: it fires an electric arc up to 12 blocks long that hits every creature on the line for three quarters of its damage and makes them Electrified for 5 s. Then it waits about 8 s before the next one.
+- Spin: every 20 s or so, while it has a target, it stops and spins for 4 s, throwing sparks. Five times a second it strikes a random creature within 8 blocks for half its damage and makes it Electrified for 13 s.
 - Keeps about 2.5 blocks from its target.
 - Immune to electric damage: lightning, the [Electric Peashooter](electric_peashooter.md), the [Lightning Reed](lightning_reed.md), Electrified chains.
 - Cannot be hypnotized; too big for a [Chomper](chomper.md) to swallow (over 100 health).

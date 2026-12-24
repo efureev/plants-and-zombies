@@ -10,7 +10,7 @@
           "name": "sproutsquad:brainz_alloy",
           "condition": {
             "type": "minecraft:random_chance",
-            "chance": 0.3
+            "chance": 0.15
           },
           "modifier": {
             "type": "minecraft:set_count",
