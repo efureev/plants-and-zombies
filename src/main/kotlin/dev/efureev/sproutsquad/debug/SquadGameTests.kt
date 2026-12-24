@@ -4,6 +4,7 @@ import dev.efureev.sproutsquad.content.plant.DoubleSunflowerGameTests
 import dev.efureev.sproutsquad.content.plant.CornCannonGameTests
 import dev.efureev.sproutsquad.content.plant.NeedleSpruceGameTests
 import dev.efureev.sproutsquad.content.plant.PoppyRattleGameTests
+import dev.efureev.sproutsquad.content.zombie.ChristmasZombieGameTests
 import dev.efureev.sproutsquad.content.plant.TorchwoodGameTests
 import dev.efureev.sproutsquad.fixes.F2GameTests
 import dev.efureev.sproutsquad.fixes.F2WorldGameTests
@@ -257,6 +258,12 @@ object SquadGameTests {
         Test("review_raid_browncoats_may_be_babies", UpstreamReviewGameTests::raidBrowncoatsMayBeBabies),
         Test("review_old_imp_keeps_no_barrel", UpstreamReviewGameTests::oldImpKeepsNoBarrel),
         Test("review_newspaper_only_of_a_blank_letter", UpstreamReviewGameTests::newspaperOnlyOfABlankLetter),
+        Test("christmas_season", ChristmasZombieGameTests::season),
+        Test("christmas_spawn_share", ChristmasZombieGameTests::spawnShare),
+        Test("christmas_every_look_is_complete", ChristmasZombieGameTests::everyLookIsComplete),
+        Test("christmas_presents", ChristmasZombieGameTests::presents),
+        Test("christmas_winter_wave", ChristmasZombieGameTests::winterWave),
+        Test("christmas_look_is_saved", ChristmasZombieGameTests::lookIsSaved),
         Test("hang_watchdog_dumps_stuck_thread", HangWatchdogGameTests::dumpsStuckThread),
         Test("hang_watchdog_quiet_while_beating", HangWatchdogGameTests::quietWhileBeating),
         Test("hang_watchdog_skips_suspension", HangWatchdogGameTests::skipsSuspension),

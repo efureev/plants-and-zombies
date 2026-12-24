@@ -38,6 +38,13 @@
           "type": "minecraft:model",
           "model": "sproutsquad:item/spawn_egg/browncoat/vampire"
         }
+      },
+      {
+        "when": "christmas",
+        "model": {
+          "type": "minecraft:model",
+          "model": "sproutsquad:item/spawn_egg/browncoat/christmas"
+        }
       }
     ],
     "fallback": {

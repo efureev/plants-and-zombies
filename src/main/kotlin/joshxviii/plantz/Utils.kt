@@ -68,8 +68,8 @@ object SeasonalEvents {
     fun isHalloween(): Boolean =
         isNear(MonthDay.of(Month.OCTOBER, 31))
 
-    fun isChristmas(): Boolean =
-        isNear(MonthDay.of(Month.DECEMBER, 25))
+    fun isChristmas(today: LocalDate = dayNow()): Boolean =
+        isNear(MonthDay.of(Month.DECEMBER, 25), daysAfter = 14, today = today) // Sprout Squad: over the New Year holidays
 }
 
 data class HSV(

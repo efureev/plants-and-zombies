@@ -2,6 +2,7 @@ package joshxviii.plantz.entity.zombie
 
 import com.mojang.serialization.Codec
 import io.netty.buffer.ByteBuf
+import joshxviii.plantz.SeasonalEvents.isChristmas
 import joshxviii.plantz.SeasonalEvents.isHalloween
 import net.minecraft.network.codec.ByteBufCodecs
 import net.minecraft.network.codec.StreamCodec
@@ -16,7 +17,8 @@ enum class BrownCoatVariant(val suffix: String, val id: Int) : StringRepresentab
     SNOWCOAT("snowcoat", 2),
     DESERT("desert", 3),
     BUCCANEER("buccaneer", 4),
-    VAMPIRE("vampire", 5);
+    VAMPIRE("vampire", 5),
+    CHRISTMAS("christmas", 6); // Sprout Squad
 
     override fun getSerializedName(): String = suffix
 
@@ -25,9 +27,10 @@ enum class BrownCoatVariant(val suffix: String, val id: Int) : StringRepresentab
 
         fun pickRandomVariant(): BrownCoatVariant = entries.random()
 
-        fun pickForBiome(isSnowy: Boolean, isDesert: Boolean, isBeach: Boolean, isShipwreck: Boolean, random: RandomSource): BrownCoatVariant {
+        fun pickForBiome(isSnowy: Boolean, isDesert: Boolean, isBeach: Boolean, isShipwreck: Boolean, random: RandomSource, christmas: Boolean = isChristmas()): BrownCoatVariant {
             return when {
                 isShipwreck -> BUCCANEER
+                christmas && random.nextFloat() < 0.08f -> CHRISTMAS // Sprout Squad: in any biome, over its own look
                 isSnowy -> if (random.nextFloat() < 0.75f) SNOWCOAT else BROWNCOAT
                 isDesert -> if (random.nextFloat() < 0.75f) DESERT else BROWNCOAT
                 isBeach -> if (random.nextFloat() < 0.6f) BUCCANEER else BROWNCOAT
