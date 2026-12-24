@@ -63,13 +63,17 @@ class AlmanacMenu(
     val plantTypes: List<EntityType<*>> = plantTypes()
     val plantCount: Int = plantTypes.size
 
+    // Sprout Squad: the Almanac the menu was opened on, and whose it is. Both were read from the hand anew each time: with
+    // another Almanac swapped into it one player's packets were taken out of (or saved over) another's
+    private val openedAlmanac: ItemStack = inventory.player.getItemInHand(hand)
     val almanacStack: ItemStack
-        get() = inventory.player.getItemInHand(hand).takeIf { it.`is`(PazItems.ALMANAC) } ?: ItemStack.EMPTY
+        get() = inventory.player.getItemInHand(hand)
+            .takeIf { it.`is`(PazItems.ALMANAC) && (inventory.player.level().isClientSide || it === openedAlmanac) } ?: ItemStack.EMPTY
     val almanacData: AlmanacDataComponent
         get() = almanacStack.get(PazComponents.ALMANAC_DATA) ?: AlmanacDataComponent()
 
-    val ownerId: UUID get() = almanacData.owner ?: inventory.player.uuid
-    val readOnly: Boolean get() = ownerId != inventory.player.uuid
+    val ownerId: UUID = almanacData.owner ?: inventory.player.uuid
+    val readOnly: Boolean = ownerId != inventory.player.uuid
 
     private val tabData = addDataSlot(DataSlot.standalone())
     private val pageData = addDataSlot(DataSlot.standalone())
@@ -144,7 +148,7 @@ class AlmanacMenu(
         if (index in 0 until plantCount) collection.getItem(index) else null
 
     private fun save() {
-        if (inventory.player.level().isClientSide) return
+        if (inventory.player.level().isClientSide || readOnly) return // Sprout Squad: a reader's old copy was saved over the owner's
         val server = (inventory.player as? ServerPlayer)?.level()?.server ?: return
         val stacks = (0 until plantCount).map { collection.getItem(it).copy() }.dropLastWhile { it.isEmpty }
         server.getAlmanacManager().setSeedPackets(ownerId, stacks)
@@ -192,7 +196,7 @@ class AlmanacMenu(
         return true
     }
 
-    override fun stillValid(player: Player): Boolean = player.getItemInHand(hand).`is`(PazItems.ALMANAC)
+    override fun stillValid(player: Player): Boolean = !almanacStack.isEmpty // Sprout Squad: the one it was opened on
 
     override fun quickMoveStack(player: Player, slotIndex: Int): ItemStack {
         if (slotIndex !in slots.indices) return ItemStack.EMPTY

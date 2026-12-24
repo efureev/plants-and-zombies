@@ -97,9 +97,10 @@ class PazZombieGroupData(
     val isBoss: Boolean = false,
     val isCountedTowardRaidHealth: Boolean = true,
     val ignoreFlag: Boolean = false,
-    isBaby: Boolean = false
+    /** Sprout Squad: null leaves it to chance; false for everyone meant no baby Browncoats in raids. */
+    val babies: Boolean? = null,
 ) : Zombie.ZombieGroupData(
-    isBaby,
+    babies ?: false,
     false
 )
 

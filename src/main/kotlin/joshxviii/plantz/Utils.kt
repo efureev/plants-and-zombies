@@ -165,7 +165,8 @@ fun AABB.clampSize(
     if (sx <= maxSizeX && sy <= maxSizeY && sz <= maxSizeZ) return this
 
     val cx = (minX + maxX) * 0.5
-    val cy = (minY + maxY) * 0.5
+    // Sprout Squad: from the feet up; around its middle a tall plant's box left the block the plant stands in
+    val cy = minY + sy.coerceAtMost(maxSizeY) * 0.5
     val cz = (minZ + maxZ) * 0.5
 
     return AABB.ofSize(

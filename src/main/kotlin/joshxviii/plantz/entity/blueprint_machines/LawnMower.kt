@@ -27,6 +27,7 @@ import net.minecraft.world.level.storage.ValueOutput
 import net.minecraft.world.phys.Vec3
 import net.neoforged.bus.api.ICancellableEvent
 import net.neoforged.neoforge.common.NeoForge
+import net.neoforged.neoforge.event.EventHooks
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent
 import kotlin.math.max
 
@@ -212,9 +213,12 @@ class LawnMower(type: EntityType<out LawnMower>, level: Level) : LivingEntity(ty
         if (level.getBestOwnOrNeighbourSignal(here) != 0) autoMowTime = AUTO_MOW_TIME
     }
 
-    private fun mowBlocks(level: ServerLevel, player: Player?) {
+    internal fun mowBlocks(level: ServerLevel, player: Player?) {
         val blockstate = level.getBlockState(blockPosition())
-        if (blockstate.`is`(PazTags.BlockTags.LAWN_MOWABLE)) level.destroyBlock(blockPosition(), true, player)
+        if (!blockstate.`is`(PazTags.BlockTags.LAWN_MOWABLE)) return
+        // Sprout Squad: only where the player may build (spawn protection, Adventure mode) or, by itself, mobs may
+        val allowed = if (player != null) player.mayBuild() && level.mayInteract(player, blockPosition()) else EventHooks.canEntityGrief(level, this)
+        if (allowed) level.destroyBlock(blockPosition(), true, player)
     }
 
     private fun damageNearby(level: ServerLevel, player: Player?) {

@@ -135,7 +135,7 @@
   },
 
   "entity.plant.create_sun": {
-    "sounds": [{ "name": "sproutsquad:entity/plant/shine1", "volume": 1.0, "pitch": 1.0 }], "subtitle": "sproutsquad.subtitles.entity.plant.create_sun"
+    "sounds": [{ "name": "sproutsquad:entity/plant/shine_01", "volume": 1.0, "pitch": 1.0 }], "subtitle": "sproutsquad.subtitles.entity.plant.create_sun"
   },
 
   "entity.chomper.attack": {

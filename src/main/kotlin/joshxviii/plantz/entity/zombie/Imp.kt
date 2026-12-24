@@ -65,7 +65,7 @@ class Imp(type: EntityType<out Imp> = PazEntities.IMP, level: Level) : PazZombie
     override fun readAdditionalSaveData(input: ValueInput) {
         super.readAdditionalSaveData(input)
         variant = input.read<ImpVariant>("variant", ImpVariant.CODEC).getOrDefault(ImpVariant.getDefault())
-        primed = input.getBooleanOr("primed", true)
+        primed = input.getBooleanOr("primed", input.getBooleanOr("hasBarrel", true)) // Sprout Squad: "hasBarrel" up to 0.2
     }
 
     override fun getAmbientSound(): SoundEvent {

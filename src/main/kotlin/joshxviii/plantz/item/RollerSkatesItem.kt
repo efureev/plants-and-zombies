@@ -106,6 +106,7 @@ object RailGrinding {
     private const val JUMP_SPEED_BOOST = 1.75
     private const val JUMP_LIFT_BOOST = 0.15
     private const val REGRIND_COOLDOWN = 10
+    private const val MAX_RAIL_DISTANCE_SQR = 2.0 * 2.0
     private const val EPS = 1e-7
 
     private fun conns(state: BlockState): List<Conn> {
@@ -224,6 +225,12 @@ object RailGrinding {
             if (--st.cooldown > 0) return false
             holder.`plantz$setGrindState`(null)
             st = null
+        }
+
+        // Sprout Squad: moved away (an ender pearl, a command): the next step put the skater back on the old rail
+        if (st != null && st.pos.distToCenterSqr(entity.position()) > MAX_RAIL_DISTANCE_SQR) {
+            holder.`plantz$setGrindState`(null)
+            return false
         }
 
         if (st == null) {

@@ -619,7 +619,8 @@ abstract class PazZombie(type: EntityType<out PazZombie>, level: Level) : Zombie
             isCountedTowardRaidHealth = groupPaz.isCountedTowardRaidHealth,
             ignoreFlag = groupPaz.ignoreFlag,
             // Sprout Squad: isBaby was read before it is set, so no zombie ever spawned as a baby
-            isBaby = canSpawnAsBaby() && ((groupData as? ZombieGroupData)?.isBaby ?: Zombie.getSpawnAsBabyOdds(level.random))
+            babies = canSpawnAsBaby() && ((if (groupData is PazZombieGroupData) groupData.babies else (groupData as? ZombieGroupData)?.isBaby)
+                ?: Zombie.getSpawnAsBabyOdds(level.random))
         )
         if (newData.isRaider) {
             // Sprout Squad: the ServerLevel only for the raid. Everything else uses the given level, which is

@@ -312,3 +312,12 @@ Found while launching the port; they are present in the Fabric version too. Fixe
 | The Almanac saved packets by their place in the list, so a new plant (an addon, an update) moved every packet to a wrong one | Saved by plant (`AlmanacMenu`) |
 | A letter swapped in the hand with its screen open got a copy of the first letter's attachment | Only the letter the screen was opened on (`LetterMenu`) |
 | Raid music reset the player's Music Frequency option | It leaves it alone (`RaidMusicManager`) |
+| With another Almanac swapped into the hand while its screen was open, one player's packets came out of another's; a reader's old copy was saved over the owner's | The menu stays with the Almanac it was opened on and closes without it; a reader never saves (`AlmanacMenu`) |
+| A dispenser put any number of plants into one Minecart with Plant Pot, and a plant refused by the limit stayed in it unseen | One plant to a cart; it gets in only when nothing refuses it (`SeedPacketItem.tryPlantFromDispenser`) |
+| A skater moved away while grinding (an ender pearl, a command) was put back on the old rail | The grind ends (`RailGrinding.tick`) |
+| The Lawn Mower cut plants in protected areas, in Adventure mode and with `mobGriefing` off, and also light blocks and structure voids | It asks the same permissions as its player, or as a mob when alone (`LawnMower.mowBlocks`, `lawn_mowable.json`) |
+| Two plants could stand in one block when one of them was tall or wide: the box was cut around its middle | Cut from the feet; whole boxes count when planting (`clampSize`, `Plant.isInsideAnother`) |
+| A plant planted into a Pumpkin took the Pumpkin's tier, and the Pumpkin's seed packet lost its own | Each keeps its own (`PlantUtils`, `Plant.pumpkinTier`) |
+| Browncoats of a raid or called by another zombie were never babies | One in twenty, as everywhere (`PazZombieGroupData.babies`) |
+| An Imp saved without its barrel by an older version got it back | The old field is read too (`Imp`) |
+| Newspapers were made of any letter, and an item attached to it was lost | Of a blank letter only (`newspaper.json`) |

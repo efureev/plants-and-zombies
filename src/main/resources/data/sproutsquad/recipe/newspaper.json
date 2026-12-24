@@ -2,7 +2,13 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    "sproutsquad:letter"
+    {
+      "neoforge:ingredient_type": "neoforge:components",
+      "items": "sproutsquad:letter",
+      "components": {
+        "sproutsquad:letter_data": {}
+      }
+    }
   ],
   "result": {
     "count": 3,

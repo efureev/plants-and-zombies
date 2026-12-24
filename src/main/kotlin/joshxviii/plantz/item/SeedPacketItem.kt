@@ -190,7 +190,8 @@ class SeedPacketItem(properties: Properties) : Item(properties) {
                 entity.yBodyRot = yaw
 
                 entity.let {
-                    if (entity.isOverlappingWithOther()) {
+                    // Sprout Squad: also not into the side of a plant wider than its block (a Corn Cannon)
+                    if (entity.isOverlappingWithOther() || entity.isInsideAnother()) {
                         player.sendOverlayMessage(
                             Component.translatable("message.sproutsquad.already_planted").withStyle(ChatFormatting.RED)
                         )
@@ -236,6 +237,9 @@ class SeedPacketItem(properties: Properties) : Item(properties) {
             if (!level.getBlockState(pos).getCollisionShape(level, pos).isEmpty) return false
             val spawnPos = pos
 
+            val plantPotCart = level.getEntitiesOfClass(PlantPotMinecart::class.java, AABB(spawnPos), EntitySelector.NO_SPECTATORS).firstOrNull()
+            if (plantPotCart != null && plantPotCart.passengers.isNotEmpty()) return false // Sprout Squad: plants piled up in one cart
+
             val entity = entityType.create(
                 level,
                 EntityType.createDefaultStackConfig(level, itemStack, null),
@@ -248,9 +252,7 @@ class SeedPacketItem(properties: Properties) : Item(properties) {
             entityData.loadInto(entity)
             (entity as? Plant)?.applyAffinity(healToFull = true)
 
-            val plantPotCart = level.getEntitiesOfClass(PlantPotMinecart::class.java, AABB(spawnPos), EntitySelector.NO_SPECTATORS).firstOrNull()
-            if (plantPotCart != null) plantPotCart.addPlant(entity)
-            else if (entity is Plant) {
+            if (plantPotCart == null && entity is Plant) {
                 val blockBelow = level.getBlockState(spawnPos.below())
                 if (!entity.canPlaceOn(blockBelow) || !entity.hasRoomAt(level, spawnPos)) return false // Sprout Squad: tall plants
 
@@ -270,6 +272,8 @@ class SeedPacketItem(properties: Properties) : Item(properties) {
                 entity.setOwnerReference(net.minecraft.world.entity.EntityReference.of(owner))
                 if (entity.isOverEntityLimit()) return false
             }
+            // Sprout Squad: only now that nothing refuses the plant; a refused one stayed in the cart, unseen, and blocked it
+            plantPotCart?.addPlant(entity)
 
             if (!level.addFreshEntity(entity)) {
                 entity.discard()

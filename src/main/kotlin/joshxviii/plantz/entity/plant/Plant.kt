@@ -777,7 +777,7 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
     }
     fun removePumpkinArmor() {
         if (pumpkinArmor > 0) (level() as? ServerLevel)?.let{ level ->
-            val drop = SeedPacketItem.stackFor(PazEntities.PUMPKIN)
+            val drop = SeedPacketItem.stackFor(PazEntities.PUMPKIN, pumpkinTier()) // Sprout Squad: with its tier
             val itemEntity = ItemEntity(level, x, y + 0.5, z, drop)
             level.addFreshEntity(itemEntity)
         }
@@ -786,13 +786,18 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
         playSound(SoundEvents.PUMPKIN_CARVE, 0.5f, 1f)
     }
 
+    /** Sprout Squad: the tier of the Pumpkin worn as armour, as a seed packet holds it. */
+    private fun pumpkinTier(): CompoundTag = CompoundTag().apply {
+        pumpkinEntityData?.copyTagWithoutId()?.getInt("tier")?.ifPresent { if (it > 0) putInt("tier", it) }
+    }
+
     fun restorePumpkinFromArmor(asItem: Boolean = false) {
         val armor = pumpkinArmor
         val pumpkinData = pumpkinEntityData ?: return
         if (armor <= 0f) return
         val level = level() as? ServerLevel?: return
         if (asItem) {
-            val drop = SeedPacketItem.stackFor(pumpkinData.type()).also { pumpkinData.copyTagWithoutId().getString("CustomName").getOrNull()
+            val drop = SeedPacketItem.stackFor(pumpkinData.type(), pumpkinTier()).also { pumpkinData.copyTagWithoutId().getString("CustomName").getOrNull()
                 ?.let { name -> it.set(DataComponents.CUSTOM_NAME, Component.literal(name)) } }
             val itemEntity = ItemEntity(level, x, y + 0.5, z, drop)
             level.addFreshEntity(itemEntity)
@@ -979,6 +984,11 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
         val otherPlantsAtPos = level().getEntitiesOfClass(Plant::class.java, AABB(blockPosition())) { it != this }
         return otherPlantsAtPos.any { !(it.canWalk() || it.rolling) && it.isAlive && !it.isDeadOrDying && boundingBox.clampSize().intersects(it.boundingBox.clampSize()) }
     }
+
+    /** Sprout Squad: whether the block it stands in is taken up by another plant, whole boxes counted. */
+    fun isInsideAnother(): Boolean = !canWalk() && !rolling && level().getEntitiesOfClass(Plant::class.java, AABB(blockPosition())) {
+        it != this && !it.canWalk() && !it.rolling && it.isAlive && !it.isDeadOrDying
+    }.isNotEmpty()
 
     override fun finalizeSpawn(
         level: ServerLevelAccessor,

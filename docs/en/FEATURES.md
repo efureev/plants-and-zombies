@@ -472,7 +472,7 @@ Taco: food (9 hunger). Recipe: bread, cooked beef, beetroot, carrot; there is a 
 - **Collection Box**: 5 Brainz Alloy, a newspaper, 2 redstone and a mailbox. Choose a target mailbox in it; a redstone pulse sends its contents there.
 - Mail for a mailbox in an area that is not loaded waits and arrives when that area loads. The list shows the mailboxes whose area has been loaded since the server started, by the name and color they had then.
 - A Mailbox is also where raid rewards are collected.
-- **Letter**: 3 newspapers and 3 paper. Write a text, attach one item if you like, and sign it: after that it cannot be changed. Send it through a Mailbox. A letter can be taken apart into 3 newspapers.
+- **Letter**: 3 newspapers and 3 paper. Write a text, attach one item if you like, and sign it: after that it cannot be changed. Send it through a Mailbox. A blank letter can be taken apart into 3 newspapers.
 
 ### Almanac
 
