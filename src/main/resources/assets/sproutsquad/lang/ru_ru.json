@@ -141,6 +141,7 @@
   "event.sproutsquad.zombie_raid.victory_title": "ПОБЕДА!",
   "event.sproutsquad.zombie_raid.defeat": "Флаг был уничтожен...",
   "event.sproutsquad.zombie_raid.no_spawn": "Зомби не нашли дороги к флагу: рейд отменён.",
+  "event.sproutsquad.zombie_raid.come_back": "Рейд ещё идёт, возвращайтесь к флагу: %s",
   "event.sproutsquad.zombie_raid.defeat_title": "ПОРАЖЕНИЕ",
 
   "effect.sproutsquad.zombie_omen": "Знамение зомби",

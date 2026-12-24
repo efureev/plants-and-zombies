@@ -1,5 +1,6 @@
 package joshxviii.plantz.raid
 
+import dev.efureev.sproutsquad.fixes.RaidReminder
 import com.google.common.collect.Maps
 import com.google.common.collect.Sets
 import com.mojang.serialization.Codec
@@ -306,6 +307,12 @@ class ZombieRaid(
         }
     }
 
+    /** Sprout Squad: tells who left the raid where its flag is. */
+    private val reminder = RaidReminder(center)
+
+    /** Sprout Squad: what [updatePlayers] does once a second, for the GameTests. */
+    internal fun checkPlayers(level: ServerLevel) = updatePlayers(level)
+
     private fun updatePlayers(level: ServerLevel) {
         val currentPlayersInRaid: MutableSet<ServerPlayer> = Sets.newHashSet(zombieRaidEvent.players)
         val newPlayersInRaid = level.getPlayers( validPlayer() )
@@ -317,7 +324,9 @@ class ZombieRaid(
             // Sprout Squad: only the player who left drops the raid; it was sent to everyone, whose HUD and music reset
             player.connection.send(ClientboundCustomPayloadPacket(ZombieRaidResponsePayload(ZombieRaidClientData(id = zombieRaidEvent.id, status = ZombieRaidStatus.TERMINATE))))
             zombieRaidEvent.removePlayer(player)
+            if (isActive()) reminder.left(level, player)
         }
+        if (isActive()) reminder.check(level, level.gameTime, level.server.playerList::getPlayer) { isNear(it.level(), it.blockPosition()) }
 
         if (!isFinalWave()) zombieRaidEvent.players.filter { it.hasEffect(PazEffects.ZOMBIE_OMEN) }.forEach(::absorbRaidOmen)
     }

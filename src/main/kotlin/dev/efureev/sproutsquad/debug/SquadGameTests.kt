@@ -187,6 +187,8 @@ object SquadGameTests {
         Test("structures_garden_shack_mailbox_in_new_chunk", StructuresGameTests::gardenShackMailboxInNewChunk),
         Test("structures_robo_junkyard", StructuresGameTests::roboJunkyard, maxTicks = 400, structure = id("robo_junkyard/yard")),
         Test("raid_waits_with_nobody_near", RaidGameTests::waitsWithNobodyNear),
+        Test("raid_tells_who_left", RaidGameTests::tellsWhoLeftWhereTheFlagIs),
+        Test("raid_tells_who_comes_back_far_away", RaidGameTests::tellsWhoComesBackFarAway),
         Test("raid_unloaded_raiders_are_saved", RaidGameTests::unloadedRaidersAreSaved),
         Test("raid_called_off_without_ground", RaidGameTests::calledOffWithoutGround, maxTicks = 6000),
         Test("raid_orphan_raider_leaves", RaidGameTests::orphanRaiderLeaves, maxTicks = 200),

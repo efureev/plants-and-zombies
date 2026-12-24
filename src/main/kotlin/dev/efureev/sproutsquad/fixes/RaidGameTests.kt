@@ -22,6 +22,9 @@ import net.minecraft.core.SectionPos
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.nbt.NbtOps
 import net.minecraft.network.Connection
+import net.minecraft.network.chat.Component
+import net.minecraft.network.chat.contents.TranslatableContents
+import net.minecraft.network.protocol.Packet
 import net.minecraft.network.protocol.PacketFlow
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.server.network.CommonListenerCookie
@@ -64,6 +67,84 @@ object RaidGameTests {
             "the raid went on with nobody near (${raid.ticksActive} ticks, ${raid.waveTimer} left)")
         helper.assertTrue(!helper.level.isLoaded(center), "the raid loaded the chunk of its far flag")
         helper.assertTrue(raid.status == ZombieRaid.ZombieRaidStatus.ONGOING, "the raid ended with nobody near (${raid.status})")
+        helper.succeed()
+    }
+
+    /** A player that keeps what the chat shows it. */
+    private class ListeningPlayer(helper: GameTestHelper, cookie: CommonListenerCookie = CommonListenerCookie.createInitial(GameProfile(UUID.randomUUID(), "sprout_raid_test"), false)) :
+        ServerPlayer(helper.level.server, helper.level, cookie.gameProfile(), cookie.clientInformation()) {
+        val heard = mutableListOf<Component>()
+
+        init {
+            val connection = Connection(PacketFlow.SERVERBOUND)
+            EmbeddedChannel(connection)
+            // sets the player's connection; it takes no packets, a bare one refuses the mod's
+            object : ServerGamePacketListenerImpl(helper.level.server, connection, this, cookie) {
+                override fun send(packet: Packet<*>) {}
+            }
+        }
+
+        override fun sendSystemMessage(message: Component, overlay: Boolean) { heard += message }
+
+        fun reminders() = heard.map { it.contents }.filterIsInstance<TranslatableContents>().filter { it.key == RaidReminder.KEY }
+    }
+
+    /** Who walks away from a running raid is told where its flag is; not when the raid is over. */
+    fun tellsWhoLeftWhereTheFlagIs(helper: GameTestHelper) {
+        val center = helper.absolutePos(BlockPos.ZERO).offset(3_000_000, 0, 0)
+        fun leave(status: ZombieRaid.ZombieRaidStatus): List<TranslatableContents> {
+            val raid = ZombieRaid(center, numWaves = 2, status = status, waves = mutableListOf(CompletedWave(WaveType.DEFAULT)))
+            val player = ListeningPlayer(helper)
+            raid.zombieRaidEvent.addPlayer(player)
+            repeat(3) { raid.checkPlayers(helper.level) } // the player is nowhere near: the raid lets go of it
+            helper.assertTrue(raid.zombieRaidEvent.players.isEmpty(), "a far player is still in the raid")
+            return player.reminders()
+        }
+        val running = leave(ZombieRaid.ZombieRaidStatus.ONGOING)
+        helper.assertTrue(running.size == 1, "a player who left a running raid got ${running.size} reminders")
+        val shown = Component.translatable(RaidReminder.KEY, *running.single().args).string
+        helper.assertTrue(listOf(center.x, center.y, center.z).all { it.toString() in shown }, "the reminder does not name the flag's place $center: $shown")
+        val won = leave(ZombieRaid.ZombieRaidStatus.VICTORY)
+        helper.assertTrue(won.isEmpty(), "a raid that is won calls its players back")
+        helper.succeed()
+    }
+
+    /** Who died or was in another dimension is told once back in the raid's level and far from it, and not over and over. */
+    fun tellsWhoComesBackFarAway(helper: GameTestHelper) {
+        val reminder = RaidReminder(helper.absolutePos(BlockPos.ZERO))
+        val died = ListeningPlayer(helper).apply { health = 0f }
+        val start = helper.level.gameTime
+        var online: ServerPlayer? = died
+        var near = false
+        fun check(after: Long) = reminder.check(helper.level, start + after, { online }, { near })
+
+        reminder.left(helper.level, died)
+        check(0)
+        helper.assertTrue(died.reminders().isEmpty(), "a dead player was told on the death screen")
+        online = null
+        check(20)
+        val respawned = ListeningPlayer(helper).apply { uuid = died.uuid }
+        online = respawned
+        check(40)
+        check(60)
+        helper.assertTrue(respawned.reminders().size == 1, "a respawned player got ${respawned.reminders().size} reminders")
+
+        // back and forth over the edge of the raid
+        repeat(5) { reminder.left(helper.level, respawned) }
+        helper.assertTrue(respawned.reminders().size == 1, "a player at the edge of the raid got ${respawned.reminders().size} reminders at once")
+        respawned.health = 0f
+        reminder.left(helper.level, respawned)
+        respawned.health = 20f
+        check(80L + RaidReminder.QUIET_TICKS)
+        helper.assertTrue(respawned.reminders().size == 2, "no reminder after a while")
+
+        near = true
+        val neighbour = ListeningPlayer(helper).apply { health = 0f }
+        online = neighbour
+        reminder.left(helper.level, neighbour)
+        neighbour.health = 20f
+        check(200)
+        helper.assertTrue(neighbour.reminders().isEmpty(), "a player who respawned next to the flag was sent to it")
         helper.succeed()
     }
 

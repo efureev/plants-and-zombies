@@ -292,7 +292,7 @@ A Gravestone raises a zombie every 20–30 seconds when it is dark and a player 
 - Both flags are placed while sneaking.
 - A Plantz Flag has 40 health, 500 during a raid, and slowly heals when it has not been hit for a while. When it is destroyed, it drops a Brainz Flag.
 - During a raid the flag shows a beacon beam from far away.
-- While no player is near the flag, the raid waits.
+- While no player is near the flag, the raid waits. Whoever leaves a running raid is told in the chat where its flag is; after death, once back in the world.
 
 ### How a raid starts
 
