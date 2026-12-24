@@ -44,9 +44,13 @@ import java.util.function.Consumer
  * An environment id can be registered only once.
  */
 object SquadGameTests {
-    /** [structure] is the test's arena; the framework loads its whole area before the test starts. */
+    /**
+     * [structure] is the test's arena; the framework loads its whole area before the test starts, and only the chunks the
+     * arena is in tick. The default one is an empty 8x6x8 yard. It used to be vanilla's 1x1x1 `empty`: when that landed on a
+     * chunk's edge, a mob one block further stood in the next chunk, where nothing ticks, and the test timed out.
+     */
     private class Test(val name: String, val run: (GameTestHelper) -> Unit, val maxTicks: Int = 100,
-                       val structure: Identifier = Identifier.withDefaultNamespace("empty"))
+                       val structure: Identifier = id("gametest/yard"))
 
     private val tests = listOf(
         Test("gallery", GalleryGameTest::run, structure = id("gametest/gallery_area")),
@@ -304,7 +308,7 @@ object SquadGameTests {
     /**
      * The GameTest server lays the tests out side by side, eight in a row, without clearing between
      * batches, and the runner clears only what is inside a test's structure. Many tests work on a strip
-     * of ground beside their 1x1x1 "empty" structure, so what they left there (diggers tunnelling off,
+     * of ground beside their structure, so what they left there (diggers tunnelling off,
      * zombies knocked aside, a lawn mower) walked or drove into the next tests and was targeted
      * instead of their own mobs. On the GameTest server (`runGameTestServer`) each test starts with
      * every entity but players within [STRAY_RADIUS] removed, except inside its own structure: the
