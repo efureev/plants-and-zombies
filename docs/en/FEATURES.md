@@ -277,6 +277,7 @@ A Gravestone raises a zombie every 20–30 seconds when it is dark and a player 
 - Both flags are placed while sneaking.
 - A Plantz Flag has 40 health, 500 during a raid, and slowly heals when it has not been hit for a while. When it is destroyed, it drops a Brainz Flag.
 - During a raid the flag shows a beacon beam from far away.
+- While no player is near the flag, the raid waits.
 
 ### How a raid starts
 
@@ -285,7 +286,7 @@ A Gravestone raises a zombie every 20–30 seconds when it is dark and a player 
 3. Come within 24 blocks of the flag: Bad Omen turns into **Zombie Omen** of the same level for 30 seconds.
 4. When Zombie Omen runs out and a Plantz Flag is within 64 blocks, the raid starts at that flag.
 
-The `raids` game rule must be on and the difficulty must not be Peaceful. Players within 160 blocks join the raid. Wild plants within that radius vanish, and new ones do not spawn there until the raid ends. Zombie Omen absorbed during a raid (before the final wave) adds more waves.
+The `raids` game rule must be on and the difficulty must not be Peaceful. Players within 160 blocks join the raid. Wild plants within that radius vanish, and new ones do not spawn there until the raid ends. Zombie Omen absorbed during a raid (before the final wave) adds more waves. If there is no ground around the flag for zombies to come up from (a lonely island in the sky, for example), the raid is called off.
 
 ### Number of waves
 
@@ -333,7 +334,7 @@ The Giga-Football Zombie, Electric Boogaloo and Robo-General are enlarged versio
 
 - **Victory**: when the last zombie of the final wave dies, fireworks go off and every player in the raid gets **Hero of the Garden** for 60 minutes.
 - **Defeat**: if the flag is destroyed, the remaining zombies vanish and there are no rewards.
-- **Collecting the reward**: while you have Hero of the Garden, right-click any Mailbox. It throws out one reward for every completed wave, chosen by the type of that wave, plus a bonus for every wave that had a boss. The effect ends then.
+- **Collecting the reward**: while you have Hero of the Garden, right-click any Mailbox. It throws out one reward for every completed wave, chosen by the type of that wave, plus a bonus for every wave that had a boss. The effect ends then. Rewards of several raids add up until you collect them.
 
 | Rewards of | Typical contents |
 |---|---|

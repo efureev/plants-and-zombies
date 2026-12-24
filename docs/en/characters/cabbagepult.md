@@ -20,7 +20,7 @@ A catapult that lobs cabbages over walls and fences at enemies it does not even 
 
 ## Abilities
 
-- Throws in a high arc, so it hits enemies behind walls and fences that would block a straight shot. Aims ahead of moving targets.
+- Throws in a high arc, so it hits enemies behind walls and fences that would block a straight shot. Aims ahead of moving targets. Under a roof, or at a target under one, it needs line of sight.
 - On impact the cabbage also pushes back creatures right around the hit point and slightly hurts them; plants are not affected.
 - Targets zombies of any kind; a tamed Cabbage Pult also other monsters, but never creepers. Fights back against whoever hurts it.
 

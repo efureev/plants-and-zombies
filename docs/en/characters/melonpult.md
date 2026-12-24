@@ -21,7 +21,7 @@ The heaviest catapult: slow, but every melon hits hard and damages everything ar
 ## Abilities
 
 - Splash: creatures within about 1.5 blocks of the impact also take damage — the closer, the more — and are knocked back. Plants are not affected.
-- Throws in a high arc, so it hits enemies behind walls and fences that would block a straight shot. Aims ahead of moving targets.
+- Throws in a high arc, so it hits enemies behind walls and fences that would block a straight shot. Aims ahead of moving targets. Under a roof, or at a target under one, it needs line of sight.
 - Targets zombies of any kind; a tamed Melon Pult also other monsters, but never creepers. Fights back against whoever hurts it.
 - Its planting limit is 20 instead of the usual 30.
 

@@ -22,7 +22,7 @@ A giant walking sunflower that burns enemies with a long sun beam. It is experim
 ## Abilities
 
 - Walks. With a target, it moves to about 8 blocks from it and fires from there.
-- The beam is 1.5 blocks wide and passes through every enemy in line; it does energy damage and needs line of sight.
+- The beam is 1.5 blocks wide and passes through every enemy in line; it does energy damage and needs line of sight. Players, pets and villagers in the way are not hurt.
 - Does not produce sun.
 - Targets zombies (mod and vanilla); a tamed one also hostile mobs; a wild one also players.
 

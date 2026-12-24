@@ -23,7 +23,7 @@ A catapult that lobs corn kernels and, now and then, a pat of butter that sticks
 - Buttered: the target cannot move, jump or attack for 5 s.
 - Butter also knocks back and slightly hurts creatures right around the hit point; plants are not affected. Kernels knock the target back.
 - After every shot there is a 25% chance that the next one is butter; when it is, the butter is visible on the plant before it fires.
-- Throws in a high arc, so it hits enemies behind walls and fences that would block a straight shot. Aims ahead of moving targets.
+- Throws in a high arc, so it hits enemies behind walls and fences that would block a straight shot. Aims ahead of moving targets. Under a roof, or at a target under one, it needs line of sight.
 - Targets zombies of any kind; a tamed Kernel Pult also other monsters, but never creepers. Fights back against whoever hurts it.
 
 ## Interactions

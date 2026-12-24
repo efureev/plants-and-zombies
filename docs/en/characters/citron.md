@@ -22,7 +22,7 @@ A walking citrus that chases enemies and shoots a thin laser beam at them. It is
 ## Abilities
 
 - Walks towards its target and keeps shooting on the move.
-- The laser is 1.5 blocks wide and passes through every enemy in line; it does energy damage and needs line of sight.
+- The laser is 1.5 blocks wide and passes through every enemy in line; it does energy damage and needs line of sight. Players, pets and villagers in the way are not hurt.
 - A player who hits a tamed Citron with a Gardening Glove sends it rolling like a [Wall Nut](wallnut.md); it bounces along until it slows down, and each hit wears the glove.
 - Targets zombies (mod and vanilla); a tamed one also hostile mobs; a wild one also players.
 

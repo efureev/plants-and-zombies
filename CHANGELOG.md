@@ -1,3 +1,27 @@
+# Sprout Squad — Unreleased
+Changes since Sprout Squad 0.2.9.
+
+### Changes
+- A raid waits while no player is near its flag. It used to go on by itself, and the flag was lost to a wave nobody could fight.
+- A raid is called off, with a message, when there is no ground around the flag for zombies to come up from. It used to hang before its first wave.
+- Rewards of several raids add up until they are collected from a Mailbox.
+- Plants leave hypnotized zombies alone, and their shots fly through them.
+- Pults throw over walls at zombies they do not see, when both stand under open sky.
+- The beams of the Fume-shroom, Citron and Royal Sunflower no longer hurt villagers, pets and players in their way.
+- On Hard, bosses no longer call copies of themselves and no longer get a hidden health bonus.
+
+### Fixes
+- Zombies left over from a raid that ended while they were unloaded vanish; zombies that leave drop the gear they picked up from players.
+- A Mailbox no longer gets stuck throwing out rewards, and a broken one drops the mail and rewards still to come.
+- A config file with a mistake in it is kept as a copy (`.broken`) instead of being replaced by the defaults without a trace.
+- The Gargantuar drops 18–25 Brainz Alloy, as described, and not 1; Super Brainz drops alloy 70% of the time; a Brainz Alloy Door drops one door, not two.
+- A Door Shield keeps the enchantments and name of its shield. The Lime Mailbox recipe gives a lime mailbox.
+- Explode-o-nut, Potato Mine and other exploding plants blow up once; a pea that catches fire stays one pea.
+- The plant limit works with `coopPlanting` turned off.
+- The Balloon Zombie keeps its look, the Pirate Captain's ghost goes through walls after a reload, a Grave Digger summoned by a command digs.
+- Raid music leaves the Music Frequency option alone; the Gardening Glove harvests only crops; the Watering Can does not put out lava where you may not build.
+- Zombies that keep their distance search for a path less often, which takes load off the server in big raids.
+
 # Sprout Squad 0.2.9
 Changes since Sprout Squad 0.2.8.
 

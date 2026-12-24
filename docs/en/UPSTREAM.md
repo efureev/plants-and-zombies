@@ -154,3 +154,22 @@ Found while launching the port; they are present in the Fabric version too. Fixe
 | `canBeAffected` (a check, asked on every potion cloud tick and before an effect exists) also resynced the effect flags and built a new paint map each time | No side effects there: adding, updating, removing and loading effects sync the flags |
 | The frozen-pose cache compared entities with `Entity.equals`, i.e. by id, so a new entity with a reused id (another world) took a stale pose | Compared by identity (`LivingEntityRendererMixin`) |
 | The Digger Zombie spawn rule cast the level to `ServerLevel` | Uses `ServerLevelAccessor.getLevel()` |
+| A raid nobody was near went on: its waves ran out of time and the flag was lost while its area was not even loaded | The raid waits until a player is back (`ZombieRaid.tick`) |
+| With no ground for zombies around the flag (a sky island) a raid never started its first wave and never ended | It is called off with a message after a few failed searches (`ZombieRaid.callOffWithoutSpawn`) |
+| Zombies of a raid that had ended while they were unloaded stayed in the world for good | They vanish (`PazZombie`, `ZombieRaids.hasRaider`) |
+| Winning a second raid before collecting the first one's rewards threw the first ones away | They add up (`RaidUtils.setPlayerRewards`) |
+| A Mailbox could stay stuck throwing out rewards, and breaking it lost the mail and rewards still to come | It recovers by itself and drops them (`MailboxBlockEntity`) |
+| A config file with a typo was silently replaced by the defaults | A copy is kept as `<name>.broken` (`PazConfig`) |
+| Zombies retreating or vanishing at the end of a raid took the gear they had picked up from players with them | They drop it (`PazZombie.vanish`) |
+| Loot tables used the old field names `conditions` / `functions`, which 26.3 ignores: a Brainz Alloy Door dropped two doors, the Gargantuar 1 Brainz Alloy instead of 18–25, Super Brainz its alloy always instead of 70% of the time | `condition` / `modifier` |
+| Plants shot zombies hypnotized to fight for them | They spare them, and shots fly through (`Plant.canAttack`, `PazProjectile`) |
+| A plant's beam (Fume-shroom, Citron, Royal Sunflower) hurt villagers, pets and players in its way, and its kills counted for nobody | It hurts only monsters and its target; the plant is the killer (`BeamAttackGoal`) |
+| Pults did not aim at a zombie behind a wall, though they throw over it: vanilla's target goal looks for new targets only in line of sight | They do when both stand under open sky (`PultTargetGoal`) |
+| Explode-o-nut, the other exploding plants and Potato Mine could blow up twice; a pea lit by fire turned into two | Once; one fire pea |
+| With `coopPlanting` off the plant limit was checked before the plant had an owner, so it never applied | The owner is set first (`SeedPacketItem`, `PlantUtils`, `PlantPotMinecart`) |
+| A path to the target was searched for every tick by the zombies that keep their distance or follow a target, a full search each time when it could not be reached | Every 4–10 ticks (`NavigateToTargetGoal`) |
+| On Hard a boss could call copies of itself as reinforcements and got vanilla's leader bonus to its health | Neither (`MachineReinforcements`, `ZombieMixin`) |
+| The Balloon Zombie's look was replaced by the biome's; the Pirate Captain's ghost no longer went through walls after a reload; a Grave Digger summoned by a command left at once; the Gargantuar's Imp could start inside a wall | Fixed in `BrownCoat`, `PirateCaptainGhost`, `GraveDigger`, `Gargantuar` |
+| A Door Shield made from an enchanted or named shield lost its enchantments and name; its recipe could not be sent to a client | Both kept; one shared recipe instance (`DoorShieldRecipe`) |
+| The Lime Mailbox recipe gave another color; the Gardening Glove harvested things that are not crops; the Watering Can put out lava in protected areas | Fixed (`lime_mailbox.json`, `GardeningGloveItem`, `WateringCanItem`) |
+| Raid music reset the player's Music Frequency option | It leaves it alone (`RaidMusicManager`) |

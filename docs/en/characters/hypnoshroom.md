@@ -21,7 +21,7 @@ A fragile mushroom that turns attackers against their own kind: whoever hits it 
 - Zombies that bump into it switch to attacking it, as they do with the [Wall Nut](wallnut.md).
 - When an awake Hypno Shroom is hurt by a living attacker, the attacker gets Hypnotized for 40 s.
 - If it dies while awake, it leaves a shrinking hypnotic cloud (radius 2.5, 15 s) that hypnotizes anyone inside for about 12 s.
-- Hypnotized mobs attack creatures of their own kind; hostile ones attack any other hostile mob. Hypnotized raiders stop heading for the Plantz Flag.
+- Hypnotized mobs attack creatures of their own kind; hostile ones attack any other hostile mob. Hypnotized raiders stop heading for the Plantz Flag. Plants do not shoot hypnotized zombies, and their shots fly through them.
 - Asleep, it does nothing: no hypnosis and no cloud.
 - Cannot hypnotize plants, the Gargantuar, Electric Slide, Baron Von Bats, robots or bosses.
 
