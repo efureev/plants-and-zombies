@@ -321,3 +321,4 @@ Found while launching the port; they are present in the Fabric version too. Fixe
 | Browncoats of a raid or called by another zombie were never babies | One in twenty, as everywhere (`PazZombieGroupData.babies`) |
 | An Imp saved without its barrel by an older version got it back | The old field is read too (`Imp`) |
 | Newspapers were made of any letter, and an item attached to it was lost | Of a blank letter only (`newspaper.json`) |
+| A shot flew through a target whose box had come over it between two ticks: about one pea in ten through a standing zombie, one in five through one walking up | A target the shot is already inside counts as hit, once (`PazProjectile.alreadyInside`) |

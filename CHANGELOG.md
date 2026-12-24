@@ -9,6 +9,9 @@ Changes since Sprout Squad 0.3.0.
 ### Changes
 - A Potling woken by coffee makes sun at night too, like a Sunflower.
 
+### Fixes
+- Shots no longer fly through a target now and then: about one pea in ten missed a zombie right in front of it, and one in five a zombie walking up.
+
 # Sprout Squad 0.3.0
 Changes since Sprout Squad 0.2.10. Brings over everything new in the original mod, Plants & Zombies, up to 8 December 2026.
 

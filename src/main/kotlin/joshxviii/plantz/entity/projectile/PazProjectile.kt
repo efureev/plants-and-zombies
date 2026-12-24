@@ -57,6 +57,7 @@ abstract class PazProjectile(
     protected var inGroundTime: Int = 0
     private var piercingIgnoreEntityIds = mutableSetOf<Int>()
     private val canHitPredicate: Predicate<Entity> = Predicate { entity -> this.canHitEntity(entity) }
+    private val metEntityIds = mutableSetOf<Int>() // Sprout Squad: see alreadyInside
 
     companion object {
         val EXPLOSION_CALCULATOR: ExplosionDamageCalculator = SimpleExplosionDamageCalculator(false, true, Optional.of(1.0f), Optional.ofNullable(null))
@@ -152,7 +153,8 @@ abstract class PazProjectile(
             val initialPosition = this.position()
             val blockHitLoc = blockHitResult.location
 
-            val entitiesHit: List<EntityHitResult> = if (pierceLevel > 0) {
+            val inside = alreadyInside(initialPosition) // Sprout Squad
+            val entitiesHit: List<EntityHitResult> = if (inside != null) listOf(inside) else if (pierceLevel > 0) {
                 val raw = findHitEntities(initialPosition, blockHitLoc)
                 if (raw.isEmpty()) emptyList()
                 else {
@@ -187,6 +189,7 @@ abstract class PazProjectile(
             } else if (this.isAlive && !this.noPhysics) {
                 var deflection: ProjectileDeflection = ProjectileDeflection.NONE
                 for (hit in entitiesHit) {
+                    metEntityIds.add(hit.entity.id) // Sprout Squad
                     val d = hitTargetOrDeflectSelf(hit)
                     if (d != ProjectileDeflection.NONE) {
                         deflection = d
@@ -201,6 +204,19 @@ abstract class PazProjectile(
                 break
             }
         }
+    }
+
+    /**
+     * Sprout Squad: a target whose box this is in already. The searches below find only boxes entered from outside, so a
+     * target that came over the projectile between two ticks (it walked up, or the margin around boxes grew) was flown
+     * through. Everybody counts once: what let it through or turned it back must not hold it in place.
+     */
+    private fun alreadyInside(from: Vec3): EntityHitResult? {
+        val margin = ProjectileUtil.computeMargin(this).toDouble()
+        return level().getEntities(this, AABB(from, from).inflate(margin + 0.01), canHitPredicate)
+            .filter { it.id !in metEntityIds && it.boundingBox.inflate(margin).contains(from) }
+            .minByOrNull { it.boundingBox.center.distanceToSqr(from) }
+            ?.let { EntityHitResult(it, from) }
     }
 
     protected open fun findHitEntities(from: Vec3, to: Vec3): MutableCollection<EntityHitResult> {
