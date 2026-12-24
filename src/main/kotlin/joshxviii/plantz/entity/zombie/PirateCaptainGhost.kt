@@ -20,6 +20,7 @@ import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation
 import net.minecraft.world.item.Items
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.ServerLevelAccessor
+import net.minecraft.world.level.storage.ValueInput
 import net.minecraft.world.phys.Vec3
 import java.util.*
 
@@ -68,6 +69,13 @@ class PirateCaptainGhost(type: EntityType<out PirateCaptainGhost>, level: Level)
 
     override fun canEquipDuckyInWater(): Boolean = false
     override fun canEquipBalloons(): Boolean = false
+
+    // Sprout Squad: not saved, so after a reload the ghost went around walls instead of through them
+    override fun readAdditionalSaveData(input: ValueInput) {
+        super.readAdditionalSaveData(input)
+        isFlying = true
+        (navigation as? PazFlyingPathNavigation)?.passThroughBlocks = true
+    }
 
     override fun isAffectedByBlocks(): Boolean = !isRemoved
     override fun canPickUpLoot(): Boolean = false

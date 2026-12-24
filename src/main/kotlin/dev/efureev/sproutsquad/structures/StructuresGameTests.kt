@@ -326,6 +326,9 @@ object StructuresGameTests {
                 }
                 val wrong = listOfNotNull(rules(PazEntities.ENGINEER_ZOMBIE), rules(PazEntities.SOLDIER_ZOMBIE), rules(PazEntities.ROBO_ZOMBIE))
                 helper.assertTrue(wrong.isEmpty(), wrong.joinToString("; "))
+                // the rules that let the Robo-Zombie spawn here do not let it bring a second one when it is hit
+                helper.assertTrue((1..LOOT_ROLLS).none { SpawnPlacements.checkSpawnRules(PazEntities.ROBO_ZOMBIE, level, EntitySpawnReason.REINFORCEMENT, cell, level.random) },
+                    "the Robo-Zombie may come as a reinforcement")
             }
             // succeed() clears the arena's entities: the turrets and the plant
             .thenSucceed()

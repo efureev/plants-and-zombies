@@ -330,7 +330,7 @@ class Gargantuar(type: EntityType<out Gargantuar>, level: Level) : PazZombie(typ
             gargantuar.hasImp = false
             val level = gargantuar.level() as ServerLevel
 
-            val spawnDirection = gargantuar.getViewVector(gargantuar.yBodyRot+35).scale(2.4)
+            val spawnDirection = calculateViewVector(0f, gargantuar.yBodyRot + 35f).scale(2.4) // Sprout Squad: was getViewVector, which takes a partial tick, not degrees
             val spawnPos = Vec3(
                 spawnDirection.x + gargantuar.x,
                 spawnDirection.y + gargantuar.y+2.5f,

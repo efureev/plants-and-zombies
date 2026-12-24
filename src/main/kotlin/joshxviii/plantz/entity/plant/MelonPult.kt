@@ -1,12 +1,11 @@
 package joshxviii.plantz.entity.plant
 
+import dev.efureev.sproutsquad.fixes.PultTargetGoal
 import joshxviii.plantz.PazEntities
 import joshxviii.plantz.PazTags
 import joshxviii.plantz.ai.goal.ProjectileAttackGoal
 import joshxviii.plantz.entity.projectile.Melon
 import net.minecraft.world.entity.EntityType
-import net.minecraft.world.entity.LivingEntity
-import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal
 import net.minecraft.world.entity.monster.Creeper
 import net.minecraft.world.entity.monster.Enemy
 import net.minecraft.world.entity.monster.zombie.Zombie
@@ -25,7 +24,8 @@ class MelonPult(type: EntityType<out Plant>, level: Level) : Plant(type, level) 
             velocity = 1.0,
             cooldownTime = 65,
             actionDelay = 12))
-        this.targetSelector.addGoal(4, NearestAttackableTargetGoal(this, LivingEntity::class.java, 5, false, false) { target, level ->
+        // Sprout Squad: over walls, which vanilla's goal does not look past
+        this.targetSelector.addGoal(4, PultTargetGoal(this) { target, level ->
             target !is Plant
                     && target !is Creeper
                     && (target is Zombie

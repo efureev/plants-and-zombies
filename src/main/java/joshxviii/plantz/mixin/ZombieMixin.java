@@ -126,8 +126,6 @@ public class ZombieMixin implements ZombieRaider {
 
     @Inject( method = "finalizeSpawn", at = @At("RETURN"))
     public void checkForLeader(ServerLevelAccessor level, DifficultyInstance difficulty, EntitySpawnReason spawnReason, SpawnGroupData groupData, CallbackInfoReturnable<SpawnGroupData> cir) {
-        if (spawnReason == EntitySpawnReason.REINFORCEMENT || spawnReason == EntitySpawnReason.EVENT) return;
-
         Zombie entity = (Zombie) (Object) this;
         if (!entity.is(PazTags.EntityTypes.CAN_BE_LEADER)) {
             // Sprout Squad: only the mod's own zombies lose vanilla's leader bonus (it multiplies max health by up
@@ -136,6 +134,9 @@ public class ZombieMixin implements ZombieRaider {
                 PazZombie.Companion.removeLeaderModifiers(entity);
             return;
         }
+        // Sprout Squad: was asked first, so raid zombies and summoned ones that are never leaders kept the bonus: on Hard
+        // a boss could have five times its health and call copies of itself
+        if (spawnReason == EntitySpawnReason.REINFORCEMENT || spawnReason == EntitySpawnReason.EVENT) return;
 
         boolean isBornLeader = PazZombie.Companion.isBornLeader(entity);
         boolean bonusPromotionChance = level.getRandom().nextFloat() < BONUS_LEADER_CHANCE;

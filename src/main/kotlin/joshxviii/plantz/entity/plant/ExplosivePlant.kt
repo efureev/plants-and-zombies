@@ -125,6 +125,7 @@ abstract class ExplosivePlant(type: EntityType<out ExplosivePlant>, level: Level
         destroyBlocks: Boolean = false,
         discardOnExplode: Boolean = discardOnExplode()
     ) {
+        if (isRemoved) return // Sprout Squad: see PotatoMine.explode
         swellDir = -1
         swell = 0
         val level = this.level()

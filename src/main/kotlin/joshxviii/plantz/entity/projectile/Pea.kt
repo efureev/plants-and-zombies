@@ -19,10 +19,11 @@ class Pea(
 ) {
     override fun isOnFire(): Boolean {
         val onFire = super.isOnFire()
-        if (onFire) {
+        if (onFire && !isRemoved) { // Sprout Squad: asked again after it is replaced, and each time left one more fire pea
             // Sprout Squad: the client asks too (fire rendering); the cast threw there
             val level = level() as? ServerLevel ?: return onFire
             val p = PeaFire(level(), entityOwner)
+            p.setPos(position()) // Sprout Squad: it went on from the shooter
             spawnProjectile(p, level, ItemStack.EMPTY)
             p.deltaMovement = deltaMovement
             discard()

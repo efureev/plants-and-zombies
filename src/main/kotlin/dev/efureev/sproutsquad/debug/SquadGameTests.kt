@@ -6,6 +6,7 @@ import dev.efureev.sproutsquad.content.plant.NeedleSpruceGameTests
 import dev.efureev.sproutsquad.content.plant.PoppyRattleGameTests
 import dev.efureev.sproutsquad.fixes.F2GameTests
 import dev.efureev.sproutsquad.fixes.F2WorldGameTests
+import dev.efureev.sproutsquad.fixes.FighterGameTests
 import dev.efureev.sproutsquad.fixes.OriginalBugsGameTests
 import dev.efureev.sproutsquad.fixes.OriginalGapsGameTests
 import dev.efureev.sproutsquad.fixes.PortGameTests
@@ -197,6 +198,22 @@ object SquadGameTests {
         Test("raid_removed_mailbox_drops_what_is_waiting", RaidGameTests::removedMailboxDropsWhatIsWaiting),
         Test("raid_hero_rewards_add_up", RaidGameTests::heroRewardsAddUp),
         Test("raid_broken_config_kept", RaidGameTests::brokenConfigKept),
+        Test("fight_raid_zombies_get_no_leader_bonus", FighterGameTests::raidZombiesGetNoLeaderBonus),
+        Test("fight_bosses_are_no_reinforcement", FighterGameTests::bossesAreNoReinforcement),
+        Test("fight_gone_minions_forgotten", FighterGameTests::goneMinionsForgotten),
+        Test("fight_loaded_ghost_passes_walls", FighterGameTests::loadedGhostPassesWalls),
+        Test("fight_balloon_browncoats_spawn", FighterGameTests::balloonBrowncoatsSpawn),
+        Test("fight_imp_thrown_from_the_side", FighterGameTests::impThrownFromTheSide),
+        Test("fight_summoned_grave_digger_stays", FighterGameTests::summonedGraveDiggerStays, maxTicks = 200),
+        Test("fight_plants_spare_hypnotized", FighterGameTests::plantsSpareHypnotized),
+        Test("fight_pults_throw_over_walls", FighterGameTests::pultsThrowOverWalls, maxTicks = 400, structure = id("gametest/lane")),
+        Test("fight_pults_under_roof_need_sight", FighterGameTests::pultsUnderRoofNeedSight, maxTicks = 400, structure = id("gametest/lane")),
+        Test("fight_pults_let_go_of_covered_targets", FighterGameTests::pultsLetGoOfCoveredTargets, maxTicks = 600, structure = id("gametest/lane")),
+        Test("fight_beam_hits_only_monsters", FighterGameTests::beamHitsOnlyMonsters),
+        Test("fight_one_blast_per_plant", FighterGameTests::oneBlastPerPlant),
+        Test("fight_own_plant_limit", FighterGameTests::ownPlantLimit),
+        Test("fight_shots_are_not_the_owners_hits", FighterGameTests::shotsAreNotTheOwnersHits),
+        Test("fight_burning_pea_goes_on", FighterGameTests::burningPeaGoesOn),
         Test("hang_watchdog_dumps_stuck_thread", HangWatchdogGameTests::dumpsStuckThread),
         Test("hang_watchdog_quiet_while_beating", HangWatchdogGameTests::quietWhileBeating),
         Test("hang_watchdog_skips_suspension", HangWatchdogGameTests::skipsSuspension),

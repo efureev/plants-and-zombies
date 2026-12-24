@@ -142,6 +142,8 @@ class SeedPacketItem(properties: Properties) : Item(properties) {
 
                 val entityLimit = PazConfig.getEntityLimit(entityType)
                 if (entityLimit > -1 && !player.hasInfiniteMaterials()) {
+                    // Sprout Squad: with coopPlanting off the limit counts the owner's plants, so the owner is set first
+                    entity.setOwnerReference(net.minecraft.world.entity.EntityReference.of(player))
                     if (entity.isOverEntityLimit()) {
                         player.sendOverlayMessage(
                             Component.translatable("message.sproutsquad.entity_limit", entityType.description.copy().withStyle(ChatFormatting.RED)).withStyle(ChatFormatting.DARK_RED)

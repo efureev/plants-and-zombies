@@ -17,7 +17,7 @@ object StructureSpawns {
             // read the Paz* objects only here: they are filled from the last RegisterEvent (neoforge/PazNeoForge.kt)
             SquadSpawnPlacements.likeOriginalZombies(event, PazEntities.ENGINEER_ZOMBIE)
             SquadSpawnPlacements.likeOriginalZombies(event, PazEntities.SOLDIER_ZOMBIE)
-            SquadSpawnPlacements.likeOriginalZombies(event, PazEntities.ROBO_ZOMBIE)
+            SquadSpawnPlacements.likeOriginalZombies(event, PazEntities.ROBO_ZOMBIE, asReinforcement = false) // a boss
         }
     }
 }

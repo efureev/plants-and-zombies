@@ -42,6 +42,7 @@ class ExplodeONut(type: EntityType<out Plant>, level: Level) : WallNut(type, lev
         damageType: ResourceKey<DamageType> = PazDamageTypes.PLANT_EXPLODE
     ) {
         if (level() !is ServerLevel) return
+        if (isRemoved) return // Sprout Squad: one blast, not one for each mob it touches in a tick
         val source = this.damageSources().source(damageType, this,
             if (PazConfig.PLAYER_CREDIT_FOR_PLANT_KILLS) this.rootOwner else this)
         level().explode(

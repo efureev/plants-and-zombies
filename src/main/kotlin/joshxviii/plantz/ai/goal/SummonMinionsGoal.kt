@@ -57,7 +57,8 @@ class SummonMinionsGoal(
     }
 
     private fun updateTrackedMinions(level: ServerLevel) {
-        trackedMinionIds?.removeIf { uuid -> level.getEntity(uuid)?.let { !it.isAlive } == true }
+        // Sprout Squad: a minion already removed from the level counts as gone too; it stayed on the list for good
+        trackedMinionIds?.removeIf { uuid -> level.getEntity(uuid)?.isAlive != true }
     }
 
     private fun countNearbyMinions(level: ServerLevel): Int =

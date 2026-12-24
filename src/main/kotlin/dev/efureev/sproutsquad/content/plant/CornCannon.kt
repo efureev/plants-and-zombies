@@ -17,17 +17,12 @@ import net.minecraft.world.entity.monster.zombie.Zombie
 import net.minecraft.network.syncher.EntityDataAccessor
 import net.minecraft.network.syncher.EntityDataSerializers
 import net.minecraft.network.syncher.SynchedEntityData
-import net.minecraft.world.level.ClipContext
 import net.minecraft.world.level.Level
-import net.minecraft.world.level.levelgen.Heightmap
 import net.minecraft.world.level.storage.ValueInput
 import net.minecraft.world.level.storage.ValueOutput
 import net.minecraft.world.phys.AABB
-import net.minecraft.world.phys.HitResult
 import net.minecraft.world.phys.shapes.BooleanOp
-import net.minecraft.world.phys.shapes.CollisionContext
 import net.minecraft.world.phys.shapes.Shapes
-import net.minecraft.world.phys.Vec3
 import net.minecraft.world.phys.Vec2
 import java.util.UUID
 import kotlin.math.roundToInt
@@ -127,23 +122,10 @@ class CornCannon(type: EntityType<out Plant>, level: Level) : Plant(type, level)
     fun inDeadZone(target: Entity): Boolean = distanceToSqr(target) < MIN_RANGE * MIN_RANGE
 
     /**
-     * Nothing the cob would hit over [entity]'s head, by the cob's own rules: blocks with collision count (leaves
-     * too), water does not (the cob flies through it). The cob goes up and comes down from the sky, so a cannon
-     * under a roof or a target in a cave or under a tree would only get the roof hit, forever. A ray straight up
-     * from the eyes to just above the column's highest block of any kind (scaffolding is not in the
-     * motion-blocking heightmap).
+     * Nothing the cob would hit over [entity]'s head ([isUnderOpenSky]). The cob goes up and comes down from the sky, so a
+     * cannon under a roof or a target in a cave or under a tree would only get the roof hit, forever.
      */
-    fun underOpenSky(entity: Entity): Boolean {
-        val level = level()
-        val from = entity.eyePosition
-        val top = level.getHeight(Heightmap.Types.WORLD_SURFACE, entity.blockX, entity.blockZ) + 1.0
-        if (from.y >= top) return true
-        // collision as for something coming down from above: scaffolding has its plates (a rising cob gets stuck in
-        // them too: the projectile's in-block check sees scaffolding as from above), leaves are solid, water is not
-        val up = ClipContext(from, Vec3(from.x, top, from.z), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE,
-            CollisionContext.positionContext(top))
-        return level.clip(up).type == HitResult.Type.MISS
-    }
+    fun underOpenSky(entity: Entity): Boolean = entity.isUnderOpenSky()
 
     /** A target worth aiming at, sky over the cannon aside: not resting, valid, out of the dead zone, not left alone, under open sky. */
     fun canAimAt(target: LivingEntity): Boolean =

@@ -227,6 +227,8 @@ fun Plant.pumpkinSeedInteraction(itemStack: ItemStack, cantAfford: Boolean, play
         seedType.create(
             level, EntityType.createDefaultStackConfig(level, itemStack, null), blockPosition(), EntitySpawnReason.SPAWN_ITEM_USE, true, true
         )?.let {
+            // Sprout Squad: with coopPlanting off the limit counts the owner's plants, so the owner is set first
+            if (it is Plant) it.setOwnerReference(net.minecraft.world.entity.EntityReference.of(player))
             if (it is Plant && PazConfig.getEntityLimit(seedType) > -1 && !player.hasInfiniteMaterials() && it.isOverEntityLimit()) {
                 player.sendOverlayMessage(Component.translatable("message.sproutsquad.entity_limit", seedType.description.copy().withStyle(ChatFormatting.RED)).withStyle(ChatFormatting.DARK_RED))
                 it.discard()
