@@ -1,5 +1,6 @@
 package dev.efureev.sproutsquad.registry
 
+import dev.efureev.sproutsquad.content.zombie.ScarecrowLord
 import joshxviii.plantz.PazMain
 import joshxviii.plantz.entity.zombie.PazZombie
 import net.minecraft.core.BlockPos
@@ -14,10 +15,13 @@ import net.minecraft.world.entity.SpawnPlacementTypes
 import net.minecraft.world.level.ServerLevelAccessor
 import net.minecraft.world.level.levelgen.Heightmap
 import net.minecraft.world.level.levelgen.structure.Structure
+import net.minecraft.world.phys.AABB
 import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent
 
 /** Spawn placements of Sprout Squad's own code, registered from [RegisterSpawnPlacementsEvent] listeners. */
 object SquadSpawnPlacements {
+    private const val LONE_BOSS_RANGE = 64.0
+
     /** Structures under the ground where the zombies of the night come out by day too. */
     private val ALWAYS_NIGHT_INSIDE: TagKey<Structure> = TagKey.create(Registries.STRUCTURE, Identifier.fromNamespaceAndPath(PazMain.MODID, "always_night_inside"))
 
@@ -28,6 +32,11 @@ object SquadSpawnPlacements {
     fun checkNightSpawnRules(type: EntityType<out Mob>, level: ServerLevelAccessor, reason: EntitySpawnReason, pos: BlockPos, random: RandomSource): Boolean =
         (reason != EntitySpawnReason.NATURAL || !level.level.isBrightOutside || level.level.structureManager().getStructureWithPieceAt(pos, ALWAYS_NIGHT_INSIDE).isValid) &&
             PazZombie.checkPazZombieSpawnRules(type, level, reason, pos, random)
+
+    /** A boss: never a reinforcement (see MachineReinforcements), and in the wild never two of them within [LONE_BOSS_RANGE] blocks. */
+    fun checkScarecrowLordSpawnRules(type: EntityType<out Mob>, level: ServerLevelAccessor, reason: EntitySpawnReason, pos: BlockPos, random: RandomSource): Boolean =
+        reason != EntitySpawnReason.REINFORCEMENT && checkNightSpawnRules(type, level, reason, pos, random) &&
+            (reason != EntitySpawnReason.NATURAL || level.getEntitiesOfClass(ScarecrowLord::class.java, AABB(pos).inflate(LONE_BOSS_RANGE)).isEmpty())
 
     /**
      * The placement the original gives its zombies (the defaults of PazSpawnPlacements.registerSpawnPlacement):

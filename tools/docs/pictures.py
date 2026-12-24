@@ -55,7 +55,8 @@ STRUCTURE_NAMES = {"graveyard/mausoleum": {"en": "Mausoleum", "ru": "Мавзо�
                    "garden_shack/cherry": {"en": "Garden Shack (cherry)", "ru": "Огородная сторожка (вишня)"},
                    "robo_junkyard/yard": {"en": "Robo Junkyard", "ru": "Свалка роботов"}}
 # joins and variants of a structure's pieces that need no picture of their own
-PLAIN_PIECES = ["graveyard_crypt/corridor/*", "graveyard_crypt/cap", "graveyard_crypt/nook", "graveyard_crypt/entrance_*"]
+PLAIN_PIECES = ["graveyard_crypt/corridor/*", "graveyard_crypt/cap", "graveyard_crypt/nook", "graveyard_crypt/entrance_*",
+                "gametest/*"]
 LOOK_TITLES = {"zombat_baron": {"en": "Baron's bat", "ru": "Зомбимышь Барона"},
                "poppy_rattle_night": {"en": "Poppy Rattle at night", "ru": "Мак-погремушка ночью"}}
 

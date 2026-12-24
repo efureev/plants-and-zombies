@@ -222,6 +222,7 @@ Zombies spawn in the dark like vanilla monsters, never on Peaceful. In the Grave
 | <img src="../images/characters/zombat.png" alt="" width="112"> | [Zombat](characters/zombat.md) | Graveyard, even by day | Flies, heals itself when it hurts a mob |
 | <img src="../images/characters/bedsheet_ghost.png" alt="" width="112"> | [Bedsheet Ghost](characters/bedsheet_ghost.md) | Graveyard, at night (Sprout Squad) | Walks through plants; the first hit goes through it, unless an Eyeblossom Watcher sees it |
 | <img src="../images/characters/lantern_keeper.png" alt="" width="112"> | [Lantern Keeper](characters/lantern_keeper.md) | Graveyard, at night (Sprout Squad) | Zombies around his lantern are faster; the fourth hit knocks it out, and he is lost |
+| <img src="../images/characters/scarecrow_lord.png" alt="" width="112"> | [Scarecrow Lord](characters/scarecrow_lord.md) | Graveyard, at night, very rarely (Sprout Squad) | Boss: calls crows, and hides among straw doubles of himself |
 | <img src="../images/characters/zombie_goat.png" alt="" width="112"> | [Zombie Goat](characters/zombie_goat.md) | Snowy slopes, peaks, groves, windswept hills, at night | 40% of them carry an Imp rider (Sprout Squad) |
 | <img src="../images/characters/engineer_zombie.png" alt="" width="112"> | [Engineer Zombie](characters/engineer_zombie.md) | [Robo Junkyard](STRUCTURES.md#robo-junkyard), at night (Sprout Squad) | Avoids players and plants and builds hostile machines |
 | <img src="../images/characters/soldier_zombie.png" alt="" width="112"> | [Soldier Zombie](characters/soldier_zombie.md) | [Robo Junkyard](STRUCTURES.md#robo-junkyard), at night (Sprout Squad) | Fires a Dye Blaster |
@@ -236,6 +237,7 @@ Only in raids (or from spawn eggs):
 | <img src="../images/characters/super_brainz.png" alt="" width="112"> | [Super Brainz](characters/super_brainz.md) | Energy beams and punches |
 | <img src="../images/characters/gargantuar.png" alt="" width="112"> | [Gargantuar](characters/gargantuar.md) | Huge, smashes and throws Imps |
 | <img src="../images/characters/baron_von_bats.png" alt="" width="112"> | [Baron Von Bats](characters/baron_von_bats.md) | Boss: summons Zombats, transforms |
+| <img src="../images/characters/zombie_crow.png" alt="" width="112"> | [Zombie Crow](characters/zombie_crow.md) | Called by the Scarecrow Lord, three at a time (Sprout Squad) |
 
 ### Variants
 
@@ -349,6 +351,7 @@ After the credits ("The Zombies are coming back stronger...") waves are about 20
 | <img src="../images/characters/electric_slide_boogaloo.png" alt="" width="112"> | Electric Boogaloo (`electric_boogaloo`) | 6–18 | default, Disco | |
 | <img src="../images/characters/gargantuar.png" alt="" width="112"> | Gargantuar (`gargantuar`) | 9–20 | default, Pirate Invasion (as the Pirate Gargantuar) | |
 | <img src="../images/characters/robo_zombie_general.png" alt="" width="112"> | Robo-General (`robo_general`) | 10–20 | default, Robo Army | |
+| <img src="../images/characters/scarecrow_lord.png" alt="" width="112"> | Scarecrow Lord (`scarecrow_lord`, Sprout Squad) | 6–14 | default, Zomboween, Night of the Bedsheets | hides among doubles; from wave 12 two; may drop a Straw Hat (8%) |
 
 The Giga-Football Zombie, Electric Boogaloo and Robo-General are enlarged versions with much more health and damage.
 
@@ -455,6 +458,7 @@ Potions are brewed from an Awkward Potion; gunpowder turns them into splash poti
 | <img src="../images/items/bucket.png" alt="" width="112"> | Bucket | Vanilla bucket | Can be worn: 15 armor against hits from above |
 | <img src="../images/items/football_helmet.png" alt="" width="112"> | Football Helmet | All Star (2%), Half-Time rewards | While sprinting: faster, knocks back mobs in front of you |
 | <img src="../images/items/party_hat.png" alt="" width="112"> | Party Hat | Backup Dancer (8%), Disco rewards | Decorative hat, 1 armor |
+| <img src="../images/items/straw_hat.png" alt="" width="112"> | Straw Hat (Sprout Squad) | [Scarecrow Lord](characters/scarecrow_lord.md) (8%), the vault of a [Crypt](#structures) (8%) | 1 armor; Zombie Crows, Zombats and Phantoms leave you alone until you hurt them; repaired with wheat |
 | <img src="../images/items/plant_pot_helmet.png" alt="" width="112"> | Plant Pot Helmet | Late raid rewards, Farmer at level 4 | Carry a plant on your head ([see above](#plants-on-your-head)) |
 | <img src="../images/items/coffin.png" alt="" width="112"> | Coffin | 3 wooden trapdoors + 3 wooden slabs | Worn on the chest, blocks direct attacks from every side |
 | <img src="../images/items/door_shield.png" alt="" width="112"> | Door Shield | Any door + a shield | A shield that looks like the door |
@@ -558,7 +562,7 @@ All structures, the planned ones with sketches, and how a structure is made: [ST
 <!-- pictures 200: structure:robo_junkyard_yard -->
 <p><img src="../images/structures/robo_junkyard_yard.png" alt="Robo Junkyard" title="Robo Junkyard" width="200"></p>
 
-- **Crypt** (Graveyard; added by Sprout Squad): a dungeon under a stone pavilion with a winding stair. Corridors lit by candles lead through a hall of graves, each with its epitaph, to a trial of Bedsheet Ghosts and Zombats. Beat it, and every player gets a Crypt Key for the vault in the last room; each player opens it once and gets their own loot: seeds of Eyeblossom Watcher, Firefly Buddy or Grave Buster, grave bricks, gold, emeralds or diamonds, sometimes a Brainz Flag or a coffin. Side corridors end in chapels and ossuaries, and chests hold candles, bones, sun and other small things. A Cartographer (level 3) or a Wandering Trader sells a map to the nearest one. Three advancements: "Mind the Steps", "Bone to Pick" and "Open Sesame!".
+- **Crypt** (Graveyard; added by Sprout Squad): a dungeon under a stone pavilion with a winding stair. Corridors lit by candles lead through a hall of graves, each with its epitaph, to a trial of Bedsheet Ghosts and Zombats. Beat it, and every player gets a Crypt Key for the vault in the last room; each player opens it once and gets their own loot: seeds of Eyeblossom Watcher, Firefly Buddy or Grave Buster, grave bricks, gold, emeralds or diamonds, sometimes a Brainz Flag, a coffin or a Straw Hat. Side corridors end in chapels and ossuaries, and chests hold candles, bones, sun and other small things. A Cartographer (level 3) or a Wandering Trader sells a map to the nearest one. Three advancements: "Mind the Steps", "Bone to Pick" and "Open Sesame!".
 
 <!-- pictures 200: structure:graveyard_crypt_entrance structure:graveyard_crypt_grave_hall structure:graveyard_crypt_trial -->
 <p><img src="../images/structures/graveyard_crypt_entrance.png" alt="Crypt: the entrance" title="Crypt: the entrance" width="200"> <img src="../images/structures/graveyard_crypt_grave_hall.png" alt="Crypt: the hall of graves" title="Crypt: the hall of graves" width="200"> <img src="../images/structures/graveyard_crypt_trial.png" alt="Crypt: the trial hall" title="Crypt: the trial hall" width="200"></p>

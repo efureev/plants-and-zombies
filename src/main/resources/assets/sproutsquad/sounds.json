@@ -48,6 +48,74 @@
     ], "subtitle": "sproutsquad.subtitles.entity.lantern_keeper.lantern_break"
   },
 
+  "entity.scarecrow_lord.ambient": {
+    "sounds": [
+      { "name": "minecraft:mob/creaking/creaking_idle1", "volume": 0.9, "pitch": 1.2 },
+      { "name": "minecraft:mob/creaking/creaking_idle2", "volume": 0.9, "pitch": 1.2 },
+      { "name": "minecraft:mob/creaking/creaking_idle3", "volume": 0.9, "pitch": 1.2 },
+      { "name": "minecraft:mob/creaking/creaking_idle4", "volume": 0.9, "pitch": 1.2 }
+    ], "subtitle": "sproutsquad.subtitles.entity.scarecrow_lord.ambient"
+  },
+  "entity.scarecrow_lord.hurt": {
+    "sounds": [
+      { "name": "minecraft:block/hanging_roots/break1", "volume": 1.0, "pitch": 0.8 },
+      { "name": "minecraft:block/hanging_roots/break2", "volume": 1.0, "pitch": 0.8 },
+      { "name": "minecraft:block/hanging_roots/break3", "volume": 1.0, "pitch": 0.8 },
+      { "name": "minecraft:block/hanging_roots/break4", "volume": 1.0, "pitch": 0.8 }
+    ], "subtitle": "sproutsquad.subtitles.entity.scarecrow_lord.hurt"
+  },
+  "entity.scarecrow_lord.death": {
+    "sounds": [
+      { "name": "minecraft:mob/creaking/creaking_death", "volume": 1.0, "pitch": 1.1 }
+    ], "subtitle": "sproutsquad.subtitles.entity.scarecrow_lord.death"
+  },
+  "entity.scarecrow_lord.call": {
+    "sounds": [
+      { "name": "minecraft:mob/parrot/hurt1", "volume": 1.0, "pitch": 0.6 },
+      { "name": "minecraft:mob/parrot/hurt2", "volume": 1.0, "pitch": 0.6 }
+    ], "subtitle": "sproutsquad.subtitles.entity.scarecrow_lord.call"
+  },
+  "entity.scarecrow_lord.vanish": {
+    "sounds": [
+      { "name": "minecraft:mob/breeze/wind_burst1", "volume": 0.7, "pitch": 1.25 },
+      { "name": "minecraft:mob/breeze/wind_burst2", "volume": 0.7, "pitch": 1.25 },
+      { "name": "minecraft:mob/breeze/wind_burst3", "volume": 0.7, "pitch": 1.25 }
+    ], "subtitle": "sproutsquad.subtitles.entity.scarecrow_lord.vanish"
+  },
+  "entity.scarecrow_lord.found": {
+    "sounds": [
+      { "name": "minecraft:mob/creaking/creaking_twitch", "volume": 1.0, "pitch": 1.2 }
+    ], "subtitle": "sproutsquad.subtitles.entity.scarecrow_lord.found"
+  },
+  "entity.scarecrow_lord.fall_apart": {
+    "sounds": [
+      { "name": "minecraft:dig/grass1", "volume": 1.0, "pitch": 0.8 },
+      { "name": "minecraft:dig/grass2", "volume": 1.0, "pitch": 0.8 },
+      { "name": "minecraft:dig/grass3", "volume": 1.0, "pitch": 0.8 },
+      { "name": "minecraft:dig/grass4", "volume": 1.0, "pitch": 0.8 }
+    ], "subtitle": "sproutsquad.subtitles.entity.scarecrow_lord.fall_apart"
+  },
+  "entity.zombie_crow.ambient": {
+    "sounds": [
+      { "name": "minecraft:mob/parrot/idle1", "volume": 0.8, "pitch": 0.65 },
+      { "name": "minecraft:mob/parrot/idle2", "volume": 0.8, "pitch": 0.65 },
+      { "name": "minecraft:mob/parrot/idle3", "volume": 0.8, "pitch": 0.65 }
+    ], "subtitle": "sproutsquad.subtitles.entity.zombie_crow.ambient"
+  },
+  "entity.zombie_crow.hurt": {
+    "sounds": [
+      { "name": "minecraft:mob/parrot/hurt1", "volume": 0.7, "pitch": 0.85 },
+      { "name": "minecraft:mob/parrot/hurt2", "volume": 0.7, "pitch": 0.85 }
+    ], "subtitle": "sproutsquad.subtitles.entity.zombie_crow.hurt"
+  },
+  "entity.zombie_crow.death": {
+    "sounds": [
+      { "name": "minecraft:mob/parrot/death1", "volume": 0.8, "pitch": 0.75 },
+      { "name": "minecraft:mob/parrot/death2", "volume": 0.8, "pitch": 0.75 },
+      { "name": "minecraft:mob/parrot/death3", "volume": 0.8, "pitch": 0.75 }
+    ], "subtitle": "sproutsquad.subtitles.entity.zombie_crow.death"
+  },
+
   "item.gift_box.open": {
     "sounds": [{ "name": "sproutsquad:event/taco_reward", "volume": 0.8, "pitch": 1.15}], "subtitle": "sproutsquad.subtitles.item.gift_box.open"
   },

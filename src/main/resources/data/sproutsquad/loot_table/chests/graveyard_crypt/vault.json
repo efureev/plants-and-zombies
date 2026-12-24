@@ -116,8 +116,13 @@
           "weight": 20
         },
         {
+          "type": "minecraft:item",
+          "name": "sproutsquad:straw_hat",
+          "weight": 8
+        },
+        {
           "type": "minecraft:empty",
-          "weight": 80
+          "weight": 72
         }
       ]
     },

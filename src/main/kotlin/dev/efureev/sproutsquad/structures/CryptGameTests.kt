@@ -516,6 +516,8 @@ object CryptGameTests {
         val coffins = share(item("coffin")!!)
         helper.assertTrue(flags in 20..40, "$flags % of the vaults have a Brainz Flag")
         helper.assertTrue(coffins in 10..30, "$coffins % of the vaults have a coffin")
+        val hats = share(item("straw_hat")!!)
+        helper.assertTrue(hats in 2..16, "$hats % of the vaults have a Straw Hat")
         val corridor = rolls(helper, "chests/$NAME/corridor")
         helper.assertTrue(corridor.none { it.isEmpty() }, "an empty chest in a corridor")
         helper.succeed()

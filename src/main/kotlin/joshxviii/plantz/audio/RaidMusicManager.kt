@@ -151,7 +151,7 @@ object RaidMusicManager {
 
         //Boss music
         if (raidEvent.bossIsAlive()) return when (bossType) {
-            BossType.BARON_VON_BATS -> RaidMusicLayer.ZOMBOWEEN
+            BossType.BARON_VON_BATS, BossType.SCARECROW_LORD -> RaidMusicLayer.ZOMBOWEEN // Sprout Squad: ours too
             else -> RaidMusicLayer.HIGH
         }
 

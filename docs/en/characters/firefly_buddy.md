@@ -14,7 +14,7 @@ A round bush with fireflies living in it. Four of them circle around it, the fif
 | Light | 13, almost a torch |
 | At night | stays awake, and so do the day plants within 4 blocks |
 | Limit | 30 within 32 blocks |
-| How to get | crafting: a firefly bush and 4 sun → Firefly Buddy seed packet; now and then from a [Poppy Rattle](poppy_rattle.md), by day and at night; 4% drop of the [Lantern Keeper](lantern_keeper.md); Night of the Bedsheets rewards; the vault of a [Crypt](../STRUCTURES.md#crypt); grows wild by the water of swamps, mangrove swamps and graveyards |
+| How to get | crafting: a firefly bush and 4 sun → Firefly Buddy seed packet; now and then from a [Poppy Rattle](poppy_rattle.md), by day and at night; 4% drop of the [Lantern Keeper](lantern_keeper.md), sometimes from the [Scarecrow Lord](scarecrow_lord.md) and his crows; Night of the Bedsheets rewards; the vault of a [Crypt](../STRUCTURES.md#crypt); grows wild by the water of swamps, mangrove swamps and graveyards |
 
 ## Abilities
 

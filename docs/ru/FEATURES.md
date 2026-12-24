@@ -222,6 +222,7 @@ Sprout Squad — мод для Minecraft 26.3 на NeoForge, который пр
 | <img src="../images/characters/zombat.png" alt="" width="112"> | [Зомбимышь](characters/zombat.md) | Кладбище, даже днём | Летает, лечится, когда ранит моба |
 | <img src="../images/characters/bedsheet_ghost.png" alt="" width="112"> | [Зомби-простыня](characters/bedsheet_ghost.md) | Кладбище — ночью (Sprout Squad) | Проходит сквозь растения; первый удар проходит сквозь неё, если её не видит Глазоцвет-дозорный |
 | <img src="../images/characters/lantern_keeper.png" alt="" width="112"> | [Фонарщик](characters/lantern_keeper.md) | Кладбище — ночью (Sprout Squad) | Зомби у его фонаря быстрее; четвёртый удар выбивает фонарь, и он теряется |
+| <img src="../images/characters/scarecrow_lord.png" alt="" width="112"> | [Повелитель пугал](characters/scarecrow_lord.md) | Кладбище — ночью, очень редко (Sprout Squad) | Босс: зовёт ворон и прячется среди соломенных двойников |
 | <img src="../images/characters/zombie_goat.png" alt="" width="112"> | [Зомби-Козёл](characters/zombie_goat.md) | Заснеженные склоны, вершины, рощи, ветреные холмы — ночью | В 40 % случаев на нём едет Чертёнок (Sprout Squad) |
 | <img src="../images/characters/engineer_zombie.png" alt="" width="112"> | [Зомби-Инженер](characters/engineer_zombie.md) | [Свалка роботов](STRUCTURES.md#свалка-роботов) — ночью (Sprout Squad) | Избегает игроков и растений и строит враждебные машины |
 | <img src="../images/characters/soldier_zombie.png" alt="" width="112"> | [Зомби-Солдат](characters/soldier_zombie.md) | [Свалка роботов](STRUCTURES.md#свалка-роботов) — ночью (Sprout Squad) | Стреляет из Пейнтбольного маркера |
@@ -236,6 +237,7 @@ Sprout Squad — мод для Minecraft 26.3 на NeoForge, который пр
 | <img src="../images/characters/super_brainz.png" alt="" width="112"> | [Супермозг](characters/super_brainz.md) | Энергетические лучи и удары кулаками |
 | <img src="../images/characters/gargantuar.png" alt="" width="112"> | [Гаргантюа](characters/gargantuar.md) | Огромный, крушит и метает Чертят |
 | <img src="../images/characters/baron_von_bats.png" alt="" width="112"> | [Барон фон Бэтс](characters/baron_von_bats.md) | Босс: призывает Зомбимышей, превращается |
+| <img src="../images/characters/zombie_crow.png" alt="" width="112"> | [Зомби-ворона](characters/zombie_crow.md) | Прилетает по зову Повелителя пугал, по три сразу (Sprout Squad) |
 
 ### Разновидности
 
@@ -349,6 +351,7 @@ Sprout Squad — мод для Minecraft 26.3 на NeoForge, который пр
 | <img src="../images/characters/electric_slide_boogaloo.png" alt="" width="112"> | Электро-Буги (`electric_boogaloo`) | 6–18 | обычная, «Дискотека Нежити» | |
 | <img src="../images/characters/gargantuar.png" alt="" width="112"> | Гаргантюа (`gargantuar`) | 9–20 | обычная, «Пиратское Нашествие» (как Гаргантюа-Пират) | |
 | <img src="../images/characters/robo_zombie_general.png" alt="" width="112"> | Робо-Генерал (`robo_general`) | 10–20 | обычная, «Робо-Армия» | |
+| <img src="../images/characters/scarecrow_lord.png" alt="" width="112"> | Повелитель пугал (`scarecrow_lord`, Sprout Squad) | 6–14 | обычная, «Зомбиуин», «Ночь простыней» | прячется среди двойников; с 12-й волны двое; может уронить Соломенную шляпу (8 %) |
 
 Гига-Футболист, Электро-Буги и Робо-Генерал — увеличенные версии с гораздо большим здоровьем и уроном.
 
@@ -455,6 +458,7 @@ Sprout Squad — мод для Minecraft 26.3 на NeoForge, который пр
 | <img src="../images/items/bucket.png" alt="" width="112"> | Ведро | Обычное ведро | Его можно надеть: 15 брони от ударов сверху |
 | <img src="../images/items/football_helmet.png" alt="" width="112"> | Футбольный шлем | Футболист (2 %), награды «Стычки в Перерыве» | На бегу: быстрее, отбрасывает мобов перед вами |
 | <img src="../images/items/party_hat.png" alt="" width="112"> | Праздничный колпак | Подтанцовщик (8 %), награды «Дискотеки Нежити» | Нарядная шапка, 1 броня |
+| <img src="../images/items/straw_hat.png" alt="" width="112"> | Соломенная шляпа (Sprout Squad) | [Повелитель пугал](characters/scarecrow_lord.md) (8 %), хранилище [Склепа](#постройки) (8 %) | 1 броня; Зомби-вороны, Зомбимыши и фантомы не трогают вас, пока вы сами их не раните; чинится пшеницей |
 | <img src="../images/items/plant_pot_helmet.png" alt="" width="112"> | Шлем-горшок | Награды за поздние волны, фермер 4-го уровня | Растение на голове ([см. выше](#растения-на-голове)) |
 | <img src="../images/items/coffin.png" alt="" width="112"> | Гроб | 3 деревянных люка + 3 деревянные плиты | Надевается на грудь и блокирует прямые атаки со всех сторон |
 | <img src="../images/items/door_shield.png" alt="" width="112"> | Щит-дверь | Любая дверь + щит | Щит в виде этой двери |
@@ -558,7 +562,7 @@ Sprout Squad — мод для Minecraft 26.3 на NeoForge, который пр
 <!-- pictures 200: structure:robo_junkyard_yard -->
 <p><img src="../images/structures/robo_junkyard_yard.png" alt="Свалка роботов" title="Свалка роботов" width="200"></p>
 
-- **Склеп** (Кладбище; добавлен в Sprout Squad): подземелье под каменной беседкой с винтовой лестницей. Коридоры при свечах ведут через зал могил, у каждой своя эпитафия, к испытанию с Зомби-простынями и Зомбимышами. Пройдите его — и каждый игрок получит Ключ от склепа для хранилища в последней комнате; каждый открывает его один раз и получает свою добычу: семена Глазоцвета-дозорного, Светлячкового куста или Могилоеда, могильный кирпич, золото, изумруды или алмазы, иногда «Флаг мозгоф» или гроб. Боковые коридоры кончаются часовнями и костницами, а в сундуках — свечи, кости, солнце и другая мелочь. Карту к ближайшему продают картограф (3-й уровень) и странствующий торговец. Три достижения: «Осторожно, ступеньки», «Ключ от склепа» и «Открыто!».
+- **Склеп** (Кладбище; добавлен в Sprout Squad): подземелье под каменной беседкой с винтовой лестницей. Коридоры при свечах ведут через зал могил, у каждой своя эпитафия, к испытанию с Зомби-простынями и Зомбимышами. Пройдите его — и каждый игрок получит Ключ от склепа для хранилища в последней комнате; каждый открывает его один раз и получает свою добычу: семена Глазоцвета-дозорного, Светлячкового куста или Могилоеда, могильный кирпич, золото, изумруды или алмазы, иногда «Флаг мозгоф», гроб или Соломенную шляпу. Боковые коридоры кончаются часовнями и костницами, а в сундуках — свечи, кости, солнце и другая мелочь. Карту к ближайшему продают картограф (3-й уровень) и странствующий торговец. Три достижения: «Осторожно, ступеньки», «Ключ от склепа» и «Открыто!».
 
 <!-- pictures 200: structure:graveyard_crypt_entrance structure:graveyard_crypt_grave_hall structure:graveyard_crypt_trial -->
 <p><img src="../images/structures/graveyard_crypt_entrance.png" alt="Склеп: вход" title="Склеп: вход" width="200"> <img src="../images/structures/graveyard_crypt_grave_hall.png" alt="Склеп: зал могил" title="Склеп: зал могил" width="200"> <img src="../images/structures/graveyard_crypt_trial.png" alt="Склеп: зал испытания" title="Склеп: зал испытания" width="200"></p>

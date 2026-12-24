@@ -11,6 +11,8 @@ import dev.efureev.sproutsquad.content.plant.Torchwood
 import dev.efureev.sproutsquad.content.projectile.CornCob
 import dev.efureev.sproutsquad.content.zombie.BedsheetGhost
 import dev.efureev.sproutsquad.content.zombie.LanternKeeper
+import dev.efureev.sproutsquad.content.zombie.ScarecrowLord
+import dev.efureev.sproutsquad.content.zombie.ZombieCrow
 import joshxviii.plantz.PazConfig
 import joshxviii.plantz.PazMain
 import joshxviii.plantz.PazSpawnPlacements
@@ -139,6 +141,24 @@ object SquadEntities {
     val LANTERN_KEEPER = zombie("lantern_keeper", ::LanternKeeper,
         attributes = { PazZombie.Companion.PazZombieAttributes(maxHealth = LanternKeeper.MAX_HEALTH, movementSpeed = LanternKeeper.SPEED) },
         wild = WildSpawn(biomes("zombie/has_lantern_keeper"), weight = 12))
+
+    /** Scarecrow Lord, a boss: calls crows and hides among straw doubles of himself. */
+    val SCARECROW_LORD = zombie("scarecrow_lord", ::ScarecrowLord,
+        width = ScarecrowLord.WIDTH, height = ScarecrowLord.HEIGHT, eyeHeight = ScarecrowLord.EYE_HEIGHT,
+        attributes = {
+            PazZombie.Companion.PazZombieAttributes(maxHealth = ScarecrowLord.MAX_HEALTH, armor = ScarecrowLord.ARMOR,
+                attackDamage = ScarecrowLord.DAMAGE, movementSpeed = ScarecrowLord.SPEED, attackRange = 2.0, stepHeight = 1.0,
+                knockbackResistance = 0.4, explosionKnockbackResistance = 0.3)
+        },
+        spawnRules = SpawnPlacements.SpawnPredicate(SquadSpawnPlacements::checkScarecrowLordSpawnRules),
+        wild = WildSpawn(biomes("zombie/has_scarecrow_lord"), weight = 1))
+
+    /** Zombie Crow: comes when the Scarecrow Lord calls. */
+    val ZOMBIE_CROW = zombie("zombie_crow", ::ZombieCrow, width = 0.5f, height = 0.6f, eyeHeight = 0.4f,
+        attributes = {
+            PazZombie.Companion.PazZombieAttributes(maxHealth = ZombieCrow.MAX_HEALTH, flyingSpeed = ZombieCrow.FLYING_SPEED,
+                followRange = ZombieCrow.SIGHT)
+        })
     // endregion
 
     // region Projectiles

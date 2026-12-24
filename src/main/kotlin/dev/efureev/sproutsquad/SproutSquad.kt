@@ -1,5 +1,6 @@
 package dev.efureev.sproutsquad
 
+import dev.efureev.sproutsquad.content.item.StrawHat
 import dev.efureev.sproutsquad.debug.GalleryCommand
 import dev.efureev.sproutsquad.debug.SquadGameTests
 import dev.efureev.sproutsquad.fixes.BalloonFlight
@@ -45,6 +46,7 @@ object SproutSquad {
         MarigoldColors.register()
         WornItemModifiers.register()
         HeroRewardsClone.register()
+        StrawHat.register()
 
         SeedCost.init()
         NeoForge.EVENT_BUS.addListener(RegisterCommandsEvent::class.java) { GalleryCommand.register(it.dispatcher) }

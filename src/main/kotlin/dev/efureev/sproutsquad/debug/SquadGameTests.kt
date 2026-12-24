@@ -11,6 +11,7 @@ import dev.efureev.sproutsquad.content.zombie.BedsheetGhostGameTests
 import dev.efureev.sproutsquad.content.zombie.ChristmasZombieGameTests
 import dev.efureev.sproutsquad.content.zombie.GhostNightGameTests
 import dev.efureev.sproutsquad.content.zombie.LanternKeeperGameTests
+import dev.efureev.sproutsquad.content.zombie.ScarecrowLordGameTests
 import dev.efureev.sproutsquad.content.plant.TorchwoodGameTests
 import dev.efureev.sproutsquad.fixes.F2GameTests
 import dev.efureev.sproutsquad.fixes.F2WorldGameTests
@@ -257,6 +258,17 @@ object SquadGameTests {
         Test("keeper_lost_without_lantern", LanternKeeperGameTests::lostWithoutLantern, maxTicks = 400, structure = id("gametest/lane")),
         Test("keeper_lantern_is_saved", LanternKeeperGameTests::lanternIsSaved),
         Test("keeper_raids_from_the_fourth_wave", LanternKeeperGameTests::raidsFromTheFourthWave),
+        Test("scarecrow_hides_among_doubles", ScarecrowLordGameTests::hidesAmongDoubles, maxTicks = 200, structure = id("gametest/field")),
+        Test("scarecrow_comes_out_by_himself", ScarecrowLordGameTests::comesOutByHimself, maxTicks = 600, structure = id("gametest/field")),
+        Test("scarecrow_only_the_real_one_is_spotted", ScarecrowLordGameTests::onlyTheRealOneIsSpotted, structure = id("gametest/field")),
+        Test("scarecrow_no_room_to_hide", ScarecrowLordGameTests::noRoomToHide, structure = id("gametest/field")),
+        Test("scarecrow_hiding_is_saved", ScarecrowLordGameTests::hidingIsSaved, maxTicks = 200, structure = id("gametest/field")),
+        Test("scarecrow_calls_crows", ScarecrowLordGameTests::callsCrows, maxTicks = 1200, structure = id("gametest/field")),
+        Test("scarecrow_hat_scares_flyers", ScarecrowLordGameTests::hatScaresFlyers, structure = id("gametest/field")),
+        Test("scarecrow_boss_of_raids", ScarecrowLordGameTests::bossOfRaids, structure = id("gametest/field")),
+        Test("scarecrow_alone_in_the_wild", ScarecrowLordGameTests::aloneInTheWild, structure = id("gametest/field")),
+        Test("scarecrow_trophies", ScarecrowLordGameTests::trophies, structure = id("gametest/field")),
+        Test("scarecrow_feat", ScarecrowLordGameTests::feat, structure = id("gametest/field")),
         Test("ghost_night_comes_by_itself", GhostNightGameTests::comesByItself),
         Test("ghost_night_who_comes", GhostNightGameTests::whoComes),
         Test("ghost_night_letter", GhostNightGameTests::letter),

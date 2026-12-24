@@ -9,6 +9,8 @@ Changes since Sprout Squad 0.3.0.
 - Lantern Keeper, a new zombie of the Graveyard at night and of raids from wave 4: zombies around his lantern are faster. Four hits knock it out of his hand, and he is lost in the dark. He may drop the Keeper's Lantern, which burns green.
 - Night of the Bedsheets, a new special raid wave (waves 3–12): a crowd of Bedsheet Ghosts with Lantern Keepers to light their way. Its letter holds seeds of the night plants, lanterns, wool or a bed.
 - Crypt, a new dungeon under the Graveyard: a winding stair, a hall of graves, a trial of ghosts that gives a key, and a vault that rewards every player. A Cartographer or a Wandering Trader may sell a map to it.
+- Scarecrow Lord, a new boss of raids (waves 6–14) and, very rarely, of the Graveyard at night: he calls Zombie Crows out of his sleeves, and three times he hides among straw doubles of himself. Hit the real one: only he has a crow in his hat.
+- Straw Hat: Zombie Crows, Zombats and Phantoms leave its wearer alone. From the Scarecrow Lord or the vault of a Crypt.
 - Grave Bricks: plain, cracked, mossy and chiseled with a sleeping face.
 
 ### Changes

@@ -16,6 +16,17 @@ object SquadSounds {
     val BEDSHEET_GHOST_FLUTTER = sound("entity.bedsheet_ghost.flutter")
     val LANTERN_KEEPER_LANTERN_BREAK = sound("entity.lantern_keeper.lantern_break")
 
+    val SCARECROW_LORD_AMBIENT = sound("entity.scarecrow_lord.ambient")
+    val SCARECROW_LORD_HURT = sound("entity.scarecrow_lord.hurt")
+    val SCARECROW_LORD_DEATH = sound("entity.scarecrow_lord.death")
+    val SCARECROW_LORD_CALL = sound("entity.scarecrow_lord.call")
+    val SCARECROW_LORD_VANISH = sound("entity.scarecrow_lord.vanish")
+    val SCARECROW_LORD_FOUND = sound("entity.scarecrow_lord.found")
+    val SCARECROW_LORD_FALL_APART = sound("entity.scarecrow_lord.fall_apart")
+    val ZOMBIE_CROW_AMBIENT = sound("entity.zombie_crow.ambient")
+    val ZOMBIE_CROW_HURT = sound("entity.zombie_crow.hurt")
+    val ZOMBIE_CROW_DEATH = sound("entity.zombie_crow.death")
+
     fun register(modBus: IEventBus) {
         SOUNDS.register(modBus)
     }

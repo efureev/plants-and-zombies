@@ -10,7 +10,9 @@ import dev.efureev.sproutsquad.client.model.LanternKeeperModel
 import dev.efureev.sproutsquad.client.model.NeedleSpruceModel
 import dev.efureev.sproutsquad.client.model.PoppyRattleModel
 import dev.efureev.sproutsquad.client.model.PotlingModel
+import dev.efureev.sproutsquad.client.model.ScarecrowLordModel
 import dev.efureev.sproutsquad.client.model.TorchwoodModel
+import dev.efureev.sproutsquad.client.model.ZombieCrowModel
 import dev.efureev.sproutsquad.debug.client.Autopilot
 import dev.efureev.sproutsquad.registry.SquadEntities
 import dev.efureev.sproutsquad.registry.SquadParticles
@@ -40,6 +42,8 @@ object SproutSquadClient {
             event.registerLayerDefinition(FireflyBuddyModel.LAYER_LOCATION) { FireflyBuddyModel.createBodyLayer() }
             event.registerLayerDefinition(BedsheetGhostModel.LAYER_LOCATION) { BedsheetGhostModel.createBodyLayer() }
             event.registerLayerDefinition(LanternKeeperModel.LAYER_LOCATION) { LanternKeeperModel.createBodyLayer() }
+            event.registerLayerDefinition(ScarecrowLordModel.LAYER_LOCATION) { ScarecrowLordModel.createBodyLayer() }
+            event.registerLayerDefinition(ZombieCrowModel.LAYER_LOCATION) { ZombieCrowModel.createBodyLayer() }
             event.registerLayerDefinition(CornCobModel.LAYER_LOCATION) { CornCobModel.createBodyLayer() }
         }
         modBus.addListener(EntityRenderersEvent.RegisterRenderers::class.java) { event ->
@@ -53,6 +57,8 @@ object SproutSquadClient {
             event.registerEntityRenderer(SquadEntities.FIREFLY_BUDDY.get()) { PlantRenderer(FireflyBuddyModel(it.bakeLayer(FireflyBuddyModel.LAYER_LOCATION)), it) }
             event.registerEntityRenderer(SquadEntities.BEDSHEET_GHOST.get()) { BedsheetGhostRenderer(it) }
             event.registerEntityRenderer(SquadEntities.LANTERN_KEEPER.get()) { LanternKeeperRenderer(it) }
+            event.registerEntityRenderer(SquadEntities.SCARECROW_LORD.get()) { ScarecrowLordRenderer(it) }
+            event.registerEntityRenderer(SquadEntities.ZOMBIE_CROW.get()) { ZombieCrowRenderer(it) }
             event.registerEntityRenderer(SquadEntities.CORN_COB.get()) { ProjectileRenderer(CornCobModel(it.bakeLayer(CornCobModel.LAYER_LOCATION)), it) }
         }
         modBus.addListener(RegisterParticleProvidersEvent::class.java) { event ->
