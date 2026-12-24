@@ -9,6 +9,7 @@ import net.minecraft.core.Holder
 import net.minecraft.core.HolderOwner
 import net.minecraft.core.HolderSet
 import net.minecraft.core.Registry
+import net.minecraft.core.component.DataComponents
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
 import net.minecraft.network.RegistryFriendlyByteBuf
@@ -41,7 +42,11 @@ class DoorShieldRecipe : CustomRecipe() {
 
     override fun assemble(input: CraftingInput): ItemStack {
         val door = doorBlock(input) ?: return ItemStack.EMPTY
-        return ItemStack(PazItems.DOOR_SHIELD).also {
+        val shield = input.items().firstOrNull { it.`is`(Items.SHIELD) } ?: return ItemStack.EMPTY
+        // Sprout Squad: still the same shield, with its enchantments, name and wear; only the banner is under the door
+        return shield.transmuteCopy(PazItems.DOOR_SHIELD, 1).also {
+            it.remove(DataComponents.BANNER_PATTERNS)
+            it.remove(DataComponents.BASE_COLOR)
             it.set(PazComponents.DOOR_SHIELD, DoorShieldComponent(door))
         }
     }
@@ -67,9 +72,12 @@ class DoorShieldRecipe : CustomRecipe() {
     }
 
     companion object {
-        val CODEC: MapCodec<DoorShieldRecipe> = MapCodec.unit(::DoorShieldRecipe)
+        // Sprout Squad: one instance for both codecs. The network codec refuses to write any other, and each load made a
+        // new one: with a recipe viewer installed (it asks for the recipes) every player was disconnected on joining
+        private val INSTANCE = DoorShieldRecipe()
+        val CODEC: MapCodec<DoorShieldRecipe> = MapCodec.unit(INSTANCE)
         val STREAM_CODEC: StreamCodec<RegistryFriendlyByteBuf, DoorShieldRecipe> =
-            StreamCodec.unit(DoorShieldRecipe())
+            StreamCodec.unit(INSTANCE)
         val SERIALIZER = RecipeSerializer(CODEC, STREAM_CODEC)
 
         fun register() {

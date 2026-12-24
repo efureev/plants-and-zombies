@@ -9,20 +9,18 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "conditions": [
-            {
-              "block": "sproutsquad:brainz_alloy_door",
-              "condition": "minecraft:block_state_property",
-              "properties": {
-                "half": "lower"
-              }
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "sproutsquad:brainz_alloy_door",
+            "state": {
+              "half": "lower"
             }
-          ],
+          },
           "name": "sproutsquad:brainz_alloy_door"
         }
       ],
       "rolls": 1.0
     }
   ],
-  "random_sequence": "sproutsquad:blocks/brainz_alloy_trapdoor"
+  "random_sequence": "sproutsquad:blocks/brainz_alloy_door"
 }

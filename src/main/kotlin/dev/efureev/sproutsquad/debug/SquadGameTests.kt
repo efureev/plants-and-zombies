@@ -7,6 +7,7 @@ import dev.efureev.sproutsquad.content.plant.PoppyRattleGameTests
 import dev.efureev.sproutsquad.fixes.F2GameTests
 import dev.efureev.sproutsquad.fixes.F2WorldGameTests
 import dev.efureev.sproutsquad.fixes.FighterGameTests
+import dev.efureev.sproutsquad.fixes.ItemGameTests
 import dev.efureev.sproutsquad.fixes.OriginalBugsGameTests
 import dev.efureev.sproutsquad.fixes.OriginalGapsGameTests
 import dev.efureev.sproutsquad.fixes.PortGameTests
@@ -214,6 +215,13 @@ object SquadGameTests {
         Test("fight_own_plant_limit", FighterGameTests::ownPlantLimit),
         Test("fight_shots_are_not_the_owners_hits", FighterGameTests::shotsAreNotTheOwnersHits),
         Test("fight_burning_pea_goes_on", FighterGameTests::burningPeaGoesOn),
+        Test("item_recipes_can_be_sent", ItemGameTests::recipesCanBeSent),
+        Test("item_door_shield_keeps_shield", ItemGameTests::doorShieldKeepsShield),
+        Test("item_mailbox_dyes", ItemGameTests::mailboxDyes),
+        Test("item_no_old_loot_fields", ItemGameTests::noOldLootFields),
+        Test("item_alloy_drops", ItemGameTests::alloyDrops),
+        Test("item_glove_leaves_stems", ItemGameTests::gloveLeavesStems),
+        Test("item_watering_can_keeps_adventure_rules", ItemGameTests::wateringCanKeepsAdventureRules),
         Test("hang_watchdog_dumps_stuck_thread", HangWatchdogGameTests::dumpsStuckThread),
         Test("hang_watchdog_quiet_while_beating", HangWatchdogGameTests::quietWhileBeating),
         Test("hang_watchdog_skips_suspension", HangWatchdogGameTests::skipsSuspension),

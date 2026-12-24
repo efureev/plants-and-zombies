@@ -49,6 +49,8 @@ class WateringCanItem(properties: Properties) : BlockItem(PazBlocks.WATERING_CAN
                     return InteractionResult.SUCCESS
                 }
                 else if (level.getFluidState(pos).`is`(FluidTags.LAVA)) {
+                    // Sprout Squad: it places a block, so not in Adventure mode, like a bucket
+                    if (!player.mayUseItemAt(pos, hitResult.direction, itemStack)) return InteractionResult.PASS
                     if (storedWaterComponent?.let { it.storedWater <= 0 } == true) return InteractionResult.PASS
                     itemStack.set(PazComponents.STORED_WATER, storedWaterComponent?.removeWater(2))
                     level.setBlockAndUpdate(pos, Blocks.OBSIDIAN.defaultBlockState())
