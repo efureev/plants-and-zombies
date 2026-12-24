@@ -20,7 +20,7 @@ A scarecrow of the Graveyard that woke up one night, pulled his pole out of the 
 
 ## Abilities
 
-- Crows: every 13–15 s he raises his arms and lets up to 3 [Zombie Crows](zombie_crow.md) out of his sleeves; at most 3 of his own alive.
+- Crows: every 13–17 s, in a fight at close range about every half a minute, he raises his arms and lets up to 3 [Zombie Crows](zombie_crow.md) out of his sleeves; at most 3 of his own alive.
 - Hide and seek: when his health falls to 75, 50 and 25 %, he vanishes in a puff of straw. For up to 8 seconds four scarecrows stand 3–7 blocks around the place, and only one of them is real. Meanwhile he mends himself by 1 health every half a second.
 - Hit the real one, and he is found: the doubles fall apart, and for 2 seconds he is dazed, cannot move and cannot hide again. A straw double falls apart at the first hit of any kind; it drops nothing and does not count in a raid.
 - How to tell them apart: the crow ducks into the hat of the real one, but the top of its head shows, and every couple of seconds it cannot help looking out to caw.

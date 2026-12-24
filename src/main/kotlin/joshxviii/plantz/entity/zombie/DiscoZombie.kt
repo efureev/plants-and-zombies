@@ -77,7 +77,7 @@ class DiscoZombie(type: EntityType<out DiscoZombie>, level: Level) : PazZombie(t
             SummonMinionsGoal(
                 this,
                 PazEntities.BACKUP_DANCER,
-                trackedBackupDancerIds,
+                { trackedBackupDancerIds },
                 isSummoning = { summoningTime > 0 },
                 beginSummoning = { summoningTime = 1 },
                 shouldAddToRaidHealth = false

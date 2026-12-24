@@ -13,6 +13,7 @@ import joshxviii.plantz.raid.WaveType
 import joshxviii.plantz.raid.ZombieRaid
 import net.minecraft.core.BlockPos
 import net.minecraft.gametest.framework.GameTestHelper
+import net.minecraft.nbt.CompoundTag
 import net.minecraft.util.ProblemReporter
 import net.minecraft.world.effect.MobEffectInstance
 import net.minecraft.world.effect.MobEffects
@@ -162,6 +163,23 @@ object ScarecrowLordGameTests {
             .thenSucceed()
     }
 
+    /** Numbers in the saved data that he never writes (a command, a spawn egg with data) neither stop the server nor hide him for ever. */
+    fun brokenData(helper: GameTestHelper) {
+        val lord = lord(helper)
+        val broken = listOf(-1, 99, Int.MIN_VALUE, Int.MAX_VALUE).map { number ->
+            reloaded(helper, lord) {
+                it.putInt("sproutsquad:times_hidden", number)
+                it.putInt("sproutsquad:act_ticks", number)
+                it.putBoolean("sproutsquad:hiding", true)
+            }
+        }
+        lord.discard()
+        broken.forEach { odd -> repeat(170) { odd.tick() } }
+        helper.assertTrue(broken.none { it.isHiding }, "with odd data he hides for ever")
+        clear(helper)
+        helper.succeed()
+    }
+
     /** With somebody to fight he calls crows, three at a time and no flock without end; they fly at his enemy. */
     fun callsCrows(helper: GameTestHelper) {
         val lord = lord(helper, free = true)
@@ -174,12 +192,32 @@ object ScarecrowLordGameTests {
             .thenWaitUntil { helper.assertTrue(crows().isNotEmpty(), "he calls no crows") }
             .thenWaitUntil { helper.assertTrue(crows().any { it.isFlying && it.target == villager }, "the crows do not fly at his enemy") }
             .thenWaitUntil { helper.assertTrue(crows().any { it.distanceTo(villager) < 2.5 }, "no crow gets to his enemy") }
-            .thenIdle(400)
+            .thenIdle(900) // time enough for a second call, also in a fight at close range, where he calls less often
             .thenExecute {
                 helper.assertTrue(most in 2..3, "at most $most crows at a time")
                 helper.assertTrue(lord.isAlive, "he is gone")
-                clear(helper)
+                crows().forEach { it.discard() }
             }
+            .thenWaitUntil { helper.assertTrue(crows().isNotEmpty(), "his crows are gone, and he calls no others") }
+            .thenExecute { clear(helper) }
+            .thenSucceed()
+    }
+
+    /** Hit in the middle of a call he stands as still as his doubles, arms down, and lets nobody out until he is found. */
+    fun hidesWhileCalling(helper: GameTestHelper) {
+        val lord = lord(helper, free = true)
+        val villager = helper.spawnWithNoFreeWill(EntityTypes.VILLAGER, at(MIDDLE, 20))
+        villager.addEffect(MobEffectInstance(MobEffects.RESISTANCE, 6000, 4))
+        val plant = helper.spawnWithNoFreeWill(PazEntities.WALL_NUT, at(1, 1))
+        fun crows() = helper.level.getEntitiesOfClass(ZombieCrow::class.java, helper.bounds.inflate(8.0))
+        helper.startSequence()
+            .thenWaitUntil { helper.assertTrue(lord.armsUp, "he calls no crows") }
+            .thenExecute { hurtTo(lord, plant, 0.7f) }
+            .thenExecuteAfter(5) { helper.assertTrue(lord.isHiding && !lord.armsUp, "his doubles stand still, he waves his arms") }
+            .thenExecuteAfter(40) { helper.assertTrue(lord.isHiding && crows().isEmpty(), "crows come out of one of the scarecrows"); hit(lord, plant, 1f) }
+            .thenExecuteAfter(3) { helper.assertTrue(lord.isDazed && !lord.armsUp, "dazed, he goes on waving") }
+            .thenWaitUntil { helper.assertTrue(crows().isNotEmpty(), "the call he was hit in was his last one") }
+            .thenExecute { clear(helper) }
             .thenSucceed()
     }
 
@@ -300,10 +338,11 @@ object ScarecrowLordGameTests {
         hit(lord, by, 2f)
     }
 
-    private fun reloaded(helper: GameTestHelper, lord: ScarecrowLord): ScarecrowLord {
+    private fun reloaded(helper: GameTestHelper, lord: ScarecrowLord, edit: (CompoundTag) -> Unit = {}): ScarecrowLord {
         val output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, helper.level.registryAccess())
         lord.save(output)
-        return EntityType.create(TagValueInput.create(ProblemReporter.DISCARDING, helper.level.registryAccess(), output.buildResult()),
+        val data = output.buildResult().also(edit)
+        return EntityType.create(TagValueInput.create(ProblemReporter.DISCARDING, helper.level.registryAccess(), data),
             helper.level, EntitySpawnRequest(EntitySpawnReason.LOAD, false)).orElseThrow() as ScarecrowLord
     }
 

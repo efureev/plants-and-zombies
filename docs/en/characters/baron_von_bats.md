@@ -23,7 +23,7 @@ A vampire lord that appears only as a raid boss. It keeps its distance, shoots a
 ## Abilities
 
 - Staff beam: about every 11 s, at targets within 14 blocks, it stops and fires its Baron's Staff — a thin beam that deals 7 damage to every creature along it and stops at blocks.
-- Vampire Zombies: every 13–15 s it summons up to 3 Vampire [Browncoats](browncoat.md) around itself (20 % of them in a Coffin); at most 3 of its own alive, and none while 7 or more Browncoats are within 16 blocks. They join the raid but ignore the flag.
+- Vampire Zombies: once in 25–30 s at most it summons up to 3 Vampire [Browncoats](browncoat.md) around itself (20 % of them in a Coffin); at most 3 of its own alive, and none while 7 or more Browncoats are within 16 blocks. They join the raid but ignore the flag.
 - Teleport: when its target comes within 10 blocks, it teleports 16–24 blocks away from it (at most once per 9.5–14.5 s).
 - Bat swarm: every 30–50 s it turns into 6–7 [Zombats](zombat.md) for up to 10 s. Meanwhile it is invisible and cannot be hurt; its health is split among the bats. The bat that carries it bears its name and passes damage on to it; the bats' bites heal it. It returns when the time is up or all bats are dead, and the remaining bats vanish.
 - Keeps about 7 blocks from its target and always faces it.

@@ -53,7 +53,7 @@ class ScarecrowLordRenderer(context: EntityRendererProvider.Context) :
         if (entity !is ScarecrowLord || state !is ScarecrowLordRenderState) return
         state.still = entity.isHiding || entity.isDouble
         state.dazed = entity.isDazed
-        state.calling = entity.isCalling
+        state.calling = entity.armsUp
         state.hasCrow = !entity.isDouble
         state.crowOut = entity.crowOut(partialTicks)
         if (state.still) state.textureExtra = listOf(ScarecrowLordModel.STILL)

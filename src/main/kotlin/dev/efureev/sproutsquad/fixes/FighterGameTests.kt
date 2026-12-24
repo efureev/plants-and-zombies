@@ -1,5 +1,6 @@
 package dev.efureev.sproutsquad.fixes
 
+import dev.efureev.sproutsquad.registry.SquadEntities
 import joshxviii.plantz.PazConfig
 import joshxviii.plantz.PazDamageTypes
 import joshxviii.plantz.PazEffects
@@ -17,6 +18,7 @@ import joshxviii.plantz.entity.zombie.BrownCoatVariant
 import joshxviii.plantz.entity.zombie.PazZombie
 import joshxviii.plantz.item.SeedPacketItem
 import net.minecraft.core.BlockPos
+import net.minecraft.core.UUIDUtil
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.util.ProblemReporter
@@ -92,10 +94,56 @@ object FighterGameTests {
         val summoner = helper.spawnWithNoFreeWill(PazEntities.DISCO_ZOMBIE, BlockPos(0, 1, 0))
         val living = helper.spawnWithNoFreeWill(PazEntities.BACKUP_DANCER, BlockPos(2, 1, 0))
         val tracked = mutableSetOf(UUID.randomUUID(), UUID.randomUUID(), living.uuid)
-        val goal = SummonMinionsGoal(summoner, PazEntities.BACKUP_DANCER, tracked, { false }, {})
+        val goal = SummonMinionsGoal(summoner, PazEntities.BACKUP_DANCER, { tracked }, { false }, {})
         SummonMinionsGoal::class.java.getDeclaredMethod("updateTrackedMinions", ServerLevel::class.java)
             .apply { isAccessible = true }.invoke(goal, helper.level)
         helper.assertTrue(tracked == setOf(living.uuid), "tracked minions: ${tracked.size}, one is alive")
+        discardMobs(helper)
+        helper.succeed()
+    }
+
+    /** Whoever calls minions keeps a list of them, so that no more than three are around: all that came are on it. */
+    fun summonersKnowTheirMinions(helper: GameTestHelper) {
+        val lists = mapOf(PazEntities.DISCO_ZOMBIE to "tracked_backup", PazEntities.BARON_VON_BATS to "tracked_vampire_browncoats",
+            SquadEntities.SCARECROW_LORD.get() to "sproutsquad:crows")
+        val victim = helper.spawnWithNoFreeWill(EntityTypes.VILLAGER, BlockPos(6, 1, 6))
+        for ((type, list) in lists) {
+            val summoner = helper.spawn(type, BlockPos(3, 1, 3)) as PazZombie
+            summoner.target = victim
+            val goal = summoner.goalSelector.availableGoals.map { it.goal }.filterIsInstance<SummonMinionsGoal>().single()
+            SummonMinionsGoal::class.java.getDeclaredMethod("summonMinions").apply { isAccessible = true }.invoke(goal)
+            val minions = helper.level.getEntitiesOfClass(PazZombie::class.java, helper.bounds.inflate(4.0)) { it !== summoner }
+            val saved = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, helper.level.registryAccess())
+            summoner.saveWithoutId(saved)
+            val known = TagValueInput.create(ProblemReporter.DISCARDING, helper.level.registryAccess(), saved.buildResult())
+                .read(list, UUIDUtil.CODEC_SET).orElse(emptySet())
+            helper.assertTrue(minions.isNotEmpty(), "$type calls nobody")
+            helper.assertTrue(known == minions.map { it.uuid }.toSet(), "$type called ${minions.size}, but knows of ${known.size}")
+            minions.forEach { it.discard() }
+            summoner.discard()
+        }
+        discardMobs(helper)
+        helper.succeed()
+    }
+
+    /** A call that was cut off (the summoner could not move in the middle of it) is not the last one. */
+    fun summoningAfterInterruption(helper: GameTestHelper) {
+        val summoner = helper.spawn(PazEntities.DISCO_ZOMBIE, BlockPos(3, 1, 3))
+        summoner.target = helper.spawnWithNoFreeWill(EntityTypes.VILLAGER, BlockPos(6, 1, 6))
+        val dancers = mutableSetOf<UUID>()
+        var calls = 0
+        var calling = false
+        val goal = SummonMinionsGoal(summoner, PazEntities.BACKUP_DANCER, { dancers }, { calling }, { calls++; calling = true })
+        repeat(70) { if (!calling) goal.tick() }
+        helper.assertTrue(calls == 1, "$calls calls at first")
+        repeat(3) { goal.tick() }
+        calling = false
+        repeat(5) { if (!calling) goal.tick() }
+        helper.assertTrue(calls == 2 && calling, "cut off once, the summoner never calls again")
+        repeat(5) { goal.tick() }
+        helper.assertTrue(dancers.isEmpty(), "the second call is over before it has begun")
+        repeat(10) { goal.tick() }
+        helper.assertTrue(dancers.isNotEmpty(), "the second call brings nobody")
         discardMobs(helper)
         helper.succeed()
     }

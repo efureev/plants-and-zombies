@@ -73,6 +73,8 @@ class ScarecrowLord(type: EntityType<out ScarecrowLord>, level: Level) : PazZomb
         private const val CROW_MOVES_TICKS = 5f
         private const val DAZED_TICKS = 40
         private const val CALL_TICKS = 42
+        /** Goals tick every second tick: 13 to 17 seconds with the goal's own up to 49 more. */
+        private const val CALL_PAUSE = 128
 
         private const val NEAREST_PLACE = 3.0
         private const val FARTHEST_PLACE = 7.0
@@ -127,6 +129,8 @@ class ScarecrowLord(type: EntityType<out ScarecrowLord>, level: Level) : PazZomb
             callTicks = 0
         }
     private var callTicks = 0
+    /** Whether anybody sees him call: not while he plays the plain scarecrow. */
+    val armsUp: Boolean get() = isCalling && !standsStill
 
     /** How many of [HIDES_AT] are behind him. */
     private var timesHidden = 0
@@ -183,21 +187,22 @@ class ScarecrowLord(type: EntityType<out ScarecrowLord>, level: Level) : PazZomb
         isDouble = input.getBooleanOr(TAG_DOUBLE, false)
         lordId = input.read(TAG_LORD, UUIDUtil.CODEC).getOrNull()
         act = if (input.getBooleanOr(TAG_HIDING, false)) Act.HIDES else Act.FIGHTS
-        actTicks = input.getIntOr(TAG_TICKS, 0)
-        timesHidden = input.getIntOr(TAG_HIDDEN, 0)
+        actTicks = input.getIntOr(TAG_TICKS, 0).coerceIn(0, HIDE_TICKS)
+        timesHidden = input.getIntOr(TAG_HIDDEN, 0).coerceIn(0, HIDES_AT.size)
         crows.clear()
         input.read(TAG_CROWS, UUIDUtil.CODEC_SET).ifPresent(crows::addAll)
     }
 
     override fun registerGoals() {
         super.registerGoals()
-        goalSelector.addGoal(1, SummonMinionsGoal(this, SquadEntities.ZOMBIE_CROW.get(), crows,
+        goalSelector.addGoal(1, SummonMinionsGoal(this, SquadEntities.ZOMBIE_CROW.get(), { crows },
             isSummoning = { isCalling },
             beginSummoning = {
                 isCalling = true
                 playSound(SquadSounds.SCARECROW_LORD_CALL.get(), 1.5f, 0.95f + random.nextFloat() * 0.1f)
             },
-            configureMinion = ::letCrowOut))
+            configureMinion = ::letCrowOut,
+            delay = CALL_PAUSE))
     }
 
     /** Out of his sleeves, not out of the ground like other zombies that are called. */

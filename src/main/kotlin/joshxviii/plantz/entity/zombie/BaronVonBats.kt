@@ -158,7 +158,7 @@ class BaronVonBats(type: EntityType<out BaronVonBats>, level: Level) : PazZombie
             SummonMinionsGoal(
                 this,
                 PazEntities.BROWN_COAT,
-                trackedVampireIds,
+                { trackedVampireIds },
                 isSummoning = { summoningTime > 0 },
                 beginSummoning = { summoningTime = 1 },
                 configureMinion = { if (it is BrownCoat) {

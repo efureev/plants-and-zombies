@@ -18,6 +18,7 @@ Changes since Sprout Squad 0.3.0.
 
 ### Fixes
 - Shots no longer fly through a target now and then: about one pea in ten missed a zombie right in front of it, and one in five a zombie walking up.
+- The Disco Zombie and Baron von Bats keep to three minions of their own: they were never counted, and up to seven came. A summoner whose call was cut off calls again.
 
 # Sprout Squad 0.3.0
 Changes since Sprout Squad 0.2.10. Brings over everything new in the original mod, Plants & Zombies, up to 8 December 2026.
