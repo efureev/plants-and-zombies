@@ -110,6 +110,27 @@ object GiftBoxGameTests {
         helper.succeed()
     }
 
+    /**
+     * A gift opened from the offhand puts nothing into the empty main hand, which a held button uses first. With no other slot
+     * free the contents fall at the player's feet.
+     */
+    fun offhandLeavesTheMainHandEmpty(helper: GameTestHelper) {
+        for (full in listOf(false, true)) for (count in listOf(2, 1)) {
+            val player = player(helper)
+            if (full) for (slot in 0 until 36) if (slot != player.inventory.selectedSlot) player.inventory.setItem(slot, ItemStack(Items.STONE_SWORD))
+            player.setItemInHand(InteractionHand.OFF_HAND, gifts(count))
+            player.open(InteractionHand.OFF_HAND)
+            val case = "$count gifts in the offhand, ${if (full) "a full" else "an empty"} inventory"
+            helper.assertTrue(player.mainHandItem.isEmpty, "$case: ${player.mainHandItem} is in the main hand")
+            helper.assertTrue(player.offhandItem.count == count - 1, "$case: ${player.offhandItem} is left in the offhand")
+            val dropped = onTheGround(helper).map { it.item }
+            val out = player.received().filter { !it.`is`(Items.STONE_SWORD) } + dropped
+            helper.assertTrue(out.size >= 2 && dropped.isEmpty() != full, "$case: $out came out, $dropped of it on the ground")
+            onTheGround(helper).forEach { it.discard() }
+        }
+        helper.succeed()
+    }
+
     /** With no room left the contents fall at the player's feet, those of the last gift too. */
     fun fullInventoryLosesNothing(helper: GameTestHelper) {
         for (count in listOf(2, 1)) {

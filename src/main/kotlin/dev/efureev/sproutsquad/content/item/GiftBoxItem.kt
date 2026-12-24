@@ -10,8 +10,10 @@ import net.minecraft.resources.ResourceKey
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.sounds.SoundSource
 import net.minecraft.stats.Stats
+import net.minecraft.util.Prediction
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.InteractionResult
+import net.minecraft.world.entity.player.Inventory
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
@@ -38,7 +40,9 @@ class GiftBoxItem(properties: Properties) : Item(properties) {
             // The contents go first, into the inventory or, when it is full, to the feet; the gift goes last and keeps them out of
             // its slot. In the hand a button held a moment longer would use them at once, and the game empties the slot of a
             // used-up item after `use` with whatever is in it (ServerPlayerGameMode.useItem).
+            val mainHandWasEmpty = player.mainHandItem.isEmpty
             contents.forEach(player::handleExtraItemsCreatedOnUse)
+            if (mainHandWasEmpty) clearMainHand(player)
             player.getItemInHand(hand).consume(1, player)
 
             level.playSound(null, player.x, player.y, player.z, SquadSounds.GIFT_BOX_OPEN.get(), SoundSource.PLAYERS, 0.8f, 0.9f + level.random.nextFloat() * 0.2f)
@@ -47,6 +51,16 @@ class GiftBoxItem(properties: Properties) : Item(properties) {
         }
         player.awardStat(Stats.ITEM_USED.get(this))
         return InteractionResult.SUCCESS
+    }
+
+    /** A gift opened from the offhand: the first free slot may be the empty main hand, and the button held is for that hand first. */
+    private fun clearMainHand(player: Player) {
+        val stack = player.mainHandItem
+        if (stack.isEmpty) return
+        val inventory = player.inventory
+        val free = (0 until Inventory.INVENTORY_SIZE).firstOrNull { it != inventory.selectedSlot && inventory.getItem(it).isEmpty }
+        player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY)
+        if (free != null) inventory.setItem(free, stack) else player.drop(stack, false, Prediction.PREDICTED)
     }
 
     @Deprecated("Deprecated in Java")
