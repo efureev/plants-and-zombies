@@ -195,6 +195,8 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
     /** Client only: tickCount + partial tick of the last roll update (PlantRenderer). */
     var lastRollTime: Float = 0f
     private var nutrientSupply = NUTRIENT_SUPPLY_MAX
+    /** Sprout Squad: ticks left in the light of a Firefly Buddy: a day plant does not fall asleep in it (SleepGoal). */
+    var fireflyLight = 0
     private var loadedFromSave = false
 
     val isGrowingSeeds: Boolean
@@ -632,7 +634,9 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
 
             if (tickCount % 20 == 0) updatePlantPower(level, hasNearbyPlantzFlag(level))
 
-            if (cooldown > 0 && !isAsleep) cooldown--
+            // Sprout Squad: at half speed when only the light of a Firefly Buddy keeps it awake
+            if (cooldown > 0 && !isAsleep && !(tickCount % 2 == 0 && worksByFireflies())) cooldown--
+            if (fireflyLight > 0) fireflyLight--
             if (cooldown == 0) cooldownFinished()
             if (!onValidGround() || isOverlappingWithOther()) {
                 if (--nutrientSupply <= 0) {
@@ -915,6 +919,8 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
     fun sunIsVisible() : Boolean {
         return level().isBrightOutside && level().getBrightness(LightLayer.SKY, BlockPos.containing(x, eyeY, z)) >= 7
     }
+    /** Sprout Squad: kept awake by a Firefly Buddy alone: no sun and no coffee. */
+    fun worksByFireflies(): Boolean = fireflyLight > 0 && coffeeBuff <= 0 && !sunIsVisible()
     fun exposedToRain(): Boolean = level().isRainingAt(blockPosition().above())
     open fun canLookAround(): Boolean = !rolling
     open fun canWalk(): Boolean = false

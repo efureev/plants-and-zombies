@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    "SES"
+  ],
+  "key": {
+    "S": "sproutsquad:sun",
+    "E": [
+      "minecraft:closed_eyeblossom",
+      "minecraft:open_eyeblossom"
+    ]
+  },
+  "result": {
+    "count": 1,
+    "id": "sproutsquad:seed_packet",
+    "components": {
+      "minecraft:entity_data": {
+        "id": "sproutsquad:eyeblossom_watcher"
+      }
+    }
+  }
+}

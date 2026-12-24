@@ -305,6 +305,7 @@ Found while launching the port; they are present in the Fabric version too. Fixe
 | A path to the target was searched for every tick by the zombies that keep their distance or follow a target, a full search each time when it could not be reached | Every 4–10 ticks (`NavigateToTargetGoal`) |
 | On Hard a boss could call copies of itself as reinforcements and got vanilla's leader bonus to its health | Neither (`MachineReinforcements`, `ZombieMixin`) |
 | The Balloon Zombie's look was replaced by the biome's; the Pirate Captain's ghost no longer went through walls after a reload; a Grave Digger summoned by a command left at once; the Gargantuar's Imp could start inside a wall | Fixed in `BrownCoat`, `PirateCaptainGhost`, `GraveDigger`, `Gargantuar` |
+| A Disco Zombie and Baron Von Bats are meant to have at most three minions of their own, but none was ever counted: the goal got the list before it was made. A call that was cut off was the last one | The list is asked for each time; the call starts anew (`SummonMinionsGoal`) |
 | A Door Shield made from an enchanted or named shield lost its enchantments and name; its recipe could not be sent to a client | Both kept; one shared recipe instance (`DoorShieldRecipe`) |
 | The Lime Mailbox recipe gave another color; the Gardening Glove harvested things that are not crops; the Watering Can put out lava in protected areas | Fixed (`lime_mailbox.json`, `GardeningGloveItem`, `WateringCanItem`) |
 | A worn plant was both saved with its player and dropped as a seed packet when the player left the game: endless seeds | Only saved (`PlantHeadAttachment.onWearerRemoved`) |
@@ -321,3 +322,4 @@ Found while launching the port; they are present in the Fabric version too. Fixe
 | Browncoats of a raid or called by another zombie were never babies | One in twenty, as everywhere (`PazZombieGroupData.babies`) |
 | An Imp saved without its barrel by an older version got it back | The old field is read too (`Imp`) |
 | Newspapers were made of any letter, and an item attached to it was lost | Of a blank letter only (`newspaper.json`) |
+| A shot flew through a target whose box had come over it between two ticks: about one pea in ten through a standing zombie, one in five through one walking up | A target the shot is already inside counts as hit, once (`PazProjectile.alreadyInside`) |

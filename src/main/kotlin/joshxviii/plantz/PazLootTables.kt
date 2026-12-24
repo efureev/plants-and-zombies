@@ -33,6 +33,7 @@ object PazLootTables {
     @JvmField val MAIL_REWARD_ARMY = registerLootTable("raid/mail_reward_army")
     @JvmField val MAIL_REWARD_LEAGUE = registerLootTable("raid/mail_reward_league")
     @JvmField val MAIL_REWARD_ZOMBOSS = registerLootTable("raid/mail_reward_zomboss")
+    @JvmField val MAIL_REWARD_GHOST_NIGHT = registerLootTable("raid/mail_reward_ghost_night") // Sprout Squad
 
     private fun registerLootTable(
         name: String

@@ -65,6 +65,8 @@ neoForge {
 		gameTestServer {
 			type = 'gameTestServer'
 			systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+			// ./gradlew runGameTestServer -Ptests='sproutsquad:ghost_*': only these tests
+			if (project.hasProperty('tests')) programArguments.addAll('--tests', project.property('tests'))
 		}
 		configureEach {
 			systemProperty 'forge.logging.markers', 'REGISTRIES'

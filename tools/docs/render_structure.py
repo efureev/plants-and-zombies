@@ -5,13 +5,15 @@ faces hidden by a neighbouring full opaque block left out, drawn like render_ite
 block models. Jigsaw and structure blocks are not drawn; blocks without a JSON model are
 drawn as simple boxes (EXTRA_MODELS: water, chests, decorated pots, bells). A structure that the world generation sinks into the ground (a negative start_height
 projected to the surface, like the Mausoleum's crypt) is drawn from the ground up; --whole draws
-all of it.
+all of it. The rooms of an underground structure (CUT_OPEN) are drawn without their ceiling and the two walls
+in front.
 
 Usage (needs Pillow and numpy), from the repository root:
     python3 tools/docs/render_structure.py graveyard/mausoleum [--out docs/images/structures/graveyard_mausoleum.png]
                                            [--yaw 35] [--pitch 30] [--size 512]
 """
 import argparse
+import fnmatch
 import json
 import math
 import os
@@ -26,6 +28,8 @@ from pictures import read_nbt  # noqa: E402,F401
 DATA = "src/main/resources/data/sproutsquad/structure"
 SKIP = {"air", "cave_air", "void_air", "jigsaw", "structure_block", "structure_void", "barrier", "light"}
 DIRECTIONS = {"north": (0, 0, -1), "south": (0, 0, 1), "west": (-1, 0, 0), "east": (1, 0, 0), "up": (0, 1, 0), "down": (0, -1, 0)}
+# underground rooms -> how many layers of the ceiling and of the walls in front to take off; the last match counts
+CUT_OPEN = {"graveyard_crypt/*": (1, 1), "graveyard_crypt/grave_hall": (3, 1), "graveyard_crypt/chapel": (1, 2)}
 TINT = {"value": 0x7CBD6B}  # grass and leaves: a plains-like green
 
 
@@ -146,18 +150,33 @@ def ground_level(structure):
                 pools.add("sproutsquad:" + rel)
     for f in os.listdir(os.path.join(root, "structure")):
         config = json.load(open(os.path.join(root, "structure", f)))
+        for entrance in config.get("entrances", []):  # sproutsquad:buried_jigsaw: the depth of each entrance's floor
+            if entrance["pool"] in pools:
+                return entrance["depth"]
         height = config.get("start_height", {}).get("absolute", 0)
         if config.get("start_pool") in pools and config.get("project_start_to_heightmap") and height < 0:
             return -height - 1  # the layer at start_height -1 replaces the top ground block: it is the visible floor
     return 0
 
 
-def structure_faces(path, from_y=0):
+def cut_open(grid, size, ceiling, wall):
+    """A room as seen from the front right: no ceiling, the walls on that side one block high, joins as plain floor."""
+    w, h, d = size
+    out = {}
+    for (x, y, z), (block, props) in grid.items():
+        if y < h - ceiling and not (y > 1 and (x >= w - wall or z >= d - wall)):
+            out[(x, y, z)] = ("minecraft:polished_deepslate", {"axis": "y"}) if block == "minecraft:jigsaw" else (block, props)
+    return out
+
+
+def structure_faces(path, from_y=0, cut=None):
     data = read_nbt(path)
     palette = [state_of(entry) for entry in (data.get("palette") or data["palettes"][0])]
     grid = {}
     for block in data["blocks"]:
         grid[tuple(block["pos"])] = palette[block["state"]]
+    if cut:
+        grid = cut_open(grid, data["size"], *cut)
     faces = []
     for pos, (block, props) in grid.items():
         if block.split(":")[1] in SKIP or pos[1] < from_y:
@@ -194,10 +213,12 @@ def render(structure, out, yaw=35.0, pitch=30.0, size=512, whole=False):
     path = os.path.join(DATA, structure + ".nbt")
     if not os.path.exists(path):
         sys.exit(f"no structure {path}")
-    faces = structure_faces(path, 0 if whole else ground_level(structure))
+    ground = ground_level(structure)
+    cut = None if whole or ground else next((c for pattern, c in reversed(CUT_OPEN.items()) if fnmatch.fnmatchcase(structure, pattern)), None)
+    faces = structure_faces(path, 0 if whole else ground, cut)
     if not faces:
         sys.exit(f"nothing to draw in {path}")
-    R.draw(faces, out, size, R.yaw_pitch(yaw, pitch), shadow=False)
+    R.draw(faces, out, size, R.yaw_pitch(yaw, max(pitch, 45) if cut else pitch), shadow=False)
 
 
 def main():

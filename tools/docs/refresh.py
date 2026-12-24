@@ -9,6 +9,7 @@ Usage (needs Pillow and numpy), from the repository root:
     python3 tools/docs/refresh.py --check     # render nothing; fail if a picture is missing
 """
 import argparse
+import fnmatch
 import os
 import sys
 
@@ -49,7 +50,8 @@ def report(need):
     shown = {key for key in need}
     items = sorted(i for i in P.item_names("en") if ("items", i) not in shown and not i.startswith("potion_"))
     looks = sorted(f"{cid}_{look}" for cid in P.cards("en") for look in P.looks(cid) if ("characters", f"{cid}_{look}") not in shown)
-    structures = sorted(p.id for p in P.structures("en") if ("structures", p.id) not in shown)
+    structures = sorted(p.id for p in P.structures("en") if ("structures", p.id) not in shown
+                        and not any(fnmatch.fnmatchcase(p.base, plain) for plain in P.PLAIN_PIECES))
     entities = sorted(k.split(".")[-1] for k in P.lang("en") if k.count(".") == 2 and k.startswith("entity.sproutsquad.")
                       and k.split(".")[-1] not in P.cards("en"))
     for title, names in (("items without a picture in the docs", items),

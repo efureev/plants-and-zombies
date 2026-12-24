@@ -1,6 +1,7 @@
 package joshxviii.plantz.raid
 
 import com.mojang.serialization.Codec
+import dev.efureev.sproutsquad.registry.SquadEntities
 import joshxviii.plantz.PazEntities
 import joshxviii.plantz.entity.zombie.*
 import joshxviii.plantz.pazResource
@@ -106,6 +107,15 @@ enum class BossType(
         maxWave = 99,
         weightFn = { _, wave -> if (wave == WaveType.ZOMBOSS) 1f else 0f },
         bossSpawns = { raid, wave -> listOf() }
+    ),
+    // Sprout Squad: our own boss. New ones go to the end: saves and packets know them by their number
+    SCARECROW_LORD(
+        minWave = 6,
+        maxWave = 14,
+        weightFn = { _, wave -> if (wave == WaveType.DEFAULT || wave == WaveType.ZOMBOWEEN || wave == WaveType.GHOST_NIGHT) 2f else 0f },
+        bossSpawns = { raid, wave ->
+            List(Mth.floor(raid.currentWaveNumber() / 6.0).coerceAtLeast(1)) { BossEntry(SquadEntities.SCARECROW_LORD.get()) }
+        }
     );
 
     override fun getSerializedName(): String = name.lowercase()

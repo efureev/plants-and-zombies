@@ -3,6 +3,22 @@ Changes since Sprout Squad 0.3.0.
 
 ### Additions
 - Gift Box: use it to open it and get a treat and a present, such as sun, snowballs, fireworks, balloons, a garden gnome or seeds. Every second Christmas Zombie drops one, and the Winter Wonderland treasure may hold some all year round.
+- Eyeblossom Watcher, a new plant: it sleeps by day, and at night zombies in its sight glow orange through walls and take 20% more damage. Crafted from an eyeblossom and 5 sun; grows wild in pale gardens and graveyards.
+- Firefly Buddy, a new plant: it gives light and keeps Sunflowers, Double Sunflowers and Potlings within 4 blocks awake at night, when they make sun at half speed. Crafted from a firefly bush and 4 sun; grows wild by water in swamps and graveyards.
+- Bedsheet Ghost, a new zombie of the Graveyard at night: it walks through plants, and the first hit goes right through it. An Eyeblossom Watcher spoils both tricks.
+- Lantern Keeper, a new zombie of the Graveyard at night and of raids from wave 4: zombies around his lantern are faster. Four hits knock it out of his hand, and he is lost in the dark. He may drop the Keeper's Lantern, which burns green.
+- Night of the Bedsheets, a new special raid wave (waves 3–12): a crowd of Bedsheet Ghosts with Lantern Keepers to light their way. Its letter holds seeds of the night plants, lanterns, wool or a bed.
+- Crypt, a new dungeon under the Graveyard: a winding stair, a hall of graves, a trial of ghosts that gives a key, and a vault that rewards every player. A Cartographer or a Wandering Trader may sell a map to it.
+- Scarecrow Lord, a new boss of raids (waves 6–14) and, very rarely, of the Graveyard at night: he calls Zombie Crows out of his sleeves, and three times he hides among straw doubles of himself. Hit the real one: only he has a crow in his hat.
+- Straw Hat: Zombie Crows, Zombats and Phantoms leave its wearer alone. From the Scarecrow Lord or the vault of a Crypt.
+- Grave Bricks: plain, cracked, mossy and chiseled with a sleeping face.
+
+### Changes
+- A Potling woken by coffee makes sun at night too, like a Sunflower.
+
+### Fixes
+- Shots no longer fly through a target now and then: about one pea in ten missed a zombie right in front of it, and one in five a zombie walking up.
+- The Disco Zombie and Baron von Bats keep to three minions of their own: they were never counted, and up to seven came. A summoner whose call was cut off calls again.
 
 # Sprout Squad 0.3.0
 Changes since Sprout Squad 0.2.10. Brings over everything new in the original mod, Plants & Zombies, up to 8 December 2026.

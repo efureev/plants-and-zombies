@@ -960,4 +960,39 @@ object OriginalBugsGameTests {
         }
         helper.succeed()
     }
+
+    /**
+     * A shot hits whomever it reaches. It used to look only for boxes it flew into from outside: a target whose box
+     * came over the shot between two ticks, because it walked up to it or because the margin around boxes grew, was
+     * flown through (about one pea in twenty at a standing zombie, more at one coming closer).
+     */
+    fun shotsHitWhomeverTheyReach(helper: GameTestHelper) {
+        val level = helper.level
+        val origin = net.minecraft.world.phys.Vec3.atBottomCenterOf(helper.absolutePos(BlockPos(0, 2, 1)))
+        val zombie = helper.spawnWithNoFreeWill(PazEntities.BROWN_COAT, BlockPos(20, 1, 1))
+        zombie.isNoGravity = true
+        val shooter = PazEntities.PEA_SHOOTER.create(level, EntitySpawnReason.COMMAND)!!
+        fun misses(step: Double): List<Double> = (0 until 220).map { 1.0 + it * 0.05 }.filter { distance ->
+            zombie.setPos(origin.add(distance, -1.0, 0.0))
+            zombie.health = zombie.maxHealth
+            zombie.damageCooldownTime = 0
+            val pea = joshxviii.plantz.entity.projectile.Pea(level, shooter)
+            pea.setPos(origin)
+            pea.isNoGravity = true
+            pea.setDeltaMovement(0.9, 0.0, 0.0)
+            repeat(30) {
+                if (pea.isRemoved) return@repeat
+                pea.tickCount++
+                pea.tick()
+                zombie.setPos(zombie.position().add(-step, 0.0, 0.0))
+            }
+            pea.discard()
+            zombie.health == zombie.maxHealth
+        }
+        val standing = misses(0.0)
+        val walking = misses(0.12)
+        helper.killAllEntities()
+        helper.assertTrue(standing.isEmpty() && walking.isEmpty(), "of 220 peas ${standing.size} flew through a standing zombie and ${walking.size} through one walking up")
+        helper.succeed()
+    }
 }

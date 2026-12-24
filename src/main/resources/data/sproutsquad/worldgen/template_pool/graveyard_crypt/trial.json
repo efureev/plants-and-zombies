@@ -1,0 +1,14 @@
+{
+  "fallback": "sproutsquad:graveyard_crypt/cap",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "sproutsquad:graveyard_crypt/trial",
+        "processors": "sproutsquad:graveyard_crypt_aging",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

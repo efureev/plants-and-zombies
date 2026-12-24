@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "sproutsquad:grave_bricks",
+  "result": {
+    "id": "sproutsquad:chiseled_grave_bricks"
+  }
+}

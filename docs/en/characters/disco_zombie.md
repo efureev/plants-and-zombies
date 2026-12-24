@@ -22,7 +22,7 @@ A dancing zombie that calls a troupe of [Backup Dancers](backup_dancer.md) out o
 
 ## Abilities
 
-- Summoning: when it has a living target, it stops, dances for about 2 s and raises up to 3 [Backup Dancers](backup_dancer.md) in a ring 2 blocks around itself. It repeats this every 13–15 s.
+- Summoning: when it has a living target, it stops, dances for about 2 s and raises up to 3 [Backup Dancers](backup_dancer.md) in a ring 2 blocks around itself. It repeats this after 25–30 s at the soonest, later in a fight at close range.
 - It keeps at most 3 of its own dancers alive and does not summon while 7 or more dancers are within 16 blocks.
 - Its dancers ignore the raid flag and do not join the raid; if the Disco Zombie is hypnotized, its new dancers are hypnotized too.
 - Melee hits of 6 damage; breaks doors.

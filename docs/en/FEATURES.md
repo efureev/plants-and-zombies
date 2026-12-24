@@ -45,7 +45,7 @@ Sun is the plant currency.
 |  | Raid rewards | Bottles of Sun in many reward tables |
 
 - Sun lies on the ground for about 37 seconds. Within 8 blocks it flies to the nearest player who has room for it, to a damaged plant (healing it) or to a placed Solar Battery.
-- Other uses: works like bone meal on crops; burns briefly as furnace fuel; a Farmer (level 1) pays 1 emerald for 32 sun; heals and tames plants; goes into recipes (Plant Pot, Bottle of Sun, Plantz Flag, Potling, Needle Spruce, Poppy Rattle, Double Sunflower, Corn Cannon, Torchwood).
+- Other uses: works like bone meal on crops; burns briefly as furnace fuel; a Farmer (level 1) pays 1 emerald for 32 sun; heals and tames plants; goes into recipes (Plant Pot, Bottle of Sun, Plantz Flag, Potling, Needle Spruce, Poppy Rattle, Double Sunflower, Corn Cannon, Torchwood, Eyeblossom Watcher, Firefly Buddy).
 - **Bottle of Sun**: 8 sun around a glass bottle. It can also be fired from a dispenser.
 - **Solar Battery**: 4 Brainz Alloy, a Reinforced Brainz Alloy block, a Daylight Detector and 2 glass. It stores up to 512 sun. In the inventory, drop sun onto it to charge it, or right-click it with an empty cursor to take out up to a stack. Picked-up sun goes into the battery first, and planting, taming and feeding use its charge. Sneak and right-click to place it on any face of a block: a placed battery pulls in sun within 8 blocks, glows brighter the fuller it is, gives a comparator signal, accepts sun by right-click, feeds an attached dispenser and powers the [Time Machine](#time-machine).
 - The client option "Sun Info HUD" shows your total sun and the cost of the held seed packet.
@@ -92,6 +92,8 @@ Costs are defaults (server option `sunCosts`). Plant names link to their cards.
 | <img src="../images/characters/doomshroom.png" alt="" width="112"> | [Doom-shroom](characters/doomshroom.md) | 14 | Huge explosion | Basalt Deltas; bastion chests |
 | <img src="../images/characters/seashroom.png" alt="" width="112"> | [Sea-shroom](characters/seashroom.md) | 0 | Water plant: water spores | Rivers, deep oceans; fishing; Pirate Captain Ghost drop (3%) |
 | <img src="../images/characters/coffeebean.png" alt="" width="112"> | [Coffee Bean](characters/coffeebean.md) | 2 | Wakes up a sleeping plant | Jungles |
+| <img src="../images/characters/eyeblossom_watcher.png" alt="" width="112"> | [Eyeblossom Watcher](characters/eyeblossom_watcher.md) | 5 | At night, zombies in its sight within 12 blocks glow through walls and take 20% more damage; sleeps by day | Crafting: eyeblossom, 5 sun; pale gardens, graveyards; Bedsheet Ghost drops (4%), Night of the Bedsheets rewards |
+| <img src="../images/characters/firefly_buddy.png" alt="" width="112"> | [Firefly Buddy](characters/firefly_buddy.md) | 4 | Gives light; day plants within 4 blocks stay awake at night and make sun at half speed | Crafting: firefly bush, 4 sun; by water in swamps and graveyards; Lantern Keeper drops (4%), Night of the Bedsheets rewards |
 | <img src="../images/characters/grave_buster.png" alt="" width="112"> | [Grave Buster](characters/grave_buster.md) | 3 | Planted on a gravestone, eats it and leaves grave loot; zombies do not target it | Graveyard, Pale Garden; Grave Digger (10%) and Zombat (3%) drops; raid rewards; mausoleum chests |
 | <img src="../images/characters/pumpkin.png" alt="" width="112"> | [Pumpkin](characters/pumpkin.md) | 6 | Armor for another plant | Carving pumpkins (5.5%); Zomboween rewards |
 
@@ -115,8 +117,8 @@ A plant has a tier, from I to V. Every tier above the first adds to what the pla
 
 ### Sleep, mushrooms and coffee
 
-- Sunflowers, Double Sunflowers and Potlings sleep at night, that is, whenever the sun is not visible.
-- Mushrooms (Puff-, Scaredy-, Fume-, Sun-, Hypno-, Ice-, Doom- and Sea-shroom) sleep while the sun is visible: by day under the open sky. At night, in caves or under a roof they are awake.
+- Sunflowers, Double Sunflowers and Potlings sleep at night, that is, whenever the sun is not visible. Next to a Firefly Buddy they stay awake and make sun at half speed.
+- Mushrooms (Puff-, Scaredy-, Fume-, Sun-, Hypno-, Ice-, Doom- and Sea-shroom) and the Eyeblossom Watcher sleep while the sun is visible: by day under the open sky. At night, in caves or under a roof they are awake.
 - A sleeping plant does not attack and does not make sun.
 - A Coffee Bean planted nearby wakes the closest sleeping plant and is used up. You can also use a Coffee Bean seed packet directly on a sleeping plant (2 sun). A plant woken this way stays awake for 40 minutes.
 - A plant that is growing seeds also sleeps, and coffee does not wake it.
@@ -218,6 +220,9 @@ Zombies spawn in the dark like vanilla monsters, never on Peaceful. In the Grave
 | <img src="../images/characters/electric_slide.png" alt="" width="112"> | [Electric Slide](characters/electric_slide.md) | Common biomes above sea level, only in a thunderstorm | Roller skater with electric attacks |
 | <img src="../images/characters/zombie_yeti.png" alt="" width="112"> | [Zombie Yeti](characters/zombie_yeti.md) | Snowy and cold biomes, icy peaks | Throws powder snow (Chilled) |
 | <img src="../images/characters/zombat.png" alt="" width="112"> | [Zombat](characters/zombat.md) | Graveyard, even by day | Flies, heals itself when it hurts a mob |
+| <img src="../images/characters/bedsheet_ghost.png" alt="" width="112"> | [Bedsheet Ghost](characters/bedsheet_ghost.md) | Graveyard, at night (Sprout Squad) | Walks through plants; the first hit goes through it, unless an Eyeblossom Watcher sees it |
+| <img src="../images/characters/lantern_keeper.png" alt="" width="112"> | [Lantern Keeper](characters/lantern_keeper.md) | Graveyard, at night (Sprout Squad) | Zombies around his lantern are faster; the fourth hit knocks it out, and he is lost |
+| <img src="../images/characters/scarecrow_lord.png" alt="" width="112"> | [Scarecrow Lord](characters/scarecrow_lord.md) | Graveyard, at night, very rarely (Sprout Squad) | Boss: calls crows, and hides among straw doubles of himself |
 | <img src="../images/characters/zombie_goat.png" alt="" width="112"> | [Zombie Goat](characters/zombie_goat.md) | Snowy slopes, peaks, groves, windswept hills, at night | 40% of them carry an Imp rider (Sprout Squad) |
 | <img src="../images/characters/engineer_zombie.png" alt="" width="112"> | [Engineer Zombie](characters/engineer_zombie.md) | [Robo Junkyard](STRUCTURES.md#robo-junkyard), at night (Sprout Squad) | Avoids players and plants and builds hostile machines |
 | <img src="../images/characters/soldier_zombie.png" alt="" width="112"> | [Soldier Zombie](characters/soldier_zombie.md) | [Robo Junkyard](STRUCTURES.md#robo-junkyard), at night (Sprout Squad) | Fires a Dye Blaster |
@@ -232,6 +237,7 @@ Only in raids (or from spawn eggs):
 | <img src="../images/characters/super_brainz.png" alt="" width="112"> | [Super Brainz](characters/super_brainz.md) | Energy beams and punches |
 | <img src="../images/characters/gargantuar.png" alt="" width="112"> | [Gargantuar](characters/gargantuar.md) | Huge, smashes and throws Imps |
 | <img src="../images/characters/baron_von_bats.png" alt="" width="112"> | [Baron Von Bats](characters/baron_von_bats.md) | Boss: summons Zombats, transforms |
+| <img src="../images/characters/zombie_crow.png" alt="" width="112"> | [Zombie Crow](characters/zombie_crow.md) | Called by the Scarecrow Lord, three at a time (Sprout Squad) |
 
 ### Variants
 
@@ -316,7 +322,7 @@ After the credits ("The Zombies are coming back stronger...") waves are about 20
 - Zombies come out of the ground about 88 blocks from the flag and walk to it.
 - A wave lasts 2.5 minutes, a boss wave 3.75 minutes, the final wave 5 minutes. Kill all zombies and the next wave comes after 5 seconds; if the time of an ordinary wave runs out, the next one starts anyway.
 - On the final wave, or while a boss is alive, running out of time destroys the flag and loses the raid. The last 10 seconds are counted down; 30 seconds before the end, zombies far from the flag teleport close to it, and the music speeds up.
-- A default wave grows with its number: Browncoats and Newspaper Zombies from the start, Digger Zombies from wave 4, Imps from wave 5, All Stars and Disco Zombies from wave 6, Engineers from wave 8, Soldiers from wave 11 (after the credits), and Super Brainz from wave 16 or Robo-Zombies from wave 17. From wave 5 a Grave Digger joins with a 17.5% chance; from wave 3 some zombies fly in on balloons.
+- A default wave grows with its number: Browncoats and Newspaper Zombies from the start, Digger Zombies and a Lantern Keeper from wave 4, Imps from wave 5, All Stars and Disco Zombies from wave 6, Engineers from wave 8, Soldiers from wave 11 (after the credits), and Super Brainz from wave 16 or Robo-Zombies from wave 17. From wave 5 a Grave Digger joins with a 17.5% chance; from wave 3 some zombies fly in on balloons.
 
 ### Special waves
 
@@ -326,6 +332,7 @@ After the credits ("The Zombies are coming back stronger...") waves are about 20
 | Half-Time Showdown (`halftime_showdown`) | 2–6 | All Stars, Imps in football helmets, Browncoats on balloons |
 | Disco of the Undead (`disco_party`) | 4–15 | Disco Zombies, Disco Ball Imps, party hats, balloons; Electric Slide from wave 8 |
 | Zomboween (`zomboween`) | 4–11 | Halloween season only: Vampire Zombies, pumpkin heads, Zombats, Grave Diggers, then Toxic Super Brainz or Pirate Captain Ghosts |
+| Night of the Bedsheets (`ghost_night`, Sprout Squad) | 3–12 | Bedsheet Ghosts, whom plants do not stop, Browncoats and Lantern Keepers; Zombats from wave 5 |
 | Winter Wonderland (`winter_wonderland`) | 5–9 | Snowcoats in frost-walking boots, Yeti Imps, Zombie Yetis |
 | Pirate Invasion (`pirate_invasion`) | 9–15 | Buccaneers with swords, Pirate Imps, Pirate Captains |
 | Robo Army (`robo_army`) | 10–16 | After the credits: Zombie Drones, Engineers, Soldiers, Robo-Zombies (some ridden by Soldiers) |
@@ -344,6 +351,7 @@ After the credits ("The Zombies are coming back stronger...") waves are about 20
 | <img src="../images/characters/electric_slide_boogaloo.png" alt="" width="112"> | Electric Boogaloo (`electric_boogaloo`) | 6–18 | default, Disco | |
 | <img src="../images/characters/gargantuar.png" alt="" width="112"> | Gargantuar (`gargantuar`) | 9–20 | default, Pirate Invasion (as the Pirate Gargantuar) | |
 | <img src="../images/characters/robo_zombie_general.png" alt="" width="112"> | Robo-General (`robo_general`) | 10–20 | default, Robo Army | |
+| <img src="../images/characters/scarecrow_lord.png" alt="" width="112"> | Scarecrow Lord (`scarecrow_lord`, Sprout Squad) | 6–14 | default, Zomboween, Night of the Bedsheets | hides among doubles; from wave 12 two; may drop a Straw Hat (8%) |
 
 The Giga-Football Zombie, Electric Boogaloo and Robo-General are enlarged versions with much more health and damage.
 
@@ -362,6 +370,7 @@ The Giga-Football Zombie, Electric Boogaloo and Robo-General are enlarged versio
 | Half-Time Showdown | Football Helmet, Explode-o-nut seeds, enchanted books | 1–3 |
 | Disco of the Undead | Party Hat, balloons, cake, Hypno-shroom seeds, Roller Skates; fireworks, a jukebox, the music disc | 3–10, and as many again |
 | Zomboween | Pumpkin and Grave Buster seeds, rarely Baron's Staff; jack o'lanterns, candles, pumpkin pie | 5–10 |
+| Night of the Bedsheets | Eyeblossom Watcher or Firefly Buddy seeds or Keeper's Lanterns; white wool, a white bed, candles, phantom membranes, glow berries, sometimes Grave Buster seeds | 2–6 |
 | Winter Wonderland | Snow Pea, Ice-shroom and Winter Melon seeds, enchanted books; Gift Boxes, powder snow, blue ice, Frost Walker books | 2–5 |
 | Pirate Invasion | Gold blocks, emeralds, TNT, enchanted books, Cherry Bomb seeds | 3–8 |
 | Robo Army | Brainz Alloy, Dye Blaster, a Solar Battery, Fire Peashooter seeds, enchanted books; Brainzium and blueprints of all four machines | 10–16 |
@@ -424,6 +433,7 @@ Potions are brewed from an Awkward Potion; gunpowder turns them into splash poti
 | <img src="../images/effects/electrified.png" alt="" width="112"> | Electrified | Electric damage jumps to a nearby mob of the same side; standing in water hurts | Lightning Reed, Electric Peashooter, Electro Turret, Electric Slide, Super Brainz, lightning, potion |
 | <img src="../images/effects/toxic.png" alt="" width="112"> | Toxic | Damage over time, stronger at full health | Fume-shroom, Puff- and Scaredy-shroom spores, Imps |
 | <img src="../images/effects/chilled.png" alt="" width="112"> | Chilled | Slower, slightly weaker, frost at the screen edge | Snow Pea, Winter Melon, Zombie Yeti, Yeti Imp |
+| <img src="../images/effects/spotted.png" alt="" width="112"> | Spotted | Takes 20% more damage from every hit; glows orange, also through walls | Eyeblossom Watcher |
 | <img src="../images/effects/frozen.png" alt="" width="112"> | Frozen | Frozen in place | Ice-shroom |
 | <img src="../images/effects/tangled.png" alt="" width="112"> | Tangled | Cannot move or attack | Tangle Kelp |
 | <img src="../images/effects/painted.png" alt="" width="112"> | Painted (16 colors) | Paint covers your screen; water washes it off | Dye Blaster, Soldier Zombie |
@@ -448,6 +458,7 @@ Potions are brewed from an Awkward Potion; gunpowder turns them into splash poti
 | <img src="../images/items/bucket.png" alt="" width="112"> | Bucket | Vanilla bucket | Can be worn: 15 armor against hits from above |
 | <img src="../images/items/football_helmet.png" alt="" width="112"> | Football Helmet | All Star (2%), Half-Time rewards | While sprinting: faster, knocks back mobs in front of you |
 | <img src="../images/items/party_hat.png" alt="" width="112"> | Party Hat | Backup Dancer (8%), Disco rewards | Decorative hat, 1 armor |
+| <img src="../images/items/straw_hat.png" alt="" width="112"> | Straw Hat (Sprout Squad) | [Scarecrow Lord](characters/scarecrow_lord.md) (8%), the vault of a [Crypt](#structures) (8%) | 1 armor; Zombie Crows, Zombats and Phantoms leave you alone until you hurt them; repaired with wheat |
 | <img src="../images/items/plant_pot_helmet.png" alt="" width="112"> | Plant Pot Helmet | Late raid rewards, Farmer at level 4 | Carry a plant on your head ([see above](#plants-on-your-head)) |
 | <img src="../images/items/coffin.png" alt="" width="112"> | Coffin | 3 wooden trapdoors + 3 wooden slabs | Worn on the chest, blocks direct attacks from every side |
 | <img src="../images/items/door_shield.png" alt="" width="112"> | Door Shield | Any door + a shield | A shield that looks like the door |
@@ -492,12 +503,15 @@ The Almanac has no recipe yet; it is in the creative tab.
 
 ### Decorations and other blocks
 
-<!-- pictures: blue_garden_gnome green_garden_gnome red_garden_gnome yellow_garden_gnome golden_garden_gnome lawn_flamingo brainz_alloy_block smooth_brainz_alloy_block treaded_brainz_alloy_block reinforced_brainz_alloy_block brainz_alloy_stairs brainz_alloy_slab brainz_alloy_fence brainz_alloy_door brainz_alloy_trapdoor music_disc_grassy_groove -->
-<p><img src="../images/items/blue_garden_gnome.png" alt="Blue Garden Gnome" title="Blue Garden Gnome" width="112"> <img src="../images/items/green_garden_gnome.png" alt="Green Garden Gnome" title="Green Garden Gnome" width="112"> <img src="../images/items/red_garden_gnome.png" alt="Red Garden Gnome" title="Red Garden Gnome" width="112"> <img src="../images/items/yellow_garden_gnome.png" alt="Yellow Garden Gnome" title="Yellow Garden Gnome" width="112"> <img src="../images/items/golden_garden_gnome.png" alt="Golden Garden Gnome" title="Golden Garden Gnome" width="112"> <img src="../images/items/lawn_flamingo.png" alt="Lawn Flamingo" title="Lawn Flamingo" width="112"> <img src="../images/items/brainz_alloy_block.png" alt="Block of Brainz Alloy" title="Block of Brainz Alloy" width="112"> <img src="../images/items/smooth_brainz_alloy_block.png" alt="Smooth Brainz Alloy" title="Smooth Brainz Alloy" width="112"> <img src="../images/items/treaded_brainz_alloy_block.png" alt="Treaded Brainz Alloy" title="Treaded Brainz Alloy" width="112"> <img src="../images/items/reinforced_brainz_alloy_block.png" alt="Reinforced Brainz Alloy" title="Reinforced Brainz Alloy" width="112"> <img src="../images/items/brainz_alloy_stairs.png" alt="Brainz Alloy Stairs" title="Brainz Alloy Stairs" width="112"> <img src="../images/items/brainz_alloy_slab.png" alt="Brainz Alloy Slab" title="Brainz Alloy Slab" width="112"> <img src="../images/items/brainz_alloy_fence.png" alt="Brainz Alloy Fence" title="Brainz Alloy Fence" width="112"> <img src="../images/items/brainz_alloy_door.png" alt="Brainz Alloy Door" title="Brainz Alloy Door" width="112"> <img src="../images/items/brainz_alloy_trapdoor.png" alt="Brainz Alloy Trapdoor" title="Brainz Alloy Trapdoor" width="112"> <img src="../images/items/music_disc_grassy_groove.png" alt="Music Disc" title="Music Disc" width="112"></p>
+<!-- pictures: blue_garden_gnome green_garden_gnome red_garden_gnome yellow_garden_gnome golden_garden_gnome lawn_flamingo keepers_lantern crypt_key grave_bricks cracked_grave_bricks mossy_grave_bricks chiseled_grave_bricks brainz_alloy_block smooth_brainz_alloy_block treaded_brainz_alloy_block reinforced_brainz_alloy_block brainz_alloy_stairs brainz_alloy_slab brainz_alloy_fence brainz_alloy_door brainz_alloy_trapdoor music_disc_grassy_groove -->
+<p><img src="../images/items/blue_garden_gnome.png" alt="Blue Garden Gnome" title="Blue Garden Gnome" width="112"> <img src="../images/items/green_garden_gnome.png" alt="Green Garden Gnome" title="Green Garden Gnome" width="112"> <img src="../images/items/red_garden_gnome.png" alt="Red Garden Gnome" title="Red Garden Gnome" width="112"> <img src="../images/items/yellow_garden_gnome.png" alt="Yellow Garden Gnome" title="Yellow Garden Gnome" width="112"> <img src="../images/items/golden_garden_gnome.png" alt="Golden Garden Gnome" title="Golden Garden Gnome" width="112"> <img src="../images/items/lawn_flamingo.png" alt="Lawn Flamingo" title="Lawn Flamingo" width="112"> <img src="../images/items/keepers_lantern.png" alt="Keeper's Lantern" title="Keeper's Lantern" width="112"> <img src="../images/items/crypt_key.png" alt="Crypt Key" title="Crypt Key" width="112"> <img src="../images/items/grave_bricks.png" alt="Grave Bricks" title="Grave Bricks" width="112"> <img src="../images/items/cracked_grave_bricks.png" alt="Cracked Grave Bricks" title="Cracked Grave Bricks" width="112"> <img src="../images/items/mossy_grave_bricks.png" alt="Mossy Grave Bricks" title="Mossy Grave Bricks" width="112"> <img src="../images/items/chiseled_grave_bricks.png" alt="Chiseled Grave Bricks" title="Chiseled Grave Bricks" width="112"> <img src="../images/items/brainz_alloy_block.png" alt="Block of Brainz Alloy" title="Block of Brainz Alloy" width="112"> <img src="../images/items/smooth_brainz_alloy_block.png" alt="Smooth Brainz Alloy" title="Smooth Brainz Alloy" width="112"> <img src="../images/items/treaded_brainz_alloy_block.png" alt="Treaded Brainz Alloy" title="Treaded Brainz Alloy" width="112"> <img src="../images/items/reinforced_brainz_alloy_block.png" alt="Reinforced Brainz Alloy" title="Reinforced Brainz Alloy" width="112"> <img src="../images/items/brainz_alloy_stairs.png" alt="Brainz Alloy Stairs" title="Brainz Alloy Stairs" width="112"> <img src="../images/items/brainz_alloy_slab.png" alt="Brainz Alloy Slab" title="Brainz Alloy Slab" width="112"> <img src="../images/items/brainz_alloy_fence.png" alt="Brainz Alloy Fence" title="Brainz Alloy Fence" width="112"> <img src="../images/items/brainz_alloy_door.png" alt="Brainz Alloy Door" title="Brainz Alloy Door" width="112"> <img src="../images/items/brainz_alloy_trapdoor.png" alt="Brainz Alloy Trapdoor" title="Brainz Alloy Trapdoor" width="112"> <img src="../images/items/music_disc_grassy_groove.png" alt="Music Disc" title="Music Disc" width="112"></p>
 
 - **Garden Gnome statues** (blue, green, red, yellow and the rare golden one): from boss bonuses and the Marigold; right-click to change the pose.
 - **Lawn Flamingo**: decoration from boss bonuses.
+- **Keeper's Lantern** (Sprout Squad): a lantern with a green flame, as bright as a vanilla one; dropped by the [Lantern Keeper](characters/lantern_keeper.md) (8%), also in Night of the Bedsheets rewards.
 - **Gravestone**: see [Gravestones](#gravestones).
+- **Crypt Key** (Sprout Squad): opens the vault of a [Crypt](#structures); given by its trial.
+- **Grave bricks** (Sprout Squad): the lilac-grey bricks of the Crypt. Four from two tuff bricks and two deepslate bricks laid crosswise; cracked in a furnace, mossy with a vine, moss or pale moss, chiseled with a sleeping face in the stonecutter.
 - **Brainz Alloy blocks**: block, stairs, slab, smooth (smelting or stonecutter), treaded, reinforced (very blast resistant), fence, door, trapdoor.
 - **Music disc** "Grassy Groove" by joshxviii: dropped by a Disco Zombie killed by a Backup Dancer, also in Disco rewards.
 - The mod has its own advancements: from "Get some sun!" to winning the hardest raid and defeating 30 bosses.
@@ -548,6 +562,11 @@ All structures, the planned ones with sketches, and how a structure is made: [ST
 <!-- pictures 200: structure:robo_junkyard_yard -->
 <p><img src="../images/structures/robo_junkyard_yard.png" alt="Robo Junkyard" title="Robo Junkyard" width="200"></p>
 
+- **Crypt** (Graveyard; added by Sprout Squad): a dungeon under a stone pavilion with a winding stair. Corridors lit by candles lead through a hall of graves, each with its epitaph, to a trial of Bedsheet Ghosts and Zombats. Beat it, and every player gets a Crypt Key for the vault in the last room; each player opens it once and gets their own loot: seeds of Eyeblossom Watcher, Firefly Buddy or Grave Buster, grave bricks, gold, emeralds or diamonds, sometimes a Brainz Flag, a coffin or a Straw Hat. Side corridors end in chapels and ossuaries, and chests hold candles, bones, sun and other small things. A Cartographer (level 3) or a Wandering Trader sells a map to the nearest one. Three advancements: "Mind the Steps", "Bone to Pick" and "Open Sesame!".
+
+<!-- pictures 200: structure:graveyard_crypt_entrance structure:graveyard_crypt_grave_hall structure:graveyard_crypt_trial -->
+<p><img src="../images/structures/graveyard_crypt_entrance.png" alt="Crypt: the entrance" title="Crypt: the entrance" width="200"> <img src="../images/structures/graveyard_crypt_grave_hall.png" alt="Crypt: the hall of graves" title="Crypt: the hall of graves" width="200"> <img src="../images/structures/graveyard_crypt_trial.png" alt="Crypt: the trial hall" title="Crypt: the trial hall" width="200"></p>
+
 ### Loot in vanilla chests, fishing and trades
 
 | Where | What |
@@ -558,10 +577,10 @@ All structures, the planned ones with sketches, and how a structure is made: [ST
 | Carving a pumpkin | Pumpkin seeds (5.5%) |
 | Farmer, level 1 | Buys 32 sun for an emerald |
 | Cartographer, level 1 | Garden Shack Map (6 emeralds and a compass) |
-| Cartographer, level 3 | Robo Junkyard Map (12 emeralds and a compass) |
+| Cartographer, level 3 | Robo Junkyard Map or Crypt Map (12 emeralds and a compass) |
 | Farmer, level 2 | Watering Can (emeralds + sun), Potato Mine seeds |
 | Farmer, level 3 | Gardening Glove (emeralds + sun), Cherry Bomb seeds |
-| Wandering Trader | Brainz Flag for 12 emeralds (rare) |
+| Wandering Trader | Brainz Flag for 12 emeralds (rare), Crypt Map for 16 emeralds |
 
 Zombie drops (seed packets, Brainz Alloy, equipment) need a kill by a player or by a plant.
 

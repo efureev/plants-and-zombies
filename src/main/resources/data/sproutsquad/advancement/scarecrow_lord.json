@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "id": "sproutsquad:straw_hat"
+    },
+    "title": {
+      "translate": "advancements.sproutsquad.scarecrow_lord"
+    },
+    "description": {
+      "translate": "advancements.sproutsquad.scarecrow_lord.description"
+    },
+    "frame": "goal"
+  },
+  "parent": "sproutsquad:biggest_three",
+  "criteria": {
+    "scarecrow_lord": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "sproutsquad:scarecrow_lord"
+          }
+        }
+      }
+    }
+  },
+  "sends_telemetry_event": false
+}

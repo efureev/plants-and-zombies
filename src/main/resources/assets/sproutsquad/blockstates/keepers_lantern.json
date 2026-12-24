@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "sproutsquad:block/keepers_lantern"
+    },
+    "hanging=true": {
+      "model": "sproutsquad:block/keepers_lantern_hanging"
+    }
+  }
+}

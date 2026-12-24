@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "T": "minecraft:tuff_bricks",
+    "D": "minecraft:deepslate_bricks"
+  },
+  "pattern": [
+    "TD",
+    "DT"
+  ],
+  "result": {
+    "count": 4,
+    "id": "sproutsquad:grave_bricks"
+  }
+}

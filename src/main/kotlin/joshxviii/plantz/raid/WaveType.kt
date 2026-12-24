@@ -1,6 +1,7 @@
 package joshxviii.plantz.raid
 
 import com.mojang.serialization.Codec
+import dev.efureev.sproutsquad.registry.SquadEntities
 import io.netty.buffer.ByteBuf
 import joshxviii.plantz.PazComponents
 import joshxviii.plantz.PazEntities
@@ -73,6 +74,11 @@ enum class WaveType(
                 WaveSpawnEntry(
                     PazEntities.DIGGER_ZOMBIE,
                     if (wave > 3) scaled(0.7f + (wave - 3) * 0.4f, omen, credits) else 0
+                ),
+                // Sprout Squad
+                WaveSpawnEntry(
+                    SquadEntities.LANTERN_KEEPER.get(),
+                    if (wave > 3) scaled(0.6f + (wave - 4) * 0.08f, omen, credits, max = 2) else 0
                 ),
                 WaveSpawnEntry(
                     PazEntities.IMP,
@@ -398,6 +404,43 @@ enum class WaveType(
         weightFn = { raid, credits -> 0f },
         spawnFn = { raid, credits -> listOf() },
         lootTableFn = { PazLootTables.MAIL_REWARD_ZOMBOSS },
+    ),
+    /** Sprout Squad: Night of the Bedsheets. Own waves stay at the end, so that the original's keep their numbers. */
+    GHOST_NIGHT(
+        minWave = 3,
+        maxWave = 12,
+        creditsRequired = false,
+        weightFn = { raid, credits ->
+            0.11f + (raid.zombieRaidOmenLevel * 0.04f)
+        },
+        spawnFn = { raid, credits ->
+            val wave = raid.currentWaveNumber()
+            val omen = raid.zombieRaidOmenLevel
+
+            listOf(
+                WaveSpawnEntry(
+                    PazEntities.BROWN_COAT,
+                    scaled(3f + wave * 0.6f, omen, credits, min = 3), {
+                        configureDefaultBalloonChance(it, raid)
+                    }),
+                WaveSpawnEntry(
+                    SquadEntities.BEDSHEET_GHOST.get(),
+                    scaled(2.8f + wave * 0.75f, omen, credits, min = 3, max = 14)
+                ),
+                WaveSpawnEntry(
+                    SquadEntities.LANTERN_KEEPER.get(),
+                    scaled(0.5f + (wave - 3) * 0.12f, omen, credits, min = 1, max = 3)
+                ),
+                WaveSpawnEntry(
+                    PazEntities.ZOMBAT,
+                    if (wave > 4) scaled(0.5f + (wave - 4) * 0.35f, omen, credits, max = 5) else 0
+                ),
+                graveDiggerEntry(raid),
+            )
+        },
+        brains = 2..6,
+        lootTableFn = { PazLootTables.MAIL_REWARD_GHOST_NIGHT },
+        color = 0xbfc8dc,
     );
 
 

@@ -28,6 +28,7 @@ The basic economy plant: it does not fight, but regularly drops sun that pays fo
 
 - A wild Sunflower is tamed by feeding it sun: about 36% chance per sun.
 - A [Coffee Bean](coffeebean.md) wakes it up. A Sunflower can make sun in the dark, so an awake one keeps producing through the night.
+- Next to a [Firefly Buddy](firefly_buddy.md) it does not fall asleep, but in the dark it makes sun at half speed.
 - Named `vampire` with a name tag, it gets a different look.
 - A [Potling](potling.md) can be crafted, but makes sun more slowly (about every 60 s).
 - Its seeds grown on farmland turn into a [Double Sunflower](double_sunflower.md) 10% of the time; two of its seed packets and 7 sun also craft one.

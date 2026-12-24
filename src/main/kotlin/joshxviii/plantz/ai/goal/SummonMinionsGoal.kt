@@ -23,12 +23,15 @@ import kotlin.math.sin
 class SummonMinionsGoal(
     private val summoner: PazZombie,
     private val minionType: EntityType<out PazZombie>,
-    private val trackedMinionIds: MutableSet<UUID>?,
+    // Sprout Squad: asked for each time. Mobs register their goals in the constructor of Mob, when their own fields are still
+    // null: the goal kept that null, and nobody was ever on the list
+    private val trackedMinions: () -> MutableSet<UUID>,
     private val isSummoning: () -> Boolean,
     private val beginSummoning: () -> Unit,
     private val configureMinion: (PazZombie) -> Unit = {},
     private val canSummon: () -> Boolean = { true },
-    private val shouldAddToRaidHealth: Boolean = true
+    private val shouldAddToRaidHealth: Boolean = true,
+    private val delay: Int = SUMMON_DELAY_TIME // Sprout Squad: in goal ticks, every second game tick
 ) : Goal() {
     companion object {
         const val DEFAULT_AMOUNT = 3
@@ -46,11 +49,15 @@ class SummonMinionsGoal(
 
         val level = summoner.level() as? ServerLevel ?: return false
         updateTrackedMinions(level)
-        return (trackedMinionIds?.size ?: 0) < MAX_TRACKED_MINIONS && countNearbyMinions(level) < MAX_NEARBY_MINIONS
+        return trackedMinions().size < MAX_TRACKED_MINIONS && countNearbyMinions(level) < MAX_NEARBY_MINIONS
     }
 
     override fun tick() {
-        if (--summonTime == 0 && !isSummoning()) beginSummoning()
+        // Sprout Squad: also after a call that was cut off; the time had passed zero, and there was no other call
+        if (--summonTime <= 0 && !isSummoning()) {
+            summonTime = 0
+            beginSummoning()
+        }
         if (isSummoning() && summonTime < -8) {
             summonMinions()
         }
@@ -58,7 +65,7 @@ class SummonMinionsGoal(
 
     private fun updateTrackedMinions(level: ServerLevel) {
         // Sprout Squad: a minion already removed from the level counts as gone too; it stayed on the list for good
-        trackedMinionIds?.removeIf { uuid -> level.getEntity(uuid)?.isAlive != true }
+        trackedMinions().removeIf { uuid -> level.getEntity(uuid)?.isAlive != true }
     }
 
     private fun countNearbyMinions(level: ServerLevel): Int =
@@ -79,13 +86,13 @@ class SummonMinionsGoal(
     }
 
     private fun summonMinions() {
-        summonTime = SUMMON_DELAY_TIME + summoner.random.nextInt(50)
+        summonTime = delay + summoner.random.nextInt(50)
         val target = summoner.target ?: return
         val level = summoner.level() as? ServerLevel ?: return
         updateTrackedMinions(level)
 
         val nearbyCount = countNearbyMinions(level)
-        val remainingTracked = MAX_TRACKED_MINIONS - (trackedMinionIds?.size ?: 0)
+        val remainingTracked = MAX_TRACKED_MINIONS - trackedMinions().size
         val remainingNearby = MAX_NEARBY_MINIONS - nearbyCount
         val amount = min(getSummonAmount(level), min(remainingTracked, remainingNearby))
         if (amount <= 0) return
@@ -148,7 +155,7 @@ class SummonMinionsGoal(
         configureMinion(minion)
 
         if (!level.addFreshEntity(minion)) return
-        trackedMinionIds?.add(minion.uuid)
+        trackedMinions().add(minion.uuid)
         level.gameEvent(GameEvent.ENTITY_PLACE, Vec3(x, pos.y + topOffset, z), GameEvent.Context.of(summoner))
     }
 }

@@ -2,6 +2,7 @@ package dev.efureev.sproutsquad.structures
 
 import com.google.gson.JsonElement
 import com.mojang.serialization.JsonOps
+import dev.efureev.sproutsquad.fixes.finishLight
 import dev.efureev.sproutsquad.machines.PlayerMachines
 import joshxviii.plantz.PazBlocks
 import joshxviii.plantz.PazEntities
@@ -212,7 +213,7 @@ object StructuresGameTests {
      * [tradeLevel] sells the map to it (`cartographer/<name>_map`) and finding it is the advancement
      * `find_<name>`.
      */
-    private fun registrationProblems(helper: GameTestHelper, name: String, biome: ResourceKey<Biome>, tradeLevel: Int): List<String> {
+    internal fun registrationProblems(helper: GameTestHelper, name: String, biome: ResourceKey<Biome>, tradeLevel: Int): List<String> {
         val level = helper.level
         val problems = mutableListOf<String>()
         val registries = level.registryAccess()
@@ -312,6 +313,7 @@ object StructuresGameTests {
             }
             // light is computed after the blocks are placed
             .thenWaitUntil {
+                helper.finishLight()
                 helper.assertTrue(level.getBrightness(LightLayer.BLOCK, floor) > 0, "the workshop is not lit yet")
                 helper.assertTrue(level.getBrightness(LightLayer.SKY, cell) == 0 && level.getBrightness(LightLayer.BLOCK, cell) == 0, "the cell is not dark yet")
             }

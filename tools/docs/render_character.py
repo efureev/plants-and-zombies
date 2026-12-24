@@ -215,8 +215,9 @@ def apply_pose(part, pose):
 
 
 def zombie_arms(part, pose):
-    """Vanilla ZombieModel holds the arms out in front (AnimationUtils.animateZombieArms), not an animation."""
-    if part.name in ("right_arm", "left_arm") and "ROTATION" not in pose.get(part.name, {}):
+    """Vanilla ZombieModel holds the arms out in front (AnimationUtils.animateZombieArms), not an animation.
+    Arms that the model itself holds out to the sides (the Scarecrow Lord's) stay so."""
+    if part.name in ("right_arm", "left_arm") and "ROTATION" not in pose.get(part.name, {}) and abs(part.rotation[2]) < 1:
         part.rotation = part.rotation + np.array([-1.45, 0.08 if part.name == "right_arm" else -0.08, 0.0])
     for c in part.children:
         zombie_arms(c, pose)

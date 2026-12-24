@@ -46,6 +46,16 @@ For a first go, a variant is easier — a new texture for an existing mob: done 
 8. **In game.** `./gradlew runClient`: plant it, watch the animations by day and at night, compare it with its neighbors in the gallery.
 9. **Card.** `docs/en/characters/<id>.md` (and the Russian one): status, stats, pictures and the index: run `python3 tools/docs/refresh.py` (needs Pillow and numpy). It renders whatever the docs ask for that has no picture yet (the character from its model and texture, its looks named in a looks table as `Name (`look`)`, items, effects and structures named in tables or listed in a `<!-- pictures: … -->` line), puts the pictures into the cards and FEATURES, rebuilds `characters/README.md` and lists what of the mod still has no picture. `--force` renders everything again, `--check` only reports missing pictures.
 
+## Adding a zombie
+
+The same steps with these differences (copy the Bedsheet Ghost, the simplest one):
+
+1. **Class** in `content/zombie/<Name>.kt`, a subclass of the original's `PazZombie`: it brings the mod's equipment, hypnosis, coming out of the ground and raids. The class initializer of `PazZombie` reads the original's objects, so neither the class nor its companion may be touched while the mod is being constructed: `SquadEntities` takes the attributes as a lambda and keeps the biome tags itself.
+2. **Registration**: one line `zombie("<id>", ::<Name>, attributes = { … }, wild = WildSpawn(biomes("zombie/has_<id>"), weight = …))`. By default a zombie comes out only while it is night.
+3. **Model and renderer**: a subclass of `PazZombieModel` and a renderer in `client/SquadZombieRenderers.kt`; a second look is a texture suffix (`_torn`, `_lost`), a glowing part an `_emissive` texture.
+4. **Data**: a spawn egg in `SquadItems` (item, model, 16×16 texture, name), the loot table `loot_table/entities/<id>.json` (drops only for a kill by a player or a plant), the biome tag `tags/worldgen/biome/zombie/has_<id>.json`, the line in `tags/entity_type/zombie_raider.json`, and `raid/WaveType.kt` if it comes with raids.
+5. **Check**: the `sproutsquad:squad_zombies` test names what is missing.
+
 ## Character checklist
 
 1. The card `docs/en/characters/<id>.md` is filled in and agreed with the author of the idea.
@@ -105,6 +115,5 @@ For a first go, a variant is easier — a new texture for an existing mob: done 
 
 ## Not done yet
 
-- Zombie template (`zombie(...)` in `SquadEntities`) — will come with our first own zombie (F3).
-- Our own sounds (`SquadSounds`, `sounds.json`) — together with the first voice recordings.
+- Our own recordings: the sound events in `SquadSounds` and `sounds.json` play sounds of the game and of the original for now.
 - A Blockbench project template with Potling's ready-made UV layout.

@@ -16,7 +16,7 @@ Eats gravestones: planted on one, it chews it up, drops the grave's treasure and
 | Attack | none |
 | At night | stays awake |
 | Limit | none (most plants: 30 within 32 blocks) |
-| How to get | raid rewards in the Mailbox ("Zomboween!" waves; regular waves from the 9th reward on); Graveyard mausoleum chests; dropped by the [Grave Digger](grave_digger.md) (10%) and the [Zombat](zombat.md) (3%) when killed by a player or a plant; grows wild in the Graveyard, Pale Garden, Dark Forest and Deep Dark (groups of 1–3); a wild one is tamed with sun (~55% per sun) |
+| How to get | raid rewards in the Mailbox ("Zomboween!" waves; regular waves from the 9th reward on); Graveyard mausoleum chests; the vault and the chests of a [Crypt](../STRUCTURES.md#crypt); dropped by the [Grave Digger](grave_digger.md) (10%) and the [Zombat](zombat.md) (3%) when killed by a player or a plant; grows wild in the Graveyard, Pale Garden, Dark Forest and Deep Dark (groups of 1–3); a wild one is tamed with sun (~55% per sun) |
 
 ## Abilities
 

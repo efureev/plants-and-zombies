@@ -28,6 +28,7 @@ A Sunflower with two stems and a flower on each: a tall one at the back with the
 ## Interactions
 
 - A [Coffee Bean](coffeebean.md) wakes it up, and an awake one keeps making sun through the night, like a Sunflower.
+- Next to a [Firefly Buddy](firefly_buddy.md) it does not fall asleep, but in the dark it makes sun at half speed.
 - The seed packet recipe in a crafting table:
 
   | | | |

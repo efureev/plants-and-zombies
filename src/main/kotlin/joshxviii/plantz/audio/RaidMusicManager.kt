@@ -151,7 +151,7 @@ object RaidMusicManager {
 
         //Boss music
         if (raidEvent.bossIsAlive()) return when (bossType) {
-            BossType.BARON_VON_BATS -> RaidMusicLayer.ZOMBOWEEN
+            BossType.BARON_VON_BATS, BossType.SCARECROW_LORD -> RaidMusicLayer.ZOMBOWEEN // Sprout Squad: ours too
             else -> RaidMusicLayer.HIGH
         }
 
@@ -169,7 +169,7 @@ object RaidMusicManager {
             WaveType.HALFTIME_SHOWDOWN -> RaidMusicLayer.HALFTIME
             WaveType.WINTER_WONDERLAND -> RaidMusicLayer.WINTER
             WaveType.DISCO_PARTY -> RaidMusicLayer.DISCO
-            WaveType.ZOMBOWEEN -> RaidMusicLayer.ZOMBOWEEN
+            WaveType.ZOMBOWEEN, WaveType.GHOST_NIGHT -> RaidMusicLayer.ZOMBOWEEN // Sprout Squad: the ghost night too
             WaveType.PIRATE_INVASION -> RaidMusicLayer.PIRATE
             WaveType.ROBO_ARMY -> RaidMusicLayer.ARMY
             WaveType.LEAGUE_OF_AWESOME -> RaidMusicLayer.LEAGUE

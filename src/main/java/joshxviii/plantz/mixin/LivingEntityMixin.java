@@ -4,6 +4,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.serialization.Codec;
+import dev.efureev.sproutsquad.content.item.StrawHat;
 import joshxviii.plantz.*;
 import joshxviii.plantz.effect.PaintedMobEffect;
 import joshxviii.plantz.entity.plant.Plant;
@@ -261,6 +262,7 @@ abstract public class LivingEntityMixin implements PlantHeadAttachment, GardenHe
         if (this.hasEffect(PazEffects.HYPNOTIZE) && (target instanceof Plant || target instanceof Player || target.hasEffect(PazEffects.HYPNOTIZE))) {
             cir.setReturnValue(false);
         }
+        if (StrawHat.scares((LivingEntity) (Object) this, target)) cir.setReturnValue(false); // Sprout Squad
     }
 
     @Inject(method = "onEffectUpdated", at = @At("TAIL"))

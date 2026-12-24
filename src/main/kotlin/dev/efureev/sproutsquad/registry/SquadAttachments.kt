@@ -9,7 +9,7 @@ import net.neoforged.neoforge.registries.DeferredHolder
 import net.neoforged.neoforge.registries.DeferredRegister
 import net.neoforged.neoforge.registries.NeoForgeRegistries
 
-/** Sprout Squad's own data attachments (saved with the entity). */
+/** Sprout Squad's own data attachments (saved with the entity unless said otherwise). */
 object SquadAttachments {
     val ATTACHMENT_TYPES: DeferredRegister<AttachmentType<*>> = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, PazMain.MODID)
 
@@ -27,6 +27,11 @@ object SquadAttachments {
      */
     val MARIGOLD_COLOR: DeferredHolder<AttachmentType<*>, AttachmentType<Int>> = ATTACHMENT_TYPES.register("marigold_color") { ->
         AttachmentType.builder { -> -1 }.serialize(Codec.INT.fieldOf("value")) { it >= 0 }.sync(ByteBufCodecs.VAR_INT).build()
+    }
+
+    /** Whether the Spotted effect is on a mob (`SpottedEffect`), for clients to see. Not saved: it follows the effect. */
+    val SPOTTED: DeferredHolder<AttachmentType<*>, AttachmentType<Boolean>> = ATTACHMENT_TYPES.register("spotted") { ->
+        AttachmentType.builder { -> false }.sync(ByteBufCodecs.BOOL).build()
     }
 
     fun register(modBus: IEventBus) = ATTACHMENT_TYPES.register(modBus)

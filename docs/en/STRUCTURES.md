@@ -8,7 +8,7 @@ What you can find in the world of Sprout Squad, which structures are planned and
 
 ## In the mod now
 
-The Mausoleum and the fences come from the original mod and appear only in the Graveyard biome; the Garden Shack and the Robo Junkyard are the fork's own. What is inside them is also described in [FEATURES](FEATURES.md#structures).
+The Mausoleum and the fences come from the original mod and appear only in the Graveyard biome; the Garden Shack, the Robo Junkyard and the Crypt are the fork's own. What is inside them is also described in [FEATURES](FEATURES.md#structures).
 
 <!-- pictures 240: structure:graveyard_mausoleum -->
 <p><img src="../images/structures/graveyard_mausoleum.png" alt="Mausoleum" title="Mausoleum" width="240"></p>
@@ -50,6 +50,23 @@ A yard where Engineer Zombies build their machines: piles of scrap, a broken law
 - **Inside:** the workshop chest always has one blueprint (Zombie Turret, Electro Turret or Zombie Drone; the Lawn Mower in one chest of ten), 4–10 Brainz Alloy, iron and copper ingots and redstone, and Brainzium in one chest of twenty. Three barrels of scrap hold iron nuggets, raw copper, copper ingots, iron chains and sometimes 1–3 Brainz Alloy.
 - **Finding it:** a Cartographer at level 3 may sell a Robo Junkyard Map (12 emeralds and a compass); the first visit gives the advancement "Spare Parts".
 
+### Crypt
+
+`sproutsquad:graveyard_crypt`
+
+<!-- pictures 240: structure:graveyard_crypt_entrance structure:graveyard_crypt_grave_hall structure:graveyard_crypt_trial structure:graveyard_crypt_vault_room structure:graveyard_crypt_chapel structure:graveyard_crypt_ossuary -->
+<p><img src="../images/structures/graveyard_crypt_entrance.png" alt="Crypt: the entrance" title="Crypt: the entrance" width="240"> <img src="../images/structures/graveyard_crypt_grave_hall.png" alt="Crypt: the hall of graves" title="Crypt: the hall of graves" width="240"> <img src="../images/structures/graveyard_crypt_trial.png" alt="Crypt: the trial hall" title="Crypt: the trial hall" width="240"> <img src="../images/structures/graveyard_crypt_vault_room.png" alt="Crypt: the vault room" title="Crypt: the vault room" width="240"> <img src="../images/structures/graveyard_crypt_chapel.png" alt="Crypt: the chapel" title="Crypt: the chapel" width="240"> <img src="../images/structures/graveyard_crypt_ossuary.png" alt="Crypt: the ossuary" title="Crypt: the ossuary" width="240"></p>
+
+A dungeon under the Graveyard: corridors lit by candles, a hall of graves, a trial and a vault at the end. The Mausoleum stays a small tomb on the surface; the Crypt is big, and only its pavilion shows above the ground. The pictures show the rooms cut open.
+
+- **Where:** the Graveyard, never right next to a Mausoleum. It lies as deep as the ground needs: 14, 26 or 38 blocks down a winding stair, so no room sticks out of a hillside, and the pavilion stands on dry, even ground. Where that is not possible, there is no Crypt.
+- **Rooms:** the way to the end is always the same: the stair, a corridor, the hall of graves, a corridor, the trial hall, the vault room. The corridors run straight, turn or fork, and at the end of every side corridor there is a chapel with stained glass and a coffin, or an ossuary with shelves of bones and pots. No two are quite alike.
+- **Inhabitants:** six [Gravestones](FEATURES.md#gravestones) in the hall raise zombies, each under a sign with an epitaph. A Lantern Keeper has the watch in the corridor before the trial, every chapel has its Bedsheet Ghost and every ossuary two Zombats; more of them and Browncoats come now and then, by day too.
+- **Highlight:** the trial. Come into the hall, and the trial spawner releases six Bedsheet Ghosts and Zombats, three at a time (for every further player two more, one more at a time). Beat them all, and it gives every player a **Crypt Key**. The spawner is ready again after half an hour, like in a vanilla trial chamber.
+- **Rewards:** the key opens the vault, once for each player, and everybody gets their own loot: 1–2 seed packets (Eyeblossom Watcher, Firefly Buddy or Grave Buster), 8–16 grave bricks, gold, emeralds or diamonds, sometimes a Brainz Flag (30%) or a coffin (20%), rarely a Straw Hat (8%) or Brainzium (3%). The chests in the corridors, the vault room and the side rooms hold small things: candles, bones, sun, cones, string, pale moss, brains, sometimes an Ominous Bottle, a Potion of Hypnosis, Grave Buster seeds or a golden apple.
+- **Not deadly:** no traps and no pits. The candles are few, so bring a light; as everywhere in the Graveyard, it does not keep the zombies away, but plants of the night do.
+- **Finding it:** a Cartographer at level 3 may sell a Crypt Map (12 emeralds and a compass), a Wandering Trader now and then has one for 16 emeralds. Three advancements: "Mind the Steps" for finding a Crypt, "Bone to Pick" for the key, "Open Sesame!" for the vault.
+
 ## Planned structures
 
 > **Concept, not a finished structure.** The pictures are sketches built from real game blocks (see [how they are made](#pictures)). Sizes, rooms, inhabitants and loot will change as the structures are built. Mobs and items marked *(planned)* do not exist yet; on the sketches, similar existing characters stand in for them. Underground structures are shown cut open.
@@ -58,7 +75,6 @@ A yard where Engineer Zombies build their machines: piles of scrap, a broken law
 
 | Structure | Where | Highlight | Main rewards |
 |---|---|---|---|
-| [Crypt](#crypt) | Graveyard, underground | A trial that gives the Crypt Key, and a vault | The disc "The Great Pumpkin", Brainz Flag, crypt blocks, seeds |
 | [Dig Site](#dig-site) | Jurassic Period | A Rex skeleton in the ground, suspicious gravel for the brush | Amber, seeds of the era |
 | [Pharaoh's Tomb](#pharaohs-tomb) | Ancient Egypt | The Sphinx's riddle: turn three frames as the hieroglyphs show | Stone Lid shield, gold, hieroglyph tiles |
 | [Watchtower](#watchtower) | Dark Ages | "Siege": Tin-Can Knights rise in the courtyard | Old coins, armour, seeds of the era |
@@ -75,20 +91,6 @@ A yard where Engineer Zombies build their machines: piles of scrap, a broken law
 - **Data, not code.** A structure is templates (`.nbt`), world-generation JSON, processors, loot tables, and trial spawner and vault configs. Code is needed only for new key items and a few events.
 - **Built from rooms.** Every room is its own template with jigsaw blocks at the joins, so the game puts the rooms together a little differently each time.
 - **Inhabited by the mod's mobs.** Spawns inside the structure's bounds (`spawn_overrides`), Gravestones (each keeps at most two of its zombies alive) and trial spawners configured in JSON.
-
-### Crypt
-
-`sproutsquad:graveyard_crypt` (planned id)
-
-<p align="center"><img src="../images/sketches/structures/graveyard_crypt.png" alt="Crypt, cut open" width="480"></p>
-
-A dungeon under the Graveyard: candle-lit corridors, a hall of gravestones, a trial and a vault at the end. The original Mausoleum stays a small structure on the surface; the Crypt is big and underground.
-
-- **Where:** the Graveyard; only a stone pavilion with stairs going down shows on the surface.
-- **Rooms:** entrance, corridors (straight, corner, fork), ossuary (bone blocks, shelves with decorated pots), chapel (stained glass, a coffin on a plinth), gravestone hall, trial hall, vault room. Tuff and deepslate bricks, crypt blocks *(planned)*, cobwebs, candles, pale moss.
-- **Inhabitants:** the mod's Gravestones in the hall raise Browncoats, Imps and Zombats; the trial spawner releases Bedsheet Ghosts *(planned)* and Zombats; Lantern Keepers *(planned)* walk the corridors.
-- **Highlight:** beat the trial, get the Crypt Key *(planned)*, open the vault: every player gets their own reward.
-- **Rewards:** in the vault, the disc "The Great Pumpkin" *(planned)*, a Brainz Flag, seeds of Eyeblossom Watcher, Firefly Buddy *(both planned)* or Grave Buster, a coffin, crypt blocks, rarely Brainzium. Corridor chests: candles, bones, cones, Ominous Bottles, a Potion of Hypnosis, sun.
 
 ### Dig Site
 
@@ -176,10 +178,10 @@ A pirate brig washed up on a beach. In the original the Pirate Captain appears o
 5. **Save.** Structure block in Save mode, name `sproutsquad:<id>/<piece>`; turn on "include entities" if there are armour stands, item frames or mobs.
 6. **Into the mod.** Copy `run/saves/<world>/generated/sproutsquad/structure/<id>/*.nbt` to `src/main/resources/data/sproutsquad/structure/<id>/`.
 7. **World generation.** The JSON files below.
-8. **Check.** `/place structure sproutsquad:<id>`, `/locate structure sproutsquad:<id>`, a look at 5–10 of them; `./gradlew runServer`. A GameTest that loads every template and checks its loot tables, vault keys and trial spawner configs is planned.
+8. **Check.** `/place structure sproutsquad:<id>`, `/locate structure sproutsquad:<id>`, a look at 5–10 of them; `./gradlew runServer`. GameTests for a structure of rooms are in `CryptGameTests`: hundreds of layouts without holes and dead ends, the stair walked by a zombie, the trial, the key, the vault, and crypts put on the hills of the real overworld.
 9. **Docs.** A paragraph here and in [FEATURES](FEATURES.md#structures) (both languages), a `<!-- pictures: structure:<id>_<piece> -->` line and the name in `STRUCTURE_NAMES` (`tools/docs/pictures.py`), then `python3 tools/docs/refresh.py`.
 
-**Or from a scene.** A structure can also start as a scene of blocks in `tools/docs/sketch_structures.py`: `python3 tools/docs/sketch_structures.py --export <id>` writes its templates, with loot tables, block entities and the characters marked as entities. The Garden Shack and the Robo Junkyard were made this way. Once a template is reworked in the game with a structure block, the `.nbt` is the source.
+**Or from a scene.** A structure can also start as a scene of blocks in `tools/docs/sketch_structures.py`: `python3 tools/docs/sketch_structures.py --export <id>` writes its templates, with loot tables, block entities and the characters marked as entities. The Garden Shack and the Robo Junkyard were made this way; the rooms of the Crypt are built by a script of their own, `tools/docs/build_crypt.py`. Once a template is reworked in the game with a structure block, the `.nbt` is the source.
 
 Files of one structure:
 
@@ -199,9 +201,11 @@ data/sproutsquad/
 assets/sproutsquad/lang/{en_us,ru_ru}.json           names of keys, maps, advancements
 ```
 
+**Under the ground.** A vanilla `minecraft:jigsaw` structure lies at one depth below its entrance, wherever the ground goes from there: on hills its rooms stick out of the slopes. For a big underground structure use the mod's type `sproutsquad:buried_jigsaw` (`BuriedJigsawStructure`): it has a list of `entrances` (a pool and its `depth`, the shallowest first), takes the first with which every room has at least `cover` blocks of ground above it and the entrance stands on dry, even ground, and builds nothing where there is none. `/locate` and maps know about it.
+
 A structure's id and its template paths do not change after a release: structures in already generated chunks refer to their templates by name.
 
 ### Pictures
 
-- **Structures in the mod:** `python3 tools/docs/render_structure.py <path>` draws a template from its `.nbt` (a structure the world generation sinks into the ground is drawn from the ground up; `--whole` draws all of it). `tools/docs/refresh.py` does it for every structure the docs show.
+- **Structures in the mod:** `python3 tools/docs/render_structure.py <path>` draws a template from its `.nbt` (a structure the world generation sinks into the ground is drawn from the ground up, underground rooms listed in `CUT_OPEN` without their ceiling and front walls; `--whole` draws all of it). `tools/docs/refresh.py` does it for every structure the docs show.
 - **Planned structures:** `python3 tools/docs/sketch_structures.py [id]` builds each sketch from blocks described in the script and draws it the same way, with the mod's characters as their pictures. Edit a structure there and run it again; the pictures go to `docs/images/sketches/structures/`.

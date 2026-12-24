@@ -1,0 +1,23 @@
+{
+  "fallback": "sproutsquad:graveyard_crypt/cap",
+  "elements": [
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "sproutsquad:graveyard_crypt/corridor/side_straight",
+        "processors": "sproutsquad:graveyard_crypt_aging",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "sproutsquad:graveyard_crypt/corridor/side_chest",
+        "processors": "sproutsquad:graveyard_crypt_aging",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

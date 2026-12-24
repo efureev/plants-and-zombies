@@ -3,9 +3,15 @@ package dev.efureev.sproutsquad.debug
 import dev.efureev.sproutsquad.content.item.GiftBoxGameTests
 import dev.efureev.sproutsquad.content.plant.DoubleSunflowerGameTests
 import dev.efureev.sproutsquad.content.plant.CornCannonGameTests
+import dev.efureev.sproutsquad.content.plant.EyeblossomWatcherGameTests
+import dev.efureev.sproutsquad.content.plant.FireflyBuddyGameTests
 import dev.efureev.sproutsquad.content.plant.NeedleSpruceGameTests
 import dev.efureev.sproutsquad.content.plant.PoppyRattleGameTests
+import dev.efureev.sproutsquad.content.zombie.BedsheetGhostGameTests
 import dev.efureev.sproutsquad.content.zombie.ChristmasZombieGameTests
+import dev.efureev.sproutsquad.content.zombie.GhostNightGameTests
+import dev.efureev.sproutsquad.content.zombie.LanternKeeperGameTests
+import dev.efureev.sproutsquad.content.zombie.ScarecrowLordGameTests
 import dev.efureev.sproutsquad.content.plant.TorchwoodGameTests
 import dev.efureev.sproutsquad.fixes.F2GameTests
 import dev.efureev.sproutsquad.fixes.F2WorldGameTests
@@ -19,6 +25,7 @@ import dev.efureev.sproutsquad.fixes.UpstreamPortGameTests
 import dev.efureev.sproutsquad.fixes.UpstreamReviewGameTests
 import dev.efureev.sproutsquad.hud.HintsGameTests
 import dev.efureev.sproutsquad.machines.MachinesGameTests
+import dev.efureev.sproutsquad.structures.CryptGameTests
 import dev.efureev.sproutsquad.structures.StructuresGameTests
 import joshxviii.plantz.PazMain
 import net.minecraft.core.BlockPos
@@ -55,6 +62,7 @@ object SquadGameTests {
     private val tests = listOf(
         Test("gallery", GalleryGameTest::run, structure = id("gametest/gallery_area")),
         Test("squad_plants", SquadPlantsGameTest::run),
+        Test("squad_zombies", SquadZombiesGameTest::run),
         Test("f2_data", F2GameTests::data),
         Test("f2_squash", F2GameTests::squash, maxTicks = 600),
         Test("f2_zombie_goat", F2WorldGameTests::zombieGoat),
@@ -115,6 +123,7 @@ object SquadGameTests {
         Test("bugs_wearer_gone_drops_plant", OriginalBugsGameTests::wearerGoneDropsPlant),
         Test("bugs_riding_wearer_plant_follows", OriginalBugsGameTests::ridingWearerPlantFollows),
         Test("bugs_dispenser_limit_and_spot", OriginalBugsGameTests::dispenserLimitAndSpot),
+        Test("bugs_shots_hit_whomever_they_reach", OriginalBugsGameTests::shotsHitWhomeverTheyReach, structure = id("gametest/lane")),
         Test("needle_spruce_stats", NeedleSpruceGameTests::stats),
         Test("needle_spruce_face", NeedleSpruceGameTests::face),
         Test("needle_spruce_volley", NeedleSpruceGameTests::volley, maxTicks = 400, structure = id("gametest/lane")),
@@ -195,6 +204,18 @@ object SquadGameTests {
         Test("structures_garden_shack", StructuresGameTests::gardenShack, structure = id("garden_shack/oak")),
         Test("structures_garden_shack_mailbox_in_new_chunk", StructuresGameTests::gardenShackMailboxInNewChunk),
         Test("structures_robo_junkyard", StructuresGameTests::roboJunkyard, maxTicks = 400, structure = id("robo_junkyard/yard")),
+        Test("crypt_registered", CryptGameTests::registered),
+        Test("crypt_assembles", CryptGameTests::assembles),
+        Test("crypt_walkable", CryptGameTests::walkable),
+        Test("crypt_stairs", CryptGameTests::stairs, maxTicks = 1200, structure = id("graveyard_crypt/entrance")),
+        Test("crypt_longest_stairs", CryptGameTests::longestStairs, maxTicks = 2400, structure = id("graveyard_crypt/entrance_deepest")),
+        Test("crypt_stays_under_the_ground", CryptGameTests::staysUnderTheGround),
+        Test("crypt_residents", CryptGameTests::residents, structure = id("graveyard_crypt/grave_hall")),
+        Test("crypt_night_zombies_by_day", CryptGameTests::nightZombiesByDay, maxTicks = 200),
+        Test("crypt_loot", CryptGameTests::loot),
+        Test("crypt_trial_gives_the_key", CryptGameTests::trialGivesTheKey, maxTicks = 1200, structure = id("graveyard_crypt/trial")),
+        Test("crypt_trial_for_two", CryptGameTests::trialForTwo, maxTicks = 1200, structure = id("graveyard_crypt/trial")),
+        Test("crypt_vault_rewards_each_player", CryptGameTests::vaultRewardsEachPlayer, maxTicks = 600, structure = id("graveyard_crypt/vault_room")),
         Test("torchwood_stats", TorchwoodGameTests::stats, structure = id("gametest/lane")),
         Test("torchwood_peashooter_behind_it", TorchwoodGameTests::peashooterBehindIt, maxTicks = 200, structure = id("gametest/lane")),
         Test("torchwood_far_zombie", TorchwoodGameTests::farZombie, maxTicks = 200, structure = id("gametest/lane")),
@@ -206,6 +227,59 @@ object SquadGameTests {
         Test("torchwood_other_peas_pass", TorchwoodGameTests::otherPeasPass, structure = id("gametest/lane")),
         Test("torchwood_out_in_water", TorchwoodGameTests::outInWater, structure = id("gametest/lane")),
         Test("torchwood_under_low_ceiling", TorchwoodGameTests::underLowCeiling, structure = id("gametest/lane")),
+        Test("watcher_stats", EyeblossomWatcherGameTests::stats),
+        Test("watcher_marks_zombies_in_sight", EyeblossomWatcherGameTests::marksZombiesInSight, maxTicks = 300, structure = id("gametest/lane")),
+        Test("watcher_marked_take_a_fifth_more", EyeblossomWatcherGameTests::markedTakeAFifthMore),
+        Test("watcher_sleeps_by_day", EyeblossomWatcherGameTests::sleepsByDay, maxTicks = 400, structure = id("gametest/lane")),
+        Test("watcher_coffee_opens_its_eyes", EyeblossomWatcherGameTests::coffeeOpensItsEyes, maxTicks = 400, structure = id("gametest/lane")),
+        Test("watcher_spares_allies", EyeblossomWatcherGameTests::sparesAllies, maxTicks = 300, structure = id("gametest/lane")),
+        Test("watcher_under_low_ceiling", EyeblossomWatcherGameTests::underLowCeiling, maxTicks = 300, structure = id("gametest/lane")),
+        Test("firefly_stats", FireflyBuddyGameTests::stats),
+        Test("firefly_lights_up", FireflyBuddyGameTests::lightsUp, maxTicks = 200, structure = id("gametest/lane")),
+        Test("firefly_keeps_the_block_it_stands_in", FireflyBuddyGameTests::keepsTheBlockItStandsIn, structure = id("gametest/lane")),
+        Test("firefly_stray_light_goes_out", FireflyBuddyGameTests::strayLightGoesOut, structure = id("gametest/lane")),
+        Test("firefly_keeps_day_plants_awake", FireflyBuddyGameTests::keepsDayPlantsAwake, maxTicks = 400, structure = id("gametest/lane")),
+        Test("firefly_wakes_and_lets_sleep", FireflyBuddyGameTests::wakesAndLetsSleep, maxTicks = 800, structure = id("gametest/lane")),
+        Test("firefly_half_speed_at_night", FireflyBuddyGameTests::halfSpeedAtNight, maxTicks = 300, structure = id("gametest/lane")),
+        Test("firefly_sun_at_night", FireflyBuddyGameTests::sunAtNight, maxTicks = 300, structure = id("gametest/lane")),
+        Test("firefly_worn_on_a_head", FireflyBuddyGameTests::wornOnAHead, maxTicks = 200, structure = id("gametest/lane")),
+        Test("firefly_grows_by_water", FireflyBuddyGameTests::growsByWater, structure = id("gametest/lane")),
+        Test("firefly_mushrooms_still_sleep_by_day", FireflyBuddyGameTests::mushroomsStillSleepByDay, maxTicks = 400, structure = id("gametest/lane")),
+        Test("ghost_first_hit_goes_through", BedsheetGhostGameTests::firstHitGoesThrough),
+        Test("ghost_mishaps_hurt_at_once", BedsheetGhostGameTests::mishapsHurtAtOnce),
+        Test("ghost_pea_flies_on", BedsheetGhostGameTests::peaFliesOn, maxTicks = 400, structure = id("gametest/lane")),
+        Test("ghost_walks_through_plants", BedsheetGhostGameTests::walksThroughPlants, maxTicks = 500, structure = id("gametest/lane")),
+        Test("ghost_spotted_is_ordinary", BedsheetGhostGameTests::spottedIsOrdinary, maxTicks = 500, structure = id("gametest/lane")),
+        Test("ghost_leaves_plants_alone", BedsheetGhostGameTests::leavesPlantsAlone, maxTicks = 400, structure = id("gametest/lane")),
+        Test("ghost_hole_is_saved", BedsheetGhostGameTests::holeIsSaved),
+        Test("ghost_only_at_night", BedsheetGhostGameTests::onlyAtNight, maxTicks = 200),
+        Test("keeper_speeds_up_neighbours", LanternKeeperGameTests::speedsUpNeighbours, maxTicks = 400, structure = id("gametest/lane")),
+        Test("keeper_loses_the_lantern", LanternKeeperGameTests::losesTheLantern, maxTicks = 400, structure = id("gametest/lane")),
+        Test("keeper_lost_without_lantern", LanternKeeperGameTests::lostWithoutLantern, maxTicks = 400, structure = id("gametest/lane")),
+        Test("keeper_lantern_is_saved", LanternKeeperGameTests::lanternIsSaved),
+        Test("keeper_raids_from_the_fourth_wave", LanternKeeperGameTests::raidsFromTheFourthWave),
+        Test("scarecrow_hides_among_doubles", ScarecrowLordGameTests::hidesAmongDoubles, maxTicks = 200, structure = id("gametest/field")),
+        Test("scarecrow_comes_out_by_himself", ScarecrowLordGameTests::comesOutByHimself, maxTicks = 600, structure = id("gametest/field")),
+        Test("scarecrow_only_the_real_one_is_spotted", ScarecrowLordGameTests::onlyTheRealOneIsSpotted, structure = id("gametest/field")),
+        Test("scarecrow_hides_without_fire_and_effects", ScarecrowLordGameTests::hidesWithoutFireAndEffects, structure = id("gametest/field")),
+        Test("scarecrow_no_room_to_hide", ScarecrowLordGameTests::noRoomToHide, structure = id("gametest/field")),
+        Test("scarecrow_hiding_is_saved", ScarecrowLordGameTests::hidingIsSaved, maxTicks = 200, structure = id("gametest/field")),
+        Test("scarecrow_broken_data", ScarecrowLordGameTests::brokenData, structure = id("gametest/field")),
+        Test("scarecrow_calls_crows", ScarecrowLordGameTests::callsCrows, maxTicks = 3000, structure = id("gametest/field")),
+        Test("scarecrow_hides_in_the_middle_of_a_call", ScarecrowLordGameTests::hidesWhileCalling, maxTicks = 600, structure = id("gametest/field")),
+        Test("scarecrow_hat_scares_flyers", ScarecrowLordGameTests::hatScaresFlyers, structure = id("gametest/field")),
+        Test("scarecrow_hat_shields_only_its_wearer", ScarecrowLordGameTests::hatShieldsOnlyItsWearer, maxTicks = 400, structure = id("gametest/field")),
+        Test("scarecrow_hat_is_enchantable", ScarecrowLordGameTests::hatIsEnchantable),
+        Test("scarecrow_crows_come_out_between_walls", ScarecrowLordGameTests::crowsComeOutBetweenWalls, structure = id("gametest/field")),
+        Test("scarecrow_zombie_fireworks_spare_doubles", ScarecrowLordGameTests::zombieFireworksSpareDoubles, structure = id("gametest/field")),
+        Test("scarecrow_boss_of_raids", ScarecrowLordGameTests::bossOfRaids, structure = id("gametest/field")),
+        Test("scarecrow_alone_in_the_wild", ScarecrowLordGameTests::aloneInTheWild, structure = id("gametest/field")),
+        Test("scarecrow_trophies", ScarecrowLordGameTests::trophies, structure = id("gametest/field")),
+        Test("scarecrow_feat", ScarecrowLordGameTests::feat, structure = id("gametest/field")),
+        Test("ghost_night_comes_by_itself", GhostNightGameTests::comesByItself),
+        Test("ghost_night_who_comes", GhostNightGameTests::whoComes),
+        Test("ghost_night_letter", GhostNightGameTests::letter),
+        Test("ghost_night_named", GhostNightGameTests::named),
         Test("raid_waits_with_nobody_near", RaidGameTests::waitsWithNobodyNear),
         Test("raid_tells_who_left", RaidGameTests::tellsWhoLeftWhereTheFlagIs),
         Test("raid_tells_who_comes_back_far_away", RaidGameTests::tellsWhoComesBackFarAway),
@@ -225,6 +299,8 @@ object SquadGameTests {
         Test("fight_raid_zombies_get_no_leader_bonus", FighterGameTests::raidZombiesGetNoLeaderBonus),
         Test("fight_bosses_are_no_reinforcement", FighterGameTests::bossesAreNoReinforcement),
         Test("fight_gone_minions_forgotten", FighterGameTests::goneMinionsForgotten),
+        Test("fight_summoners_know_their_minions", FighterGameTests::summonersKnowTheirMinions),
+        Test("fight_summoning_after_interruption", FighterGameTests::summoningAfterInterruption),
         Test("fight_loaded_ghost_passes_walls", FighterGameTests::loadedGhostPassesWalls),
         Test("fight_balloon_browncoats_spawn", FighterGameTests::balloonBrowncoatsSpawn),
         Test("fight_imp_thrown_from_the_side", FighterGameTests::impThrownFromTheSide),

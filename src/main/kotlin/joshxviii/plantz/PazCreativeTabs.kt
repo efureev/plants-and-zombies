@@ -97,6 +97,7 @@ object PazCreativeTabs {
         output.accept(PazItems.GARGANTUAR_SPAWN_EGG)
         if (PazConfig.SPLIT_ITEM_TABS) customSpawnItems(output, ZombieSpawnEggs.gargantuar())
         output.accept(PazItems.ZOMBAT_SPAWN_EGG)
+        dev.efureev.sproutsquad.registry.SquadItems.addSpawnEggs(output) // Sprout Squad
 
         // Robots
         if (PazConfig.SPLIT_ITEM_TABS) {
@@ -146,6 +147,7 @@ object PazCreativeTabs {
             output.accept(RewardLetterItem.create(CompletedWave(WaveType.ROBO_ARMY)))
             output.accept(RewardLetterItem.create(CompletedWave(WaveType.LEAGUE_OF_AWESOME)))
             output.accept(RewardLetterItem.create(CompletedWave(WaveType.ZOMBOWEEN)))
+            output.accept(RewardLetterItem.create(CompletedWave(WaveType.GHOST_NIGHT))) // Sprout Squad
         }
 
         // music
