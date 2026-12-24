@@ -107,7 +107,7 @@ class BrownCoat(type: EntityType<out BrownCoat>, level: Level) : PazZombie(type,
     }
 
     override fun canFreeze(): Boolean {
-        return if (variant == BrownCoatVariant.SNOWCOAT) false
+        return if (variant == BrownCoatVariant.SNOWCOAT || variant == BrownCoatVariant.CHRISTMAS) false // Sprout Squad: a warm coat too
         else super.canFreeze()
     }
 
@@ -121,6 +121,7 @@ class BrownCoat(type: EntityType<out BrownCoat>, level: Level) : PazZombie(type,
             BrownCoatVariant.DESERT -> listOf(DyeColor.ORANGE, DyeColor.BROWN)
             BrownCoatVariant.SNOWCOAT -> listOf(DyeColor.LIGHT_BLUE, DyeColor.WHITE)
             BrownCoatVariant.BUCCANEER -> listOf(DyeColor.BLACK, DyeColor.RED)
+            BrownCoatVariant.CHRISTMAS -> listOf(DyeColor.RED, DyeColor.WHITE, DyeColor.GREEN)
             else -> listOf(DyeColor.RED, DyeColor.YELLOW, DyeColor.BLUE)
         }
         spawnBalloons(balloonCount, balloonColors)

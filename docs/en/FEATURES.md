@@ -241,6 +241,7 @@ Only in raids (or from spawn eggs):
 | <img src="../images/characters/browncoat_desert.png" alt="" width="112"> | Browncoat | Desert Zombie | deserts and badlands (75%) |
 | <img src="../images/characters/browncoat_buccaneer.png" alt="" width="112"> | Browncoat | Buccaneer | shipwrecks, beaches (60%), Pirate Invasion |
 | <img src="../images/characters/browncoat_vampire.png" alt="" width="112"> | Browncoat | Vampire Zombie | the Halloween season (8%), Zomboween |
+| <img src="../images/characters/browncoat_christmas.png" alt="" width="112"> | Browncoat | Christmas Zombie | the Christmas season (8%), also in Winter Wonderland; may drop cookies or sun |
 | <img src="../images/characters/browncoat_balloon.png" alt="" width="112"> | Browncoat | Balloon Zombie | floats on balloons; drops balloons |
 | <img src="../images/characters/imp_yeti.png" alt="" width="112"> | Imp | Yeti Imp | snowy biomes, Winter Wonderland; its bite Chills |
 | <img src="../images/characters/imp_pirate.png" alt="" width="112"> | Imp | Pirate Imp | Pirate Invasion; arrives in an explosive barrel |
@@ -255,7 +256,7 @@ Only in raids (or from spawn eggs):
 
 A plain Browncoat may crackle with electricity (up to about 1% of natural spawns, more on high local difficulty). Come within 10 blocks, and lightning turns it into a Super Brainz.
 
-The Halloween season is from 14 days before to 1 day after 31 October (by the real date).
+The Halloween season is from 14 days before to 1 day after 31 October, the Christmas season from 11 December to 8 January (by the real date).
 
 ### Equipment
 

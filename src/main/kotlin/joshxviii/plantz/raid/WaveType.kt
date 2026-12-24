@@ -484,10 +484,10 @@ enum class WaveType(
             if (zombie is BrownCoat && zombie.random.nextFloat() < 0.6f) zombie.spawnWithBalloons()
         }
 
-        fun configureWinterWonderland(zombie: Zombie) {
+        fun configureWinterWonderland(zombie: Zombie, christmas: Boolean = SeasonalEvents.isChristmas()) {
             if (zombie is Imp) zombie.variant = ImpVariant.YETI
             if (zombie is BrownCoat) {
-                zombie.variant = BrownCoatVariant.SNOWCOAT
+                zombie.variant = if (christmas && zombie.random.nextInt(3) == 0) BrownCoatVariant.CHRISTMAS else BrownCoatVariant.SNOWCOAT // Sprout Squad
                 val boots = Items.LEATHER_BOOTS.defaultInstance
                 boots.set(DataComponents.DYED_COLOR, DyedItemColor(0xFFFFFF))
                 if (zombie.random.nextFloat() < 0.65f) {
