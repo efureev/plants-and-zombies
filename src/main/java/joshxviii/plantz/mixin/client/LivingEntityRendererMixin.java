@@ -2,7 +2,6 @@ package joshxviii.plantz.mixin.client;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.mojang.blaze3d.vertex.PoseStack;
-import joshxviii.plantz.item.RollerSkatesItem;
 import joshxviii.plantz.renderer.*;
 import joshxviii.plantz.PazEffectFlags;
 import net.minecraft.client.model.EntityModel;
@@ -50,22 +49,9 @@ abstract public class LivingEntityRendererMixin<T extends LivingEntity, S extend
 
     @Inject(method = "extractRenderState*", at = @At("TAIL"))
     private void checkForHypnoEffect(@Coerce Entity entity, @Coerce EntityRenderState entityRenderState, float v, CallbackInfo ci) {
-        boolean hasHypno = ((PazEffectFlags) entity).plantz$getHypnoId();
-        entityRenderState.setRenderData(HAS_HYPNO_KEY, hasHypno);
-        boolean hasChill = ((PazEffectFlags) entity).plantz$getChillId();
-        entityRenderState.setRenderData(HAS_CHILL_KEY, hasChill);
+        // Sprout Squad: the state's extra data (tints, butter, paint, skating, worn plants) is set in PazRenderData:
+        // NeoForge clears it right after this method
         boolean hasFrozen = ((PazEffectFlags) entity).plantz$getFrozenId();
-        entityRenderState.setRenderData(HAS_FROZEN_KEY, hasFrozen);
-        boolean hasButter = ((PazEffectFlags) entity).plantz$getButterId();
-        entityRenderState.setRenderData(HAS_BUTTER_KEY, hasButter);
-        Map<Integer, Integer> paintColors = ((PazEffectFlags) entity).plantz$getPaintedColors();
-        entityRenderState.setRenderData(PAINT_COLORS_KEY, paintColors);
-
-        if (entity instanceof LivingEntity living && entityRenderState instanceof LivingEntityRenderState livingState) {
-            PlantHeadAttachmentRenderLayer.extractWornPlant(living, livingState, v, this.getModel());
-            entityRenderState.setRenderData(IS_SKATING, RollerSkatesItem.Companion.isSkating(living));
-            entityRenderState.setRenderData(IS_RAIL_GRINDING, RollerSkatesItem.Companion.isRailGrinding(living));
-        }
 
         // Sprout Squad: the pose is kept per entity. It was kept per renderer, i.e. per entity type, so every
         // frozen zombie of a type took the pose and the facing of the last one of that type drawn unfrozen.

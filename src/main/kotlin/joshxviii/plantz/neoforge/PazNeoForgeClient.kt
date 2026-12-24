@@ -26,6 +26,7 @@ import net.neoforged.neoforge.client.event.RegisterRangeSelectItemModelPropertyE
 import net.neoforged.neoforge.client.event.RegisterRenderPipelinesEvent
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory
 import net.neoforged.neoforge.client.network.event.RegisterClientPayloadHandlersEvent
+import net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEvent
 
 /** Client-only NeoForge entry point (Fabric: ClientModInitializer + ModMenu). */
 @Mod(value = PazMain.MODID, dist = [Dist.CLIENT])
@@ -40,6 +41,7 @@ class PazNeoForgeClient(modBus: IEventBus, container: ModContainer) {
         modBus.addListener(RegisterRangeSelectItemModelPropertyEvent::class.java) { BatteryFullness.register(it) }
         modBus.addListener(EntityRenderersEvent.RegisterLayerDefinitions::class.java) { PazModels.registerLayerDefinitions(it) }
         modBus.addListener(EntityRenderersEvent.RegisterRenderers::class.java) { PazModels.registerRenderers(it) }
+        modBus.addListener(RegisterRenderStateModifiersEvent::class.java) { PazRenderData.register(it) }
         SproutSquadClient.init(modBus)
         modBus.addListener(RegisterParticleGroupsEvent::class.java) { PazParticles.registerGroups(it) }
         modBus.addListener(RegisterParticleProvidersEvent::class.java) { PazParticles.registerProviders(it) }

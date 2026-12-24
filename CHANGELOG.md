@@ -28,6 +28,7 @@ Changes since Sprout Squad 0.2.10. Brings over everything new in the original mo
 ### Fixes
 - A plant worn on the head no longer drops an extra seed packet each time its player leaves the game.
 - Newspapers are made of blank letters only: an item attached to the letter was lost.
+- Effects show on mobs and players again, as in the original mod: the purple tint of the hypnotized, the blue of the chilled and frozen, butter on the head, spots of paint. So does a plant worn in a pot helmet, which was invisible.
 
 # Sprout Squad 0.2.10
 Changes since Sprout Squad 0.2.9.
