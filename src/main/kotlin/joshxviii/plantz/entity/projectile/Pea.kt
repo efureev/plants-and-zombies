@@ -1,5 +1,6 @@
 package joshxviii.plantz.entity.projectile
 
+import dev.efureev.sproutsquad.content.plant.Torchwood
 import joshxviii.plantz.PazDamageTypes
 import joshxviii.plantz.PazEntities
 import joshxviii.plantz.PazServerParticles
@@ -17,6 +18,13 @@ class Pea(
 ) : PazProjectile(PazEntities.PEA, level, owner, spawnOffset,
     PazDamageTypes.PLANT
 ) {
+    /** Sprout Squad: the Torchwood that made this pea out of an ice pea. */
+    internal var thawedBy: Torchwood? = null
+
+    override fun tick() {
+        if (!Torchwood.changes(this, thawedBy, ::canHitEntity)) super.tick() // Sprout Squad: lit on its way
+    }
+
     override fun isOnFire(): Boolean {
         val onFire = super.isOnFire()
         if (onFire && !isRemoved) { // Sprout Squad: asked again after it is replaced, and each time left one more fire pea

@@ -1,5 +1,6 @@
 package joshxviii.plantz.entity.projectile
 
+import dev.efureev.sproutsquad.content.plant.Torchwood
 import joshxviii.plantz.PazDamageTypes
 import joshxviii.plantz.PazEffects
 import joshxviii.plantz.PazEntities
@@ -17,6 +18,10 @@ class PeaIce(
 ) : PazProjectile(PazEntities.PEA_ICE, level, owner, spawnOffset,
     PazDamageTypes.PLANT_FREEZE
 ) {
+    override fun tick() {
+        if (!Torchwood.changes(this, null, ::canHitEntity)) super.tick() // Sprout Squad: thawed on its way
+    }
+
     override fun afterHitEntityEffect(target: LivingEntity) {
         super.afterHitEntityEffect(target)
         target.addEffect(MobEffectInstance(PazEffects.CHILLED, 100, 0))

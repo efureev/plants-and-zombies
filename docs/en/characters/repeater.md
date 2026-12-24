@@ -23,7 +23,7 @@ A Peashooter that fires peas in pairs, doing twice the damage of the ordinary on
 - Fires a pea, a second one about 0.35 s later, then pauses.
 - Picks targets like the [Peashooter](peashooter.md): zombies of any kind; a tamed Repeater also other monsters, but never creepers. Aims ahead of moving targets.
 - Shoots back at whoever hurts it; a tamed one also attacks what its owner attacks and whatever attacks its owner.
-- A pea that flies through fire turns into a fire pea and sets the target alight.
+- A pea that flies through fire turns into a fire pea and sets the target alight; through a [Torchwood](torchwood.md) it also hits 1.5 times as hard.
 
 ## Interactions
 

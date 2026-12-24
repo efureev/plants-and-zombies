@@ -23,7 +23,7 @@ The basic shooter: fires peas at zombies it can see. Cheap, and the starting poi
 - Shoots zombies of any kind; vanilla zombies, husks, drowned and zombified piglins count too. A tamed Peashooter also shoots other monsters, but never creepers.
 - Aims ahead of moving targets.
 - Shoots back at whoever hurts it, and nearby Peashooters join in. A tamed one also attacks what its owner attacks and whatever attacks its owner.
-- A pea that flies through fire turns into a fire pea and sets the target alight.
+- A pea that flies through fire turns into a fire pea and sets the target alight; through a [Torchwood](torchwood.md) it also hits 1.5 times as hard.
 - While a tamed Peashooter grows seeds on farmland, it does not shoot.
 
 ## Interactions

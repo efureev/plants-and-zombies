@@ -5,6 +5,7 @@ import dev.efureev.sproutsquad.content.plant.DoubleSunflower
 import dev.efureev.sproutsquad.content.plant.NeedleSpruce
 import dev.efureev.sproutsquad.content.plant.PoppyRattle
 import dev.efureev.sproutsquad.content.plant.Potling
+import dev.efureev.sproutsquad.content.plant.Torchwood
 import dev.efureev.sproutsquad.content.projectile.CornCob
 import joshxviii.plantz.PazConfig
 import joshxviii.plantz.PazMain
@@ -87,6 +88,11 @@ object SquadEntities {
         sunCost = CornCannon.SUN_COST,
         entityLimit = CornCannon.ENTITY_LIMIT,
         attributes = Plant.Companion.PlantAttributes(maxHealth = CornCannon.MAX_HEALTH, followRange = CornCannon.RANGE))
+
+    /** Torchwood: peas flying through its fire come out as fire peas. */
+    val TORCHWOOD = plant("torchwood", ::Torchwood, width = 0.9f, height = 1.3f, eyeHeight = Torchwood.EYE_HEIGHT,
+        sunCost = Torchwood.SUN_COST, fireImmune = true,
+        attributes = Plant.Companion.PlantAttributes(maxHealth = Torchwood.MAX_HEALTH))
     // endregion
 
     // region Projectiles
@@ -152,6 +158,7 @@ object SquadEntities {
         spawnRules: SpawnPlacements.SpawnPredicate<Plant> = SpawnPlacements.SpawnPredicate(Plant::checkPlantSpawnRules),
         wild: WildSpawn? = null,
         entityLimit: Int? = null,
+        fireImmune: Boolean = false,
     ): DeferredHolder<EntityType<*>, EntityType<T>> {
         val holder = ENTITY_TYPES.register(name) { id ->
             // AMBIENT like the original's plants (PazEntities.registerPlant)
@@ -159,6 +166,7 @@ object SquadEntities {
                 .canSpawnFarFromPlayer()
                 .sized(width, height)
                 .eyeHeight(eyeHeight)
+                .apply { if (fireImmune) fireImmune() }
                 .build(ResourceKey.create(Registries.ENTITY_TYPE, id))
         }
         plantEntries += PlantEntry(name, holder, sunCost, attributes, spawnRules, wild, entityLimit)

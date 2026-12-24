@@ -30,6 +30,7 @@
 | Имя | `assets/sproutsquad/lang/en_us.json` и `ru_ru.json`: `entity.sproutsquad.<id>` |
 | Рецепт пакета семян | `data/sproutsquad/recipe/<id>_seed_packet.json` + `advancement/recipes/<id>_seed_packet.json` |
 | Тег «растение» | `data/sproutsquad/tags/entity_type/squad_plants.json` |
+| Рост по уровням, Альманах | `data/sproutsquad/plant_affinity/<id>.json`, `tags/entity_type/almanac_entries.json` |
 | Исходники арта | `art/<id>/` (скрипт, Blockbench-проект, исходный рисунок) |
 | Палитра мода | `art/palette.png` (генерирует `art/draw_palette.py`) |
 
@@ -40,7 +41,7 @@
 3. **Модель.** Наследник `SquadPlantModel`: геометрия в `createBodyLayer()`, анимации передаются в конструктор (`init`, `idle`, `action`, `sleep` — обязательный минимум из гайда). Модель из Blockbench (формат Modded Entity, экспорт Java, Mojang mappings) переводится в Kotlin один в один: те же `addBox`, `PartPose`, `Keyframe`. Плоской пластинке (лист, лепесток, бокс нулевой толщины) оставляйте одну видимую сторону: `addBox(..., PlaneSide.TOP)` (`NORTH` — для пластинки спереди и так далее). Иначе обе её стороны рисуются в одном месте, и она мигает, когда растение двигается. Blockbench показывает обе стороны; рисуйте ту, что оставили.
 4. **Рендерер.** Две строки в `SproutSquadClient`: слой модели и `PlantRenderer(...)`. Варианты текстуры (лица, ночной облик) и дополнительные позы растение задаёт само: реализуйте в его классе `SquadPlantLook` (`lookSuffix`, `lookPose`, `lookSpecialAction`), `PlantRenderer` прочитает их — правок в рендерере оригинала не нужно.
 5. **Текстуры.** Основная и `_sleep` (закрытые глаза) — 64×64 по гайду по стилю ниже; иконка 16×16 по размеру иконок оригинала. Исходный рисунок — в `art/<id>/`.
-6. **Данные.** Имя на en/ru, рецепт с компонентом `minecraft:entity_data`, строка в `squad_plants.json`, критерий в достижении «посадить по одному каждого растения» (`advancement/plant_all_plants.json`).
+6. **Данные.** Имя на en/ru, рецепт с компонентом `minecraft:entity_data`, строка в `squad_plants.json` и в `almanac_entries.json`, что растёт с уровнем — в `plant_affinity/<id>.json`, критерий в достижении «посадить по одному каждого растения» (`advancement/plant_all_plants.json`).
 7. **Проверка.** `./gradlew runGameTestServer` — тест `sproutsquad:squad_plants` проходит по чек-листу и называет, чего не хватает: класс, здоровье, цена, правила появления, тег, рецепт, достижение, текстуры, иконка, имена. Галерея `/pz gallery` подхватит нового персонажа сама.
 8. **В игре.** `./gradlew runClient`: посадить, посмотреть анимации днём и ночью, сравнить с соседями в галерее.
 9. **Карточка.** `docs/ru/characters/<id>.md` (и английская): статус, характеристики, картинки и оглавление: запустите `python3 tools/docs/refresh.py` (нужны Pillow и numpy). Скрипт рисует всё, что документация просит и чего ещё нет (самого персонажа — по модели и текстуре, его облики из таблицы обликов вида `Название (`облик`)`, предметы, эффекты и постройки, названные в таблицах или перечисленные в строке `<!-- pictures: … -->`), вставляет картинки в карточки и FEATURES, пересобирает `characters/README.md` и выводит, у чего в моде картинки ещё нет. `--force` перерисовывает всё, `--check` только сообщает о недостающих картинках.

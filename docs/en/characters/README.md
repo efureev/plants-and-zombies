@@ -2,7 +2,7 @@
 
 Every plant, zombie and machine of the mod has its own card. How to add a new character, the checklist and the style guide are in [WORKSHOP](../WORKSHOP.md); what the mod offers overall is in [FEATURES](../FEATURES.md).
 
-## Own characters (Sprout Squad) (5)
+## Own characters (Sprout Squad) (6)
 
 | | Character | Role | Status | What it does |
 |---|---|---|---|---|
@@ -11,6 +11,7 @@ Every plant, zombie and machine of the mod has its own card. How to add a new ch
 | <img src="../../images/characters/needle_spruce.png" alt="" width="112"> | [Needle Spruce](needle_spruce.md) | shooter | in code | A three-block mountain spruce with two eyes on its bottom tier and four sharp fangs hanging under its front. |
 | <img src="../../images/characters/poppy_rattle.png" alt="" width="112"> | [Poppy Rattle](poppy_rattle.md) | seed producer | in code | A poppy seed head with a face, a crown-shaped lid and four red petals. |
 | <img src="../../images/characters/potling.png" alt="" width="112"> | [Potling](potling.md) | sun producer | in code | The mod's mascot: a terracotta pot with a face and a two-leaf sprout. |
+| <img src="../../images/characters/torchwood.png" alt="" width="112"> | [Torchwood](torchwood.md) | support | in code | A burning stump with heavy brows, a glowing mouth and one green leaf on a broken branch. |
 
 ## Plants (34)
 
