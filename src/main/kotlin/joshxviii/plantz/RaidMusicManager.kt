@@ -19,7 +19,6 @@ import net.minecraft.client.Minecraft
 import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance
 import net.minecraft.client.resources.sounds.SoundInstance
 import net.minecraft.client.resources.sounds.SoundInstance.Attenuation
-import net.minecraft.client.sounds.MusicManager
 import net.minecraft.client.sounds.SoundEngine
 import net.minecraft.core.Holder
 import net.minecraft.sounds.SoundEvent
@@ -76,7 +75,6 @@ object RaidMusicManager {
 
         // start silent music track for music toast
         minecraft.musicManager.stopPlaying()
-        minecraft.musicManager.setMinutesBetweenSongs(MusicManager.MusicFrequency.DEFAULT)
         //minecraft.soundManager.reload()
 
         // transition between song layers

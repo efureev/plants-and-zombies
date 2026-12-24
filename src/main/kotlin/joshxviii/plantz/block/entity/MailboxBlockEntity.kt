@@ -29,6 +29,7 @@ import net.minecraft.util.Mth
 import net.minecraft.util.RandomSource
 import net.minecraft.world.Container
 import net.minecraft.world.ContainerHelper
+import net.minecraft.world.Containers
 import net.minecraft.world.SimpleContainer
 import net.minecraft.world.entity.ContainerUser
 import net.minecraft.world.entity.item.ItemEntity
@@ -83,12 +84,8 @@ class MailboxBlockEntity(
                 val buffer = blockEntity.heroMailBuffer
                 if (buffer.isNotEmpty()) {// Hero Mail Rewards
                     if (blockEntity.ejectTimer % Mth.floor((HERO_MAIL_EJECT_DELAY+buffer.size)/buffer.size.toFloat()) == 0) buffer.getOrNull(blockEntity.heroMailIndex)?.let { reward ->
-                        blockEntity.getHeroMail(reward.type.lootTableFn(blockEntity.heroMailIndex)).forEach { item -> blockEntity.ejectItem(item) }
-
-                        if (reward.boss!=null) {
-                            blockEntity.getHeroMail(PazLootTables.MAIL_REWARDS_BONUS).forEach { item -> blockEntity.ejectItem(item) }
-                            blockEntity.confetti()
-                        }
+                        blockEntity.heroRewards(reward, blockEntity.heroMailIndex).forEach { item -> blockEntity.ejectItem(item) }
+                        if (reward.boss!=null) blockEntity.confetti()
 
                         blockEntity.playSound(SoundEvents.VAULT_EJECT_ITEM, .5f, (blockEntity.heroMailIndex / buffer.size.toFloat()) * 0.2f + 1.0f)
                         blockEntity.heroMailIndex++
@@ -101,14 +98,19 @@ class MailboxBlockEntity(
                 }
                 blockEntity.ejectTimer--
                 if (blockEntity.ejectTimer == 0) {
-                    blockEntity.updateMailboxState(MailboxState.INACTIVE)
-                    blockEntity.ejectTimer = 0
+                    blockEntity.settleState()
                     blockEntity.setChanged()
                     blockEntity.playSound(SoundEvents.VAULT_CLOSE_SHUTTER, 1.7f)
                 }
             }
 
             if (blockEntity.tickCount % 100 == 0) {
+                // Sprout Squad: frees a mailbox left ejecting with nothing to eject (saved by an older version, or as the
+                // server stopped with its menu open)
+                if (!level.isClientSide && blockEntity.ejectTimer <= 0) {
+                    if (blockEntity.heroMailBuffer.isNotEmpty()) blockEntity.startHeroMail() // rewards left in it kept every hero away
+                    else if (state.getValue(STATE) == MailboxState.EJECTING && blockEntity.openersCounter.openerCount == 0) blockEntity.settleState()
+                }
                 (level as? ServerLevel)?.getMailboxMailQueue()?.deliverTo(blockEntity)
             }
         }
@@ -123,7 +125,7 @@ class MailboxBlockEntity(
         }
         override fun onClose(level: Level, pos: BlockPos, blockState: BlockState) {
             playSound(SoundEvents.COPPER_CHEST_CLOSE, 0.3f, 1.5f)
-            if (ejectTimer <= 0 && inventory.isEmpty) updateMailboxState(MailboxState.INACTIVE)
+            if (ejectTimer <= 0) settleState()
         }
         override fun openerCountChanged(level: Level, pos: BlockPos, blockState: BlockState, previous: Int, current: Int) {}
         override fun isOwnContainer(player: Player): Boolean {
@@ -163,8 +165,7 @@ class MailboxBlockEntity(
             // Sprout Squad: one hero at a time; a second one replaced the buffer mid-ejection and both lost rewards
             if (heroMailBuffer.isNotEmpty()) return false
             heroMailBuffer = GardenHeroRewards.collectRewards(player).toMutableList()
-            updateMailboxState(MailboxState.EJECTING)
-            ejectTimer = HERO_MAIL_EJECT_DELAY+heroMailBuffer.size
+            startHeroMail()
             player.removeEffect(heroEffect)
             PazCriteria.RECEIVE_HERO_MAIL.trigger(player, true)
             setChanged()
@@ -175,12 +176,18 @@ class MailboxBlockEntity(
                 items.forEach { ejectItem(it) }
                 playSound(SoundEvents.VAULT_EJECT_ITEM)
                 updateMailboxState(MailboxState.EJECTING)
-                ejectTimer = 25
+                // Sprout Squad: mail that came while rewards are thrown out does not cut them short
+                if (heroMailBuffer.isEmpty()) ejectTimer = 25
                 setChanged()
                 true
             }
             else -> false
         }
+    }
+
+    private fun startHeroMail() {
+        updateMailboxState(MailboxState.EJECTING)
+        ejectTimer = HERO_MAIL_EJECT_DELAY+heroMailBuffer.size
     }
 
     fun getHeroMail(lootTable: ResourceKey<LootTable>): List<ItemStack> {
@@ -231,6 +238,17 @@ class MailboxBlockEntity(
             )
         }
     }
+
+    /** Sprout Squad: what a won [wave] pays, the [position]th of the rewards waiting. */
+    private fun heroRewards(wave: CompletedWave, position: Int): List<ItemStack> =
+        getHeroMail(wave.type.lootTableFn(wave.index ?: position)) +
+            if (wave.boss != null) getHeroMail(PazLootTables.MAIL_REWARDS_BONUS) else emptyList()
+
+    /**
+     * Sprout Squad: the state after ejecting or after the menu closed. A mailbox with mail in it stayed EJECTING for good
+     * (a hero collected rewards from it): no sign of the mail, no way to take it out short of breaking the mailbox.
+     */
+    private fun settleState() = updateMailboxState(if (inventory.isEmpty) MailboxState.INACTIVE else MailboxState.HAS_MAIL)
 
     fun updateMailboxState(newState: MailboxState) {
         // Sprout Squad: a structure's mailbox in a chunk still being generated has no level, and the structure
@@ -295,7 +313,15 @@ class MailboxBlockEntity(
     // sent to a vanished mailbox in an unloaded area was queued for good
     override fun preRemoveSideEffects(pos: BlockPos, state: BlockState) {
         super.preRemoveSideEffects(pos, state)
-        (level as? ServerLevel)?.let { MailboxManager.unregisterMailbox(it, pos) }
+        (level as? ServerLevel)?.let { level ->
+            MailboxManager.unregisterMailbox(level, pos)
+            // Sprout Squad: mail still waiting for a free slot and Hero of the Garden rewards still to come were lost with it
+            level.getMailboxMailQueue().takeFor(pos).forEach { Containers.dropItemStack(level, pos.x.toDouble(), pos.y.toDouble(), pos.z.toDouble(), it) }
+            for (i in heroMailIndex..heroMailBuffer.lastIndex) {
+                heroRewards(heroMailBuffer[i], i).forEach { Containers.dropItemStack(level, pos.x.toDouble(), pos.y.toDouble(), pos.z.toDouble(), it) }
+            }
+            heroMailBuffer.clear()
+        }
     }
 
     override fun getUpdatePacket(): ClientboundBlockEntityDataPacket? {

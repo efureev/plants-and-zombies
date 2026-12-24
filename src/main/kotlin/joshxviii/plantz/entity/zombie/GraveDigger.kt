@@ -88,7 +88,11 @@ class GraveDigger(type: EntityType<out GraveDigger>, level: Level) : PazZombie(t
     override fun tick() {
         super.tick()
 
-        if (dugGraves >= maxGraves) {
+        // Sprout Squad: summoned with NBT (no finalizeSpawn) it had no graves to dig and left at once
+        if (maxGraves <= 0) {
+            if (!level().isClientSide) maxGraves = random.nextIntBetweenInclusive(2, 5)
+        }
+        else if (dugGraves >= maxGraves) {
             if(retreatDelay++ > 60) state = ZombieState.RETREATING
             return
         }

@@ -106,9 +106,6 @@ class BrownCoat(type: EntityType<out BrownCoat>, level: Level) : PazZombie(type,
         if (spawnReason != EntitySpawnReason.EVENT) equipZombieEquipment(random, difficulty.specialMultiplier + 0.1f)
 
         if (spawnReason != EntitySpawnReason.SPAWN_ITEM_USE) {
-            val spawnBalloons = (spawnReason != EntitySpawnReason.EVENT && spawnReason != EntitySpawnReason.REINFORCEMENT && y > level.seaLevel && random.nextFloat() < 0.02)
-            if (spawnBalloons) spawnWithBalloons()
-
             variant = BrownCoatVariant.pickForBiome(
                 level.getBiome(blockPosition()).`is`(PazTags.Biomes.HAS_BROWNCOAT_SNOW),
                 level.getBiome(blockPosition()).`is`(PazTags.Biomes.HAS_BROWNCOAT_DESERT),
@@ -116,6 +113,10 @@ class BrownCoat(type: EntityType<out BrownCoat>, level: Level) : PazZombie(type,
                 isShipwreckSpawn,
                 random
             )
+
+            // Sprout Squad: after the biome variant, which replaced the Balloon Zombie's look
+            val spawnBalloons = (spawnReason != EntitySpawnReason.EVENT && spawnReason != EntitySpawnReason.REINFORCEMENT && y > level.seaLevel && random.nextFloat() < 0.02)
+            if (spawnBalloons) spawnWithBalloons()
         }
 
         return data

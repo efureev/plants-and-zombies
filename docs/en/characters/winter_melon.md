@@ -20,7 +20,7 @@ A frost version of the [Melon Pult](melonpult.md) that lobs frozen melons and ch
 
 ## Abilities
 
-- Throws in a high arc, so it reaches targets behind walls, and aims ahead of moving targets.
+- Throws in a high arc, so it reaches targets behind walls, and aims ahead of moving targets. Under a roof, or at a target under one, it needs line of sight.
 - The impact pushes back and damages creatures within ~1.25 blocks; the closer they are, the more it hurts.
 - Chilled: −10% movement speed and −5% attack damage.
 - Targets zombies (mod and vanilla); a tamed one also targets other hostile mobs, except creepers.

@@ -145,6 +145,11 @@ class ZombieRaid(
         const val GARDEN_HERO_EFFECT_DURATION: Int = 72000
         const val COUNTDOWN_BEFORE_LOSS: Int = 200 //10 seconds
         const val MAXIMUM_WAVE_COUNT: Int = 20
+        private const val SPAWN_TRIES: Int = 20
+        /** Sprout Squad: directions looked at, 2 degrees (3 blocks) apart, before the ground around the flag counts as unfit. */
+        private const val SWEEP_TRIES: Int = 180
+        /** Sprout Squad: searches in a row, 5 seconds apart, that find no ground for a wave before the raid is called off. */
+        const val MAX_FAILED_SPAWNS: Int = 3
         private const val BOSS_CHANCE_GROWTH_FACTOR = 2.5f
         private const val WAVES_UNTIL_GUARANTEED_BOSS = 6f
         private const val BOSS_CHANCE_SPEED_BONUS_WINDOW_SECONDS = 60f
@@ -176,7 +181,19 @@ class ZombieRaid(
         zombieRaidEvent.progress = 0.0f
     }
 
+    /**
+     * Sprout Squad: with nobody near, the flag's chunk does not tick and the raid waits, as vanilla's raids do. It went
+     * on: the final wave ran out of time and was lost while the players were away, and looking for a spawn point kept
+     * loading chunks around the flag on the server thread. Players who left still lose the raid's HUD.
+     */
     fun tick(level: ServerLevel) {
+        if (!level.isPositionEntityTicking(center)) {
+            if (level.gameTime % 20L == 0L) {
+                updatePlayers(level)
+                rememberUnloadedRaiders(level)
+            }
+            return
+        }
         updateRaid(level)
         if (ticksActive % 20L == 0L) {
             updatePlayers(level)
@@ -189,7 +206,11 @@ class ZombieRaid(
         if (!isStopped()) (level.getBlockEntity(center) as? FlagBlockEntity)
             ?.setMaxHealth(isRaid = true, refill = status == ZombieRaidStatus.INIT)
 
-        if (status == ZombieRaidStatus.INIT) vanishAllWildPlants(level)
+        if (status == ZombieRaidStatus.INIT) {
+            // Sprout Squad: nowhere for a wave to come from (see callOffWithoutSpawn): said before anything is changed
+            if (findRandomSpawnPos(level, SPAWN_TRIES) == null && noSpawnGround) return callOffWithoutSpawn(level)
+            vanishAllWildPlants(level)
+        }
 
         if (isStopped()) return
         if (level.tickRateManager().isFrozen) return
@@ -227,8 +248,9 @@ class ZombieRaid(
             if (raidCooldownTicks <= 0) {
                 status = ZombieRaidStatus.ONGOING
                 raidCooldownTicks = PRE_RAID_TICKS
-                totalZombieHealth = 0f
-                totalBossHealth = 0f
+                // Sprout Squad: zombies left from the last wave stay in the total; with it at 0 the bar stood at 100 %
+                totalZombieHealth = remainingHealth { true }
+                totalBossHealth = remainingHealth { it }
             }
             else {
                 status = ZombieRaidStatus.NEXT_WAVE
@@ -321,15 +343,12 @@ class ZombieRaid(
             }
         }
 
+        rememberUnloadedRaiders(level)
+
         val zombies: MutableIterator<Map.Entry<Int, MutableSet<Zombie>>> = waveZombieMap.entries.iterator()
         val toRemove: HashSet<Zombie> = Sets.newHashSet<Zombie>()
         while (zombies.hasNext()) {
-            val (wave, zombieSet) = zombies.next()
-            val unloaded = zombieSet.filter { it.isRemoved && it.removalReason?.shouldSave() == true }
-            for (zombie in unloaded) {// keep track of raiders in unloaded chunks until they load back in
-                zombieSet.remove(zombie)
-                pendingRaiders[zombie.uuid] = RaiderRecord.save(zombie, wave)
-            }
+            val (_, zombieSet) = zombies.next()
             for (zombie in zombieSet) {
                 val zombiePos = zombie.blockPosition()
                 if (zombie.isRemoved || zombie.level().dimension() !== level.dimension() || this.center.distSqr(zombiePos) >= RAID_DISTANCE * RAID_DISTANCE * 2
@@ -348,6 +367,9 @@ class ZombieRaid(
                         zombie.setOnGround(true)
                     }
                 }
+                // Sprout Squad: joined in its finalizeSpawn (a summoned minion, a thrown Imp) but kept out of the level
+                // (its join event cancelled): it never ticks, and the wave could not be won
+                if (zombie.tickCount == 0 && !zombie.isAddedToLevel) toRemove.add(zombie)
                 if (zombie.tickCount <= 600) continue
                 if (level.getEntity(zombie.getUUID()) == null) toRemove.add(zombie)
             }
@@ -366,6 +388,22 @@ class ZombieRaid(
         }
     }
 
+    /**
+     * Keeps track of raiders in unloaded chunks until they load back in. Sprout Squad: also while the raid waits, when
+     * they all get unloaded.
+     */
+    private fun rememberUnloadedRaiders(level: ServerLevel) {
+        for ((wave, zombieSet) in waveZombieMap) {
+            for (zombie in zombieSet.filter { it.isUnloaded() }) {
+                zombieSet.remove(zombie)
+                pendingRaiders[zombie.uuid] = RaiderRecord.save(zombie, wave)
+                setDirty(level)
+            }
+        }
+    }
+
+    private fun Zombie.isUnloaded(): Boolean = isRemoved && removalReason?.shouldSave() == true
+
     fun absorbRaidOmen(player: ServerPlayer): Boolean {
         val effect = player.getEffect(PazEffects.ZOMBIE_OMEN)?: return false
         val amp = effect.amplifier+1f
@@ -376,7 +414,13 @@ class ZombieRaid(
     }
 
     fun spawnNextWave(level: ServerLevel, forceWaveType: WaveType? = null, forceBossType: BossType? = null) {
-        val pos = findRandomSpawnPos(level, 20) ?: return
+        val pos = findRandomSpawnPos(level, SPAWN_TRIES)
+        if (pos == null) {
+            // Sprout Squad: it kept trying for ever, and the raid could only be ended by breaking the flag
+            if (noSpawnGround && ++failedSpawns >= MAX_FAILED_SPAWNS) callOffWithoutSpawn(level)
+            return
+        }
+        failedSpawns = 0
         val creditsUnlocked = hasRaidStarterSeenCredits(level)
         val waveType = forceWaveType ?: WaveType.pickWaveType(this, creditsUnlocked)
         val bossType = forceBossType ?: if (random.nextFloat() < bossChance) BossType.pickBossType(this, waveType) else null
@@ -511,10 +555,7 @@ class ZombieRaid(
     private fun vanishAllZombies(level: ServerLevel) {
         waveZombieMap.values.forEach { zombies ->
             zombies.forEach { zombie ->
-                if (zombie is PazZombie) {
-                    level.sendParticles(ParticleTypes.LARGE_SMOKE, zombie.x, zombie.y, zombie.z, 10, 0.5, 0.5, 0.5, 0.02)
-                    zombie.discard()
-                }
+                if (zombie is PazZombie) zombie.vanish(level)
             }
         }
         pendingRaiders.clear()
@@ -621,7 +662,9 @@ class ZombieRaid(
 
     private fun raiderRecords(): List<RaiderRecord> =
         waveZombieMap.flatMap { (wave, zombies) ->
-            zombies.filter { it.isAlive && (!it.isRemoved || it.removalReason?.shouldSave() == true) }.map { RaiderRecord.save(it, wave) }
+            // Sprout Squad: isAlive is false for every removed entity, so a raider unloaded a moment ago was not saved, and
+            // after a restart its wave counted as beaten
+            zombies.filter { it.isAlive || it.isUnloaded() && it.health > 0f }.map { RaiderRecord.save(it, wave) }
         } + pendingRaiders.values
 
     private fun shouldSpawnNextWave(): Boolean {
@@ -666,21 +709,50 @@ class ZombieRaid(
         }
     }
 
+    /** Sprout Squad: spawn attempts in a row that found no ground, and whether the last one failed for that reason alone. */
+    private var failedSpawns = 0
+    private var noSpawnGround = false
+
+    /**
+     * Sprout Squad: ends a raid no wave can reach: a flag deep underground, high above the land or on an island in the
+     * void has no surface within [MAX_SPAWN_HEIGHT_DIFFERENCE] blocks of its height around it.
+     */
+    private fun callOffWithoutSpawn(level: ServerLevel) {
+        val message = Component.translatable("event.sproutsquad.zombie_raid.no_spawn").withStyle(ChatFormatting.RED)
+        zombieRaidEvent.players.forEach { it.sendSystemMessage(message) }
+        stop(level)
+    }
+
+    /** Sprout Squad: health of the raiders still alive, loaded or not, whose boss flag passes [ofBoss]. */
+    private fun remainingHealth(ofBoss: (Boolean) -> Boolean): Float =
+        waveZombieMap.values.sumOf { set -> set.filter { ofBoss(it.isBoss()) }.sumOf { it.getEffectiveRaidHealth().toDouble() } }.toFloat() +
+            pendingRaiders.values.filter { ofBoss(it.isBoss) }.sumOf { it.health.toDouble() }.toFloat()
+
+    /** Sprout Squad: whether this raid knows the zombie with this [uuid], loaded or not. */
+    fun hasRaider(uuid: UUID): Boolean = uuid in pendingRaiders || waveZombieMap.values.any { set -> set.any { it.uuid == uuid } }
+
     /** Find the center location for the zombies to spawn */
     private fun findRandomSpawnPos(level: ServerLevel, maxTries: Int): BlockPos? {
         val spawnPos = MutableBlockPos()
+        noSpawnGround = true
         val startAngle = random.nextFloat() * (Math.PI * 2).toFloat()
 
-        for (i in 0..<maxTries) {
-            val angle = startAngle + Math.PI.toFloat() * i / 8.0f
+        // Sprout Squad: the tries go round in 16 directions, 34 blocks apart, and missed a narrow strip of ground; so if they
+        // find nothing, every direction is looked at before the raid may be called off
+        for (i in 0..<maxTries + SWEEP_TRIES) {
+            val angle = startAngle + if (i < maxTries) Math.PI.toFloat() * i / 8.0f else (Math.PI * 2 / SWEEP_TRIES).toFloat() * (i - maxTries)
             val spawnX = center.x + Mth.floor(Mth.cos(angle.toDouble()) * SPAWN_DISTANCE)
             val spawnZ = center.z + Mth.floor(Mth.sin(angle.toDouble()) * SPAWN_DISTANCE)
+            // Sprout Squad: checked first, or looking at the ground there loads the chunk on the server thread
+            if (!level.isPositionEntityTicking(spawnPos.set(spawnX, center.y, spawnZ))) {
+                noSpawnGround = false // nobody is near that side: not the ground's fault
+                continue
+            }
             val spawnY = findSpawnSurfaceY(level, spawnX, spawnZ)
             if (abs(spawnY - center.y) > MAX_SPAWN_HEIGHT_DIFFERENCE) continue
             val pos = BlockPos(spawnX, spawnY - 1, spawnZ)
             if (level.getBlockState(pos).`is`(PazTags.BlockTags.INVALID_RAID_SPAWN)) continue
-            spawnPos.set(spawnX, spawnY, spawnZ)
-            if (level.isPositionEntityTicking(spawnPos)) return spawnPos
+            return spawnPos.set(spawnX, spawnY, spawnZ)
         }
         return null
     }
@@ -713,12 +785,13 @@ class ZombieRaid(
     }
 
     private fun findValidSpawnPos(level: ServerLevel, zombie: Zombie, x: Int, z: Int, originY: Int): BlockPos? {
+        if (!level.isPositionEntityTicking(BlockPos(x, originY, z))) return null // Sprout Squad: loads no chunk
         val y = findSpawnSurfaceY(level, x, z)
         if (abs(y - center.y) > MAX_SPAWN_HEIGHT_DIFFERENCE || abs(y - originY) > MAX_SPAWN_HEIGHT_DIFFERENCE) return null
         if (level.getBlockState(BlockPos(x, y - 1, z)).`is`(PazTags.BlockTags.INVALID_RAID_SPAWN)) return null
 
         val candidate = MutableBlockPos(x, y, z)
-        return if (level.isPositionEntityTicking(candidate) && canZombieSpawnAt(level, zombie, candidate)) candidate else null
+        return if (canZombieSpawnAt(level, zombie, candidate)) candidate else null
     }
 
     private fun findSpawnSurfaceY(level: ServerLevel, x: Int, z: Int): Int {

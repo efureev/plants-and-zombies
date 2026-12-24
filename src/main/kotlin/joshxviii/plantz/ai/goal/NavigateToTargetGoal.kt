@@ -25,9 +25,6 @@ class NavigateToTargetGoal(
     var path: Path? = null
     var lastCanUseCheck = 0L
     private var ticksUntilNextPathRecalculation = 0
-    private var pathedTargetX = 0.0
-    private var pathedTargetY = 0.0
-    private var pathedTargetZ = 0.0
     private var strafingTime = -1
     private var strafingClockwise = true
 
@@ -112,13 +109,7 @@ class NavigateToTargetGoal(
                 return
             }
 
-            recalculatePath(target)
-
-            val distSqr = distance * distance
-            when {
-                distSqr > 1024.0 -> ticksUntilNextPathRecalculation += 10
-                distSqr > 256.0  -> ticksUntilNextPathRecalculation += 5
-            }
+            if (!isTimeToRecalculatePath(target)) return
 
             val desired = getKeepAwayPosition(target, keepAwayDistance)
             val success = mob.navigation.moveTo(desired.x, desired.y, desired.z, speedModifier)
@@ -127,7 +118,7 @@ class NavigateToTargetGoal(
             return
         }
 
-        recalculatePath(target)
+        if (!isTimeToRecalculatePath(target)) return
 
         if (!mob.navigation.moveTo(target, speedModifier)) {
             ticksUntilNextPathRecalculation += 15
@@ -135,22 +126,14 @@ class NavigateToTargetGoal(
         ticksUntilNextPathRecalculation = adjustedTickDelay(ticksUntilNextPathRecalculation)
     }
 
-    private fun recalculatePath(target: LivingEntity) {
+    /**
+     * Sprout Squad: a new path every 4-10 ticks, later for a far target. The delay was counted but not used: a path was
+     * looked for every tick, a full search each time when the target cannot be reached.
+     */
+    private fun isTimeToRecalculatePath(target: LivingEntity): Boolean {
         strafingTime = -1
         ticksUntilNextPathRecalculation = max(ticksUntilNextPathRecalculation - 1, 0)
-
-        val needsRecalc =
-            (followingTargetEvenIfNotSeen || mob.sensing.hasLineOfSight(target)) &&
-            ticksUntilNextPathRecalculation <= 0 &&
-            (pathedTargetX == 0.0 && pathedTargetY == 0.0 && pathedTargetZ == 0.0 ||
-            target.distanceToSqr(pathedTargetX, pathedTargetY, pathedTargetZ) >= 1.0 ||
-            mob.random.nextFloat() < 0.05f)
-
-        if (!needsRecalc) return
-
-        pathedTargetX = target.x
-        pathedTargetY = target.y
-        pathedTargetZ = target.z
+        if (ticksUntilNextPathRecalculation > 0) return false
 
         ticksUntilNextPathRecalculation = 4 + mob.random.nextInt(7)
         val distSqr = mob.distanceToSqr(target)
@@ -158,6 +141,7 @@ class NavigateToTargetGoal(
             distSqr > 1024.0 -> ticksUntilNextPathRecalculation += 10
             distSqr > 256.0  -> ticksUntilNextPathRecalculation += 5
         }
+        return true
     }
 
     private fun createPathToDesiredPosition(target: net.minecraft.world.entity.LivingEntity): Path? {

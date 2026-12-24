@@ -13,6 +13,7 @@ import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.OwnableEntity
 import net.minecraft.world.entity.PathfinderMob
 import net.minecraft.world.entity.ai.attributes.Attributes
+import net.minecraft.world.entity.monster.Enemy
 import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.Vec3
 import java.util.function.Predicate
@@ -68,6 +69,8 @@ class BeamAttackGoal(
 
         for (target in candidates) {
             if (!usingEntity.canAttack(target as LivingEntity)) continue
+            // Sprout Squad: a plant's beam passes villagers, animals and other bystanders in its line
+            if (usingEntity is Plant && target !is Enemy && target !== usingEntity.target) continue
             val distToRay = distanceToLineSegment(target.eyePosition, start, end)
             val entityRadiusApprox = target.boundingBox.size / 2.0
             if (distToRay <= (beamWidth / 2.0 + entityRadiusApprox)) {
@@ -75,7 +78,9 @@ class BeamAttackGoal(
                 val damage : Float = usingEntity.attributes.getValue(Attributes.ATTACK_DAMAGE).toFloat() * damageMultiplier
                 val knockback : Double = usingEntity.attributes.getValue(Attributes.ATTACK_KNOCKBACK)
                 val source = usingEntity.damageSources().source(damageType, usingEntity,
-                    if (PazConfig.PLAYER_CREDIT_FOR_PLANT_KILLS && usingEntity is OwnableEntity) usingEntity.rootOwner else null)
+                    // Sprout Squad: a plant was null here, so what its beam killed dropped nothing that needs a killer. Not for
+                    // zombies: their beams would then hurt players by the difficulty (zombie_energy's scaling)
+                    (if (PazConfig.PLAYER_CREDIT_FOR_PLANT_KILLS && usingEntity is OwnableEntity) usingEntity.rootOwner else null) ?: usingEntity as? Plant)
 
                 if (target.hurtServer(usingEntity.level() as ServerLevel, source, damage)) {
                     afterHitEntityEffect(target)

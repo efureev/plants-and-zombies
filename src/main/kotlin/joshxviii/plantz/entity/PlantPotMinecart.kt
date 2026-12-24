@@ -58,6 +58,8 @@ class PlantPotMinecart(type: EntityType<out AbstractMinecart>, level: Level) : A
             val entity = plantType.create(serverLevel, EntityType.createDefaultStackConfig(serverLevel, itemStack, player), BlockPos.containing(this.position()), EntitySpawnReason.SPAWN_ITEM_USE, true, false)
                 ?: return InteractionResult.FAIL
             itemStack.get(DataComponents.ENTITY_DATA)?.loadInto(entity)
+            // Sprout Squad: with coopPlanting off the limit counts the owner's plants, so the owner is set first
+            if (entity is Plant) entity.setOwnerReference(net.minecraft.world.entity.EntityReference.of(player))
             if (entity is Plant && PazConfig.getEntityLimit(plantType) > -1 && !player.hasInfiniteMaterials() && entity.isOverEntityLimit()) {
                 player.sendOverlayMessage(Component.translatable("message.sproutsquad.entity_limit", plantType.description.copy().withStyle(ChatFormatting.RED)).withStyle(ChatFormatting.DARK_RED))
                 return InteractionResult.FAIL

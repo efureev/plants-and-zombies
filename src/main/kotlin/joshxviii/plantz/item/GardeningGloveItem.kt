@@ -96,7 +96,8 @@ class GardeningGloveItem(properties: Properties) : Item(properties) {
         val blockState = level.getBlockState(context.clickedPos)
         val cropAge = blockState.getValueOrElse(CropBlock.AGE, 0)
         val seedItem = blockState.getCloneItemStack(level, context.clickedPos, false).item
-        if (cropAge >= 7 && player != null) {
+        // Sprout Squad: crops only; melon and pumpkin stems have the same age and were broken
+        if (cropAge >= 7 && blockState.block is CropBlock && player != null) {
             if (isHolding) {
                 player.sendOverlayMessage(Component.translatable("message.sproutsquad.glove_full").withStyle(ChatFormatting.RED))
                 return InteractionResult.PASS

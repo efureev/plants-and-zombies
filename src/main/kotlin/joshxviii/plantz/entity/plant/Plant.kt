@@ -434,7 +434,9 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
         return if (this.hasSameOwner(target)) false
         else (target !is Plant && super.wantsToAttack(target, owner))
     }
+    // Sprout Squad: not its allies: a hypnotized zombie, which fights the others for the plants, and a player's machine
     override fun canAttack(target: LivingEntity): Boolean = super.canAttack(target) && !this.hasSameOwner(target)
+        && !(target is Enemy && target.isHypnotized()) && !dev.efureev.sproutsquad.machines.PlayerMachines.isPlayerMachine(target)
     override fun canUsePortal(ignorePassenger: Boolean): Boolean = super.canUsePortal(ignorePassenger) && !isAttached()
     fun isAttached(): Boolean = attachedEntity!=null
 
@@ -916,7 +918,7 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
         val entityLimit = PazConfig.getEntityLimit(type)
         if (entityLimit > -1) {
             val nearbySameTypePlants = level.allEntities.filter {
-                it is Plant && it.type == type && it.isAlive && (PazConfig.COOP_PLANTING || it.owner == this.owner) && this.blockPosition()
+                it is Plant && it.type == type && it.isAlive && (PazConfig.COOP_PLANTING || it.ownerReference == this.ownerReference) && this.blockPosition()
                     .distToCenterSqr(it.position()) < 32.0 * 32.0
             }.size
             return nearbySameTypePlants >= entityLimit

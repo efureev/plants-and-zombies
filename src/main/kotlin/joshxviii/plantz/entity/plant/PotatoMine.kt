@@ -47,6 +47,7 @@ class PotatoMine(type: EntityType<out ExplosivePlant>, level: Level) : Explosive
         destroyBlocks: Boolean,
         discardOnExplode: Boolean
     ) {
+        if (isRemoved) return // Sprout Squad: one blast, not one for each mob it touches in a tick
         super.explode(
             radius = 1f,
             sound = PazSounds.POTATOMINE_EXPLODE,

@@ -19,7 +19,7 @@ A mushroom that sprays toxic fumes through every enemy in a line in front of it.
 
 ## Abilities
 
-- The spray goes through all enemies along the line, so it hurts a whole column of zombies at once. It needs line of sight to its target.
+- The spray goes through all enemies along the line, so it hurts a whole column of zombies at once. It needs line of sight to its target. Players, pets and villagers in the way are not hurt.
 - Toxic II hurts twice as often as normal Toxic (every ~0.35 s) and twice as hard; see [Puff Shroom](puffshroom.md).
 - Sleeps while the sun is visible to it (daytime and open sky). In caves, under a roof or at night it is awake.
 - Targets zombies (mod and vanilla); a tamed one also targets other hostile mobs, creepers included.

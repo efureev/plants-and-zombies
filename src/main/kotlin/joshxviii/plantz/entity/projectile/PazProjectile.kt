@@ -227,7 +227,8 @@ abstract class PazProjectile(
         val target = hitResult.entity
         val serverLevel = this.level() as? ServerLevel?: return
         val owner = getOwner()
-        owner?.setLastHurtMob(target)
+        // Sprout Squad: the plant itself, not the player credited with the kill: the player's wolves went for its targets
+        (super.getOwner() as? LivingEntity)?.setLastHurtMob(target)
 
         // get damage from attribute
         val source = this.damageSources().source(damageType, this, owner)
@@ -384,6 +385,7 @@ abstract class PazProjectile(
         if (entity is Balloon && ((owner is Plant && entity.getLeashHolder() is Plant) || (owner is Enemy && entity.getLeashHolder() is Enemy))) return false
         if ((entity is Plant && owner is Plant && entity.owner !is Enemy) || (entity.`is`(PazTags.EntityTypes.ZOMBIE_RAIDERS) && owner.`is`(PazTags.EntityTypes.ZOMBIE_RAIDERS) && !owner.isHypnotized() && extractRootOwner(owner) !is Player && !PlayerMachines.isPlayerMachine(owner))) return false
         if (owner.hasSameRootOwner(entity)) return false
+        if (owner is Plant && entity is Enemy && entity.isHypnotized()) return false // Sprout Squad: an ally (Plant.canAttack)
         return super.canHitEntity(entity)
     }
 

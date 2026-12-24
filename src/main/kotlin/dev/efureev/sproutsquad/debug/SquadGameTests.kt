@@ -6,9 +6,12 @@ import dev.efureev.sproutsquad.content.plant.NeedleSpruceGameTests
 import dev.efureev.sproutsquad.content.plant.PoppyRattleGameTests
 import dev.efureev.sproutsquad.fixes.F2GameTests
 import dev.efureev.sproutsquad.fixes.F2WorldGameTests
+import dev.efureev.sproutsquad.fixes.FighterGameTests
+import dev.efureev.sproutsquad.fixes.ItemGameTests
 import dev.efureev.sproutsquad.fixes.OriginalBugsGameTests
 import dev.efureev.sproutsquad.fixes.OriginalGapsGameTests
 import dev.efureev.sproutsquad.fixes.PortGameTests
+import dev.efureev.sproutsquad.fixes.RaidGameTests
 import dev.efureev.sproutsquad.machines.MachinesGameTests
 import dev.efureev.sproutsquad.structures.StructuresGameTests
 import joshxviii.plantz.PazMain
@@ -182,6 +185,43 @@ object SquadGameTests {
         Test("structures_garden_shack", StructuresGameTests::gardenShack, structure = id("garden_shack/oak")),
         Test("structures_garden_shack_mailbox_in_new_chunk", StructuresGameTests::gardenShackMailboxInNewChunk),
         Test("structures_robo_junkyard", StructuresGameTests::roboJunkyard, maxTicks = 400, structure = id("robo_junkyard/yard")),
+        Test("raid_waits_with_nobody_near", RaidGameTests::waitsWithNobodyNear),
+        Test("raid_unloaded_raiders_are_saved", RaidGameTests::unloadedRaidersAreSaved),
+        Test("raid_called_off_without_ground", RaidGameTests::calledOffWithoutGround, maxTicks = 6000),
+        Test("raid_orphan_raider_leaves", RaidGameTests::orphanRaiderLeaves, maxTicks = 200),
+        Test("raid_known_raider_stays", RaidGameTests::knownRaiderStays, maxTicks = 200),
+        Test("raid_raider_outside_level_forgotten", RaidGameTests::raiderOutsideLevelForgotten),
+        Test("raid_leaving_zombie_drops_picked_up_gear", RaidGameTests::leavingZombieDropsPickedUpGear),
+        Test("raid_unloaded_zombie_drops_nothing", RaidGameTests::unloadedZombieDropsNothing),
+        Test("raid_mail_does_not_cut_hero_rewards_short", RaidGameTests::mailDoesNotCutHeroRewardsShort),
+        Test("raid_mail_stays_after_hero_rewards", RaidGameTests::mailStaysAfterHeroRewards),
+        Test("raid_stuck_mailbox_heals", RaidGameTests::stuckMailboxHeals),
+        Test("raid_removed_mailbox_drops_what_is_waiting", RaidGameTests::removedMailboxDropsWhatIsWaiting),
+        Test("raid_hero_rewards_add_up", RaidGameTests::heroRewardsAddUp),
+        Test("raid_broken_config_kept", RaidGameTests::brokenConfigKept),
+        Test("fight_raid_zombies_get_no_leader_bonus", FighterGameTests::raidZombiesGetNoLeaderBonus),
+        Test("fight_bosses_are_no_reinforcement", FighterGameTests::bossesAreNoReinforcement),
+        Test("fight_gone_minions_forgotten", FighterGameTests::goneMinionsForgotten),
+        Test("fight_loaded_ghost_passes_walls", FighterGameTests::loadedGhostPassesWalls),
+        Test("fight_balloon_browncoats_spawn", FighterGameTests::balloonBrowncoatsSpawn),
+        Test("fight_imp_thrown_from_the_side", FighterGameTests::impThrownFromTheSide),
+        Test("fight_summoned_grave_digger_stays", FighterGameTests::summonedGraveDiggerStays, maxTicks = 200),
+        Test("fight_plants_spare_hypnotized", FighterGameTests::plantsSpareHypnotized),
+        Test("fight_pults_throw_over_walls", FighterGameTests::pultsThrowOverWalls, maxTicks = 400, structure = id("gametest/lane")),
+        Test("fight_pults_under_roof_need_sight", FighterGameTests::pultsUnderRoofNeedSight, maxTicks = 400, structure = id("gametest/lane")),
+        Test("fight_pults_let_go_of_covered_targets", FighterGameTests::pultsLetGoOfCoveredTargets, maxTicks = 600, structure = id("gametest/lane")),
+        Test("fight_beam_hits_only_monsters", FighterGameTests::beamHitsOnlyMonsters),
+        Test("fight_one_blast_per_plant", FighterGameTests::oneBlastPerPlant),
+        Test("fight_own_plant_limit", FighterGameTests::ownPlantLimit),
+        Test("fight_shots_are_not_the_owners_hits", FighterGameTests::shotsAreNotTheOwnersHits),
+        Test("fight_burning_pea_goes_on", FighterGameTests::burningPeaGoesOn),
+        Test("item_recipes_can_be_sent", ItemGameTests::recipesCanBeSent),
+        Test("item_door_shield_keeps_shield", ItemGameTests::doorShieldKeepsShield),
+        Test("item_mailbox_dyes", ItemGameTests::mailboxDyes),
+        Test("item_no_old_loot_fields", ItemGameTests::noOldLootFields),
+        Test("item_alloy_drops", ItemGameTests::alloyDrops),
+        Test("item_glove_leaves_stems", ItemGameTests::gloveLeavesStems),
+        Test("item_watering_can_keeps_adventure_rules", ItemGameTests::wateringCanKeepsAdventureRules),
         Test("hang_watchdog_dumps_stuck_thread", HangWatchdogGameTests::dumpsStuckThread),
         Test("hang_watchdog_quiet_while_beating", HangWatchdogGameTests::quietWhileBeating),
         Test("hang_watchdog_skips_suspension", HangWatchdogGameTests::skipsSuspension),
