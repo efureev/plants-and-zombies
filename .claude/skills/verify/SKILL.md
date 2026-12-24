@@ -151,3 +151,21 @@ Run the items whose trigger the change touches.
   Check every claim about when the game draws or ticks in the 26.3 sources, not from memory (`Minecraft.disconnect`
   keeps drawing frames while the world saves). Test with a made-up clock: a beat right after a long gap, back-to-back
   GC pauses (`HangWatchdogGameTests`).
+- **A loot table or a modifier in it** (own, or one brought over from the original): 26.3 reads `condition` and `modifier`;
+  the old `conditions` / `functions` are ignored without a word, so the drop is wrong and no log says so. Search the
+  data for the old names and roll the table in a test (`ItemGameTests`).
+- **A recipe class of our own**: the server sends it to every client, so its serializer needs a working stream codec that
+  gives back an equal recipe; loading the data alone does not show a broken one. Encode and decode it in a test.
+- **A system tied to a place** (a raid, a machine network): decide what it does while nobody is near and its chunks are not
+  loaded, and what happens to its mobs when it ends without them. Check in the client: start it, `tp` 3000 blocks away
+  for 30 s, come back; then again, but quit the world while away (a waiting raid lost its unloaded zombies from the
+  save, `RaidGameTests.unloadedRaidersAreSaved`). `isAlive` is false for every removed entity, unloaded ones too.
+- **A test that counts dropped items while random loot falls too** (Mailbox rewards): count an item that no loot table
+  of the mod gives, or the test fails now and then.
+- **A target filter of a plant**: a plant's own `canAttack`, the shots in flight (`PazProjectile`), beams and blasts each pick
+  whom they hurt; a new ally or enemy has to be known to all of them.
+- **A GameTest that loads or forces chunks**: do not un-force them in its cleanup. The runner lets them go itself, and the
+  cleanup runs when the next test has already started, so that test never begins and the run hangs. Run GameTests
+  under the log watchdog too, not only the client.
+- **An autopilot script that comes back to a far place**: `positioned over <heightmap>` fails while the place is not loaded,
+  and the camera stays where it was. `tp` to plain coordinates first, wait, then use the heightmap.
