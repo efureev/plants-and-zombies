@@ -26,6 +26,7 @@ import net.minecraft.world.item.ItemStack
 import org.joml.Quaternionf
 import org.joml.Vector3f
 import kotlin.math.max
+import kotlin.math.min
 import kotlin.math.roundToInt
 
 object PlantProfile {
@@ -174,7 +175,13 @@ object PlantProfile {
         val known = itemStack != null && !itemStack.isEmpty
         val name = if (entity == null || !known) Component.literal("???") else type?.description ?: Component.empty()
         graphics.blit(RenderPipelines.GUI_TEXTURED, NAMEPLATE, centerX - (NAMEPLATE_WIDTH/2), y + NAME_Y - 1, 0f, 0f, NAMEPLATE_WIDTH, NAMEPLATE_HEIGHT, NAMEPLATE_WIDTH, NAMEPLATE_HEIGHT)
-        graphics.text(font, name.visualOrderText, centerX - (font.width(name)/2), y + NAME_Y, TEXT_COLOR, false)
+        // Sprout Squad: a name longer than the plate (translations) is drawn smaller, it ran over the page's edge
+        val nameScale = min(1f, (NAMEPLATE_WIDTH - 4f) / font.width(name).coerceAtLeast(1))
+        graphics.pose().pushMatrix()
+        graphics.pose().translate(centerX.toFloat(), y + NAME_Y + font.lineHeight * (1 - nameScale) / 2)
+        graphics.pose().scale(nameScale)
+        graphics.text(font, name.visualOrderText, -(font.width(name) / 2), 0, TEXT_COLOR, false)
+        graphics.pose().popMatrix()
 
         val health = if (entity == null || !known) "???" else "${(entity as? LivingEntity)?.maxHealth ?: 0f}"
         val sunCost = if (entity == null || !known) "???" else "${PazConfig.getSunCost(type)}"

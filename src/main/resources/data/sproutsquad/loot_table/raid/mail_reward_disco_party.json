@@ -50,6 +50,15 @@
           "weight": 3
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "sproutsquad:raid/disco/treasure"
+        }
+      ]
     }
   ],
   "random_sequence": "sproutsquad:raid/mail_reward_disco_party"

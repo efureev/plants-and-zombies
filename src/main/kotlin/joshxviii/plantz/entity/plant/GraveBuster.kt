@@ -62,6 +62,7 @@ class GraveBuster(type: EntityType<out Plant>, level: Level) : Plant(type, level
         }
 
         override fun doAction(): Boolean {
+            val rolls = SeedMutationManager.rollCount(graveBuster, graveBuster.random)
             val posBelow = graveBuster.blockPosition().below()
             val level = graveBuster.level() as? ServerLevel?: return false
             if (level.getBlockState(posBelow).`is`(PazBlocks.GRAVESTONE)) {

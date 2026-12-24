@@ -6,9 +6,6 @@ import joshxviii.plantz.entity.plant.Plant
 import joshxviii.plantz.entity.plant.saveAsCompoundTag
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
-import net.minecraft.world.InteractionHand
-import net.neoforged.neoforge.common.NeoForge
-import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent
 import net.minecraft.core.Vec3i
 import net.minecraft.core.component.DataComponents
 import net.minecraft.network.chat.Component
@@ -39,9 +36,6 @@ import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.pathfinder.Path
 import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.Vec3
-import com.mojang.logging.LogUtils
-import net.minecraft.util.ProblemReporter
-import net.minecraft.world.level.storage.TagValueInput
 import java.time.LocalDate
 import java.time.Month
 import java.time.MonthDay
@@ -76,56 +70,6 @@ object SeasonalEvents {
 
     fun isChristmas(): Boolean =
         isNear(MonthDay.of(Month.DECEMBER, 25))
-}
-
-interface PlantHeadAttachment {
-    fun `plantz$hasPlantOnHead`(): Boolean
-    fun `plantz$getPlant`(): Plant?
-    /** Synced entity id of the worn plant, or -1. Valid on both sides. */
-    fun `plantz$getPlantId`(): Int
-
-    fun `plantz$setPlant`(value: Plant?)
-    fun `plantz$getPlantData`(): CompoundTag
-    fun `plantz$setPlantData`(value: CompoundTag)
-    companion object {
-        fun register() {
-            NeoForge.EVENT_BUS.addListener(PlayerInteractEvent.RightClickBlock::class.java) { event ->
-                val player = event.entity
-                if (event.hand != InteractionHand.MAIN_HAND || !player.mainHandItem.isEmpty) return@addListener
-                val result = placeWornPlant(player, event.level, event.pos, event.hitVec.direction)
-                if (result != InteractionResult.PASS) {
-                    event.isCanceled = true
-                    event.cancellationResult = result
-                }
-            }
-        }
-
-        fun wornPlant(player: Player): Plant? =
-            player.level().getEntity((player as PlantHeadAttachment).`plantz$getPlantId`()) as? Plant
-
-        fun placeWornPlant(player: Player, level: Level, clickedPos: BlockPos, face: Direction): InteractionResult {
-            if (!player.isSecondaryUseActive || player.isSpectator || face != Direction.UP) return InteractionResult.PASS
-            val plant = wornPlant(player) ?: return InteractionResult.PASS
-            if (!plant.canPlaceOn(level.getBlockState(clickedPos))) return InteractionResult.PASS
-
-            val placePos = clickedPos.above()
-            val spaceFree = level.getBlockState(placePos).getCollisionShape(level, placePos).isEmpty
-            if (!spaceFree || !plant.hasRoomAt(level, placePos)) return InteractionResult.FAIL // Sprout Squad: tall plants
-            if (level.getEntitiesOfClass(Plant::class.java, AABB(placePos)).any { it !== plant }) {
-                if (!level.isClientSide) {
-                    player.sendOverlayMessage(Component.translatable("message.sproutsquad.already_planted").withStyle(ChatFormatting.RED))
-                }
-                return InteractionResult.FAIL
-            }
-            if (level.isClientSide) return InteractionResult.SUCCESS
-
-            plant.detachFromEntity()
-            plant.deltaMovement = Vec3.ZERO
-            plant.snapTo(Vec3.atBottomCenterOf(placePos))
-            plant.playSound(SoundEvents.HARNESS_UNEQUIP)// TODO custom sounds
-            return InteractionResult.SUCCESS_SERVER
-        }
-    }
 }
 
 data class HSV(

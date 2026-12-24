@@ -29,7 +29,7 @@ class LawnMowerSoundInstance(
     override fun canStartSilent(): Boolean = true
 
     override fun tick() {
-        if (mower.isRemoved || !mower.isMowing) {
+        if (mower.isRemoved || !mower.isActive) {
             finish()
             return
         }
@@ -59,7 +59,7 @@ object LawnMowerSoundManager {
         val soundManager = minecraft.soundManager
         level.entitiesForRendering().forEach { entity ->
             if (entity !is LawnMower) return@forEach
-            val mowing = entity.isMowing
+            val mowing = entity.isActive
             val existing = sounds[entity]
             if (existing == null && mowing) {
                 val sound = LawnMowerSoundInstance(entity)

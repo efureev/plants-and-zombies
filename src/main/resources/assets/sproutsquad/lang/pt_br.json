@@ -94,6 +94,10 @@
   "death.attack.paint": "%1$s se tornou uma obra de arte por %2$s",
 
   "options.sproutsquad.title": "Sprout Squad",
+  "options.sproutsquad.raid_music_channel": "Canal de Música da Invasão: %s",
+  "options.sproutsquad.raid_music_channel.music": "Música",
+  "options.sproutsquad.raid_music_channel.ambient": "Ambiente",
+  "options.sproutsquad.raid_music_channel.ui": "Interface",
   "options.sproutsquad.show_raid_ui": "Interface das Invasões: %s",
   "options.sproutsquad.show_sun_info": "Informação de Sóis: %s",
   "options.sproutsquad.split_item_tabs": "Separar Aba de Itens: %s",

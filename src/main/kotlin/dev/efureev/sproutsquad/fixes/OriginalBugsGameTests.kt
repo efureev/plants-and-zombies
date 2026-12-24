@@ -14,7 +14,7 @@ import joshxviii.plantz.ai.goal.WakeUpSleepingPlantsGoal
 import joshxviii.plantz.block.entity.FlagBlockEntity
 import joshxviii.plantz.block.entity.GravestoneBlockEntity
 import joshxviii.plantz.block.entity.MailboxBlockEntity
-import joshxviii.plantz.block.entity.MailboxManager
+import joshxviii.plantz.api.MailboxManager
 import joshxviii.plantz.block.entity.SunBatteryBlockEntity
 import joshxviii.plantz.entity.plant.Chomper
 import joshxviii.plantz.entity.plant.GraveBuster

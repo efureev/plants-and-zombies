@@ -36,6 +36,7 @@ object PazNetwork {
         registrar.playToServer(SendMailRequestPayload.ID, SendMailRequestPayload.STREAM_CODEC, ::handleSendMailPacket)
         registrar.playToServer(UpdateCollectionBoxPayload.ID, UpdateCollectionBoxPayload.STREAM_CODEC, ::handleUpdateCollectionBoxPacket)
         registrar.playToServer(UpdateLetterPayload.ID, UpdateLetterPayload.STREAM_CODEC, ::handleUpdateLetterPacket)
+        registrar.playToServer(ReleaseLawnMowerPayload.ID, ReleaseLawnMowerPayload.STREAM_CODEC, ::handleReleaseLawnMowerPacket)
 
         // Clientbound payloads (handlers are registered on the client, see PazClientNetwork)
         registrar.playToClient(SendMailResponsePayload.ID, SendMailResponsePayload.STREAM_CODEC)

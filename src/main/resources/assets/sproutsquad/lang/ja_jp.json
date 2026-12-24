@@ -94,6 +94,10 @@
   "death.attack.paint":"%1$sは%2$sによって芸術作品にされた",
 
   "options.sproutsquad.title": "Sprout Squad",
+  "options.sproutsquad.raid_music_channel": "襲撃音楽チャンネル：%s",
+  "options.sproutsquad.raid_music_channel.music": "音楽",
+  "options.sproutsquad.raid_music_channel.ambient": "環境音",
+  "options.sproutsquad.raid_music_channel.ui": "UI",
   "options.sproutsquad.show_raid_ui": "レイドUI：%s",
   "options.sproutsquad.show_sun_info": "太陽光表示：%s",
   "options.sproutsquad.split_item_tabs": "アイテムタブを分割：%s",

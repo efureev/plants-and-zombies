@@ -242,39 +242,6 @@ enum class WaveType(
         lootTableFn = { PazLootTables.MAIL_REWARD_WINTER },
         color = 0x00cbeb,
     ),
-    DISCO_PARTY(
-        minWave = 4,
-        maxWave = 15,
-        creditsRequired = false,
-        weightFn = { raid, credits ->
-            0.13f + (raid.zombieRaidOmenLevel * 0.04f)
-        },
-        spawnFn = { raid, credits ->
-            val wave = raid.currentWaveNumber()
-            val omen = raid.zombieRaidOmenLevel
-            listOf(
-                WaveSpawnEntry(
-                    PazEntities.BROWN_COAT,
-                    scaled(6.5f + wave * 1.4f, omen, credits, min = 5), {
-                        configureDiscoParty(it)
-                    }),
-                WaveSpawnEntry(
-                    PazEntities.IMP,
-                    scaled(3f + wave * 0.6f, omen, credits, min = 2), {
-                        configureDiscoParty(it)
-                    }),
-                WaveSpawnEntry(
-                    PazEntities.DISCO_ZOMBIE,
-                    if (wave > 2) scaled(0.4f + (wave - 2) * 0.35f, omen, credits) else 0
-                ),
-                WaveSpawnEntry(
-                    PazEntities.ELECTRIC_SLIDE,
-                    if (wave > 7) scaled(0.3f + wave * 0.2f, omen, credits, min = 0, max = 3) else 0,
-                ),
-            )
-        },
-        lootTableFn = { PazLootTables.MAIL_REWARD_DISCO }
-    ),
     ZOMBOWEEN(
         minWave = 4,
         maxWave = 11,

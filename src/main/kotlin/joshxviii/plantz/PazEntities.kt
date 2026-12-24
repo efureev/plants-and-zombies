@@ -134,8 +134,9 @@ object PazEntities {
     @JvmField val CHERRY_BOMB: EntityType<CherryBomb> = registerPlant(
         "cherrybomb",
         EntityType.Builder.of(::CherryBomb, MobCategory.AMBIENT),
-        width = 0.625f,
-        height = 0.75f,
+        width = 0.68f,
+        height = 0.78f,
+        eyeHeight = 0.35f,
         attributes = Plant.Companion.PlantAttributes(
             followRange = 3.75,
         )
@@ -153,30 +154,22 @@ object PazEntities {
     @JvmField val REPEATER: EntityType<Repeater> = registerPlant(
         "repeater",
         EntityType.Builder.of(::Repeater, MobCategory.AMBIENT),
-        attributes = Plant.Companion.PlantAttributes(
-            attackDamage = 1.0,
-        )
+        attributes = Plant.Companion.PlantAttributes()
     )
     @JvmField val ICE_PEA_SHOOTER: EntityType<IcePeaShooter> = registerPlant(
         "ice_peashooter",
         EntityType.Builder.of(::IcePeaShooter, MobCategory.AMBIENT),
-        attributes = Plant.Companion.PlantAttributes(
-            attackDamage = 1.0,
-        )
+        attributes = Plant.Companion.PlantAttributes()
     )
     @JvmField val FIRE_PEA_SHOOTER: EntityType<FirePeaShooter> = registerPlant(
         "fire_peashooter",
         EntityType.Builder.of(::FirePeaShooter, MobCategory.AMBIENT).fireImmune(),
-        attributes = Plant.Companion.PlantAttributes(
-            attackDamage = 1.25,
-        )
+        attributes = Plant.Companion.PlantAttributes()
     )
     @JvmField val ELECTRIC_PEA_SHOOTER: EntityType<ElectricPeaShooter> = registerPlant(
         "electric_peashooter",
         EntityType.Builder.of(::ElectricPeaShooter, MobCategory.AMBIENT),
-        attributes = Plant.Companion.PlantAttributes(
-            attackDamage = 1.0,
-        )
+        attributes = Plant.Companion.PlantAttributes()
     )
     @JvmField val CACTUS: EntityType<Cactus> = registerPlant(
         "cactus",
@@ -377,8 +370,9 @@ object PazEntities {
     )
     @JvmField val SQUASH: EntityType<Squash> = registerPlant(
         "squash", EntityType.Builder.of(::Squash, MobCategory.AMBIENT),
-        width = 0.8f,
-        height = 0.9f,
+        width = 0.98f,
+        height = 1.1f,
+        eyeHeight = 0.68f,
         attributes = Plant.Companion.PlantAttributes(
             attackDamage = 10.0,
             maxHealth = 35.0,

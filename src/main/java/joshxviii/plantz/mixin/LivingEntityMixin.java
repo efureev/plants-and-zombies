@@ -15,9 +15,6 @@ import joshxviii.plantz.raid.GardenHeroRewards;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -49,7 +46,22 @@ import joshxviii.plantz.PazEffectFlags;
 import joshxviii.plantz.neoforge.PazSyncedData;
 
 @Mixin(LivingEntity.class)
-abstract public class LivingEntityMixin implements PlantHeadAttachment, GardenHeroRewards, PazEffectFlags {
+abstract public class LivingEntityMixin implements PlantHeadAttachment, GardenHeroRewards, PazEffectFlags, joshxviii.plantz.item.RailGrindHolder {
+
+    @Unique
+    private joshxviii.plantz.item.RailGrindState plantz$grindState = null;
+
+    @Override
+    public joshxviii.plantz.item.RailGrindState plantz$getGrindState() { return plantz$grindState; }
+
+    @Override
+    public void plantz$setGrindState(joshxviii.plantz.item.RailGrindState value) { plantz$grindState = value; }
+
+    @Inject(method = "travel", at = @At("HEAD"), cancellable = true)
+    private void plantz$railGrind(Vec3 input, CallbackInfo ci) {
+        LivingEntity self = (LivingEntity) (Object) this;
+        if (self.isLocalInstanceAuthoritative() && joshxviii.plantz.item.RailGrinding.tick(self)) ci.cancel();
+    }
 
 
 
@@ -68,8 +80,6 @@ abstract public class LivingEntityMixin implements PlantHeadAttachment, GardenHe
 
     @Unique
     private List<CompletedWave> completedRaidWaveList = new ArrayList<>();
-    @Unique
-    private @Nullable Plant plantEntity = null;
 
     @Override
     public @Nullable Plant plantz$getPlantPointer() {
@@ -77,8 +87,8 @@ abstract public class LivingEntityMixin implements PlantHeadAttachment, GardenHe
     }
 
     @Override
-    public void plantz$setPlant(@Nullable Plant value) {
-        plantEntity = value;
+    public void plantz$setPlantPointer(@Nullable Plant value) {
+        plantz$wornPlant = value;
         PazSyncedData.HEAD_PLANT_ID.set(((Entity) (Object) this), value == null ? -1 : value.getId());
     }
 
@@ -183,12 +193,8 @@ abstract public class LivingEntityMixin implements PlantHeadAttachment, GardenHe
         output.putBoolean("sproutsquad:IsFrozen", PazSyncedData.FROZEN.get(self));
         output.putBoolean("sproutsquad:IsButtered", PazSyncedData.BUTTERED.get(self));
         output.store("sproutsquad:PaintedColor", Codec.unboundedMap(Codec.INT, Codec.INT), PazSyncedData.PAINTED_COLORS.get(self));
-        // Sprout Squad: the copy of the worn plant follows the live plant; it stayed as it was when put on, so a relog
-        // brought back its health, its sun and a broken pumpkin armor
-        if (this.plantz$hasPlantOnHead() && plantEntity != null) plantData = plantEntity.wearerSnapshot();
-        if (!this.plantz$getPlantData().isEmpty()) {
-            output.store("sproutsquad:AttachedPlant", CompoundTag.CODEC, this.plantz$getPlantData());
-        }
+        CompoundTag wornPlant = PlantHeadAttachment.dataToSave(self);
+        if (wornPlant != null) output.store("sproutsquad:AttachedPlant", CompoundTag.CODEC, wornPlant);
         if (self instanceof ServerPlayer) output.store("sproutsquad:CompletedWaveList", Codec.list(CompletedWave.Companion.getCODEC()), this.plantz$getWaveList());
     }
     @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
@@ -199,7 +205,8 @@ abstract public class LivingEntityMixin implements PlantHeadAttachment, GardenHe
         PazSyncedData.FROZEN.set(self, input.getBooleanOr("sproutsquad:IsFrozen", false));
         PazSyncedData.BUTTERED.set(self, input.getBooleanOr("sproutsquad:IsButtered", false));
         PazSyncedData.PAINTED_COLORS.set(self, input.read("sproutsquad:PaintedColor", Codec.unboundedMap(Codec.INT, Codec.INT)).orElseGet(HashMap::new));
-        plantz$setPlantData(input.read("sproutsquad:AttachedPlant", CompoundTag.CODEC).orElseGet(CompoundTag::new));
+        // spawned on the next server tick by PlantHeadAttachment.tickWearer
+        plantz$setPendingPlant(input.read("sproutsquad:AttachedPlant", CompoundTag.CODEC).orElseGet(CompoundTag::new));
         if (self instanceof ServerPlayer) {
             plantz$setWaveList(input.read("sproutsquad:CompletedWaveList", Codec.list(CompletedWave.Companion.getCODEC())).map(java.util.ArrayList::new).orElseGet(java.util.ArrayList::new));
         }

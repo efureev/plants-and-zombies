@@ -10,7 +10,7 @@ import joshxviii.plantz.ai.ZombieState
 import joshxviii.plantz.block.MailboxBlock
 import joshxviii.plantz.block.MailboxState
 import joshxviii.plantz.block.entity.MailboxBlockEntity
-import joshxviii.plantz.block.entity.getMailboxMailQueue
+import joshxviii.plantz.api.getMailboxMailQueue
 import joshxviii.plantz.raid.CompletedWave
 import joshxviii.plantz.raid.GardenHeroRewards
 import joshxviii.plantz.raid.WaveType

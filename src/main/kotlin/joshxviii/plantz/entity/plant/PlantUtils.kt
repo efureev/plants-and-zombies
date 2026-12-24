@@ -242,6 +242,8 @@ fun Plant.pumpkinSeedInteraction(itemStack: ItemStack, cantAfford: Boolean, play
                 remove("CustomName")
                 remove("sproutsquad:State")
                 remove("sproutsquad:Cooldown")
+                remove("sproutsquad:ReceivedSun")
+                remove("sproutsquad:ReceivedWater")
                 // Sprout Squad: the new plant keeps its own attributes (it got the Pumpkin's: speed 0, its damage, its range)
                 remove("attributes")
             }

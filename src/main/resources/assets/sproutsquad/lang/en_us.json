@@ -95,6 +95,10 @@
   "death.attack.paint": "%1$s was turned into an art piece by %2$s",
 
   "options.sproutsquad.title": "Sprout Squad",
+  "options.sproutsquad.raid_music_channel": "Raid Music Channel: %s",
+  "options.sproutsquad.raid_music_channel.music": "Music",
+  "options.sproutsquad.raid_music_channel.ambient": "Ambient",
+  "options.sproutsquad.raid_music_channel.ui": "UI",
   "options.sproutsquad.show_raid_ui": "Raid UI: %s",
   "options.sproutsquad.show_sun_info": "Sun Info HUD: %s",
   "options.sproutsquad.split_item_tabs": "Split Item Tabs: %s",
@@ -639,6 +643,20 @@
   "sproutsquad.subtitles.music.raid.pirate": "Raid music plays",
   "sproutsquad.subtitles.music.raid.army": "Raid music plays",
   "sproutsquad.subtitles.music.raid.league": "Raid music plays",
+  "sproutsquad.subtitles.entity.bonkchoy.windup": "Bonk Choy winds up",
+  "sproutsquad.subtitles.entity.bonkchoy.hardpunch": "Bonk Choy lands a heavy punch",
+  "sproutsquad.subtitles.entity.bonkchoy.lightpunch": "Bonk Choy punches",
+  "sproutsquad.subtitles.entity.engineer.build": "Engineer builds",
+  "sproutsquad.subtitles.entity.lawn_mower.start": "Lawn Mower starts",
+  "sproutsquad.subtitles.entity.lawn_mower.mow": "Lawn Mower runs",
+  "sproutsquad.subtitles.entity.plant.create_sun": "Plant makes sun",
+  "sproutsquad.subtitles.entity.plant.generate_sun": "Plant gathers sun",
+  "sproutsquad.subtitles.entity.plant.glow": "Plant glows",
+  "sproutsquad.subtitles.entity.plant.hurt": "Plant hurt",
+  "sproutsquad.subtitles.entity.sun.pickup": "Sun collected",
+  "sproutsquad.subtitles.item.roller_skates.grind": "Roller Skates grind a rail",
+  "sproutsquad.subtitles.item.roller_skates.grind_start": "Roller Skates catch a rail",
+  "sproutsquad.subtitles.music.raid.disco": "Raid music plays",
   "sproutsquad.subtitles.music.raid.zomboss": "Raid music plays",
 
   "item.sproutsquad.smooth_brainz_alloy_block": "Smooth Brainz Alloy",
@@ -661,5 +679,6 @@
   "advancements.sproutsquad.find_garden_shack.description": "Find a Garden Shack",
   "filled_map.sproutsquad.robo_junkyard": "Robo Junkyard Map",
   "advancements.sproutsquad.find_robo_junkyard": "Spare Parts",
-  "advancements.sproutsquad.find_robo_junkyard.description": "Find a Robo Junkyard"
+  "advancements.sproutsquad.find_robo_junkyard.description": "Find a Robo Junkyard",
+  "config.jade.plugin_sproutsquad.plant_tier_name": "Plant Tier"
 }

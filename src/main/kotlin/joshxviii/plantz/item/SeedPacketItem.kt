@@ -148,7 +148,8 @@ class SeedPacketItem(properties: Properties) : Item(properties) {
                 face == Direction.UP
             )?: return InteractionResult.FAIL
             entityData.loadInto(entity)
-            (entity as? Plant)?.applyAffinity(healToFull = true)
+            // Sprout Squad: not for a glove that moves a plant (it healed it for free)
+            (entity as? Plant)?.applyAffinity(healToFull = consumeItem)
 
             if (entity is Plant) {
 

@@ -43,6 +43,15 @@
           "weight": 3
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "sproutsquad:raid/army/treasure"
+        }
+      ]
     }
   ],
   "random_sequence": "sproutsquad:raid/mail_reward_army"

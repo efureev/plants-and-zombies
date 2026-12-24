@@ -8,9 +8,7 @@ import joshxviii.plantz.ai.control.PazMoveControl
 import joshxviii.plantz.ai.goal.FlyingPathfindingGoal
 import joshxviii.plantz.ai.pathfinding.PazFlyingPathNavigation
 import joshxviii.plantz.ai.pathfinding.PazGroundPathNavigation
-import joshxviii.plantz.raid.isActiveInRaid
-import joshxviii.plantz.raid.BossType
-import joshxviii.plantz.raid.PazZombieGroupData
+import joshxviii.plantz.raid.*
 import joshxviii.plantz.raid.ZombieRaid.Companion.RAID_DISTANCE
 import net.minecraft.core.BlockPos
 import net.minecraft.core.particles.BlockParticleOption
@@ -614,10 +612,12 @@ abstract class PazZombie(type: EntityType<out PazZombie>, level: Level) : Zombie
         spawnReason: EntitySpawnReason,
         groupData: SpawnGroupData?
     ): SpawnGroupData? {
+        val groupPaz = groupData as? PazZombieGroupData ?: PazZombieGroupData()
         val newData = PazZombieGroupData(
-            isRaider = (groupData as? PazZombieGroupData)?.isRaider ?: false,
-            isCountedTowardRaidHealth = (groupData as? PazZombieGroupData)?.isCountedTowardRaidHealth ?: false,
-            ignoreFlag = (groupData as? PazZombieGroupData)?.ignoreFlag ?: false,
+            isRaider = groupPaz.isRaider,
+            isBoss = groupPaz.isBoss,
+            isCountedTowardRaidHealth = groupPaz.isCountedTowardRaidHealth,
+            ignoreFlag = groupPaz.ignoreFlag,
             // Sprout Squad: isBaby was read before it is set, so no zombie ever spawned as a baby
             isBaby = canSpawnAsBaby() && ((groupData as? ZombieGroupData)?.isBaby ?: Zombie.getSpawnAsBabyOdds(level.random))
         )
@@ -628,7 +628,7 @@ abstract class PazZombie(type: EntityType<out PazZombie>, level: Level) : Zombie
             val serverLevel = level() as ServerLevel
             val raid = serverLevel.getZombieRaids().getNearbyRaid(blockPosition(), RAID_DISTANCE)
             this.setCountHealth(newData.isCountedTowardRaidHealth)
-            raid?.joinRaid(serverLevel, this)
+            raid?.joinRaid(serverLevel, this, true, joinAsBoss = newData.isBoss)
         }
         (this as? ZombieRaider)?.`plantz$setIgnoreFlag`(newData.ignoreFlag)
 

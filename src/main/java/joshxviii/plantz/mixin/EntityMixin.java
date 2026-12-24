@@ -2,6 +2,7 @@ package joshxviii.plantz.mixin;
 
 import joshxviii.plantz.PazComponents;
 import joshxviii.plantz.PazWorldGen;
+import joshxviii.plantz.entity.projectile.PazProjectile;
 import joshxviii.plantz.item.RollerSkatesItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
@@ -11,6 +12,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.entity.projectile.ProjectileDeflection;
+import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.item.component.BlocksAttacks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
@@ -44,6 +46,13 @@ public abstract class EntityMixin {
             CallbackInfoReturnable<ProjectileDeflection> cir
     ) {
         if (!((Object) this instanceof LivingEntity entity)) return;
+        // Sprout Squad: only shots bounce back (arrows, tridents, the mod's peas and spikes); fireballs, potions, wind
+        // charges and pearls were sent back too and now hit the blocker, as vanilla shields have them
+        if (!(projectile instanceof AbstractArrow) && !(projectile instanceof PazProjectile)) return;
+        // Sprout Squad: piercing projectiles go through, as vanilla shields let them (and as the original's changelog says
+        // for Block Projectile items); they were sent back
+        if (projectile instanceof AbstractArrow arrow && arrow.getPierceLevel() > 0) return;
+        if (projectile instanceof PazProjectile pazProjectile && pazProjectile.getPierceLevel() > 0) return;
 
         var blockingItem = entity.getItemBlockingWith();
         var wornBlocker = entity.getItemBySlot(EquipmentSlot.CHEST);

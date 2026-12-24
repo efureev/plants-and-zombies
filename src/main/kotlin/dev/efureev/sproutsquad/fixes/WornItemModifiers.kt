@@ -24,7 +24,7 @@ object WornItemModifiers {
         val old = event.from.item
         val new = event.to.item
         when (event.slot) {
-            EquipmentSlot.FEET -> if (old is RollerSkatesItem && new !is RollerSkatesItem) old.removeModifiers(entity)
+            EquipmentSlot.FEET -> if (old is RollerSkatesItem && new !is RollerSkatesItem) RollerSkatesItem.removeModifiers(entity)
             EquipmentSlot.HEAD -> if (old is FootballHelmetItem && new !is FootballHelmetItem) old.removeModifiers(entity)
             else -> {}
         }

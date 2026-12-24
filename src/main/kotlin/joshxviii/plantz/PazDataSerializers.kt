@@ -41,12 +41,15 @@ object PazDataSerializers {
     @JvmField val GNOME_SOUND_VARIANT = EntityDataSerializer.forValueType<GnomeSoundVariant>(GnomeSoundVariant.STREAM_CODEC)
 
     fun initialize() {
+        Registry.register(NeoForgeRegistries.ENTITY_DATA_SERIALIZERS, pazResource("marigold_colors"), MARIGOLD_COLORS)
         Registry.register(NeoForgeRegistries.ENTITY_DATA_SERIALIZERS, pazResource("paint_colors"), DATA_PAINT_COLORS)
         Registry.register(NeoForgeRegistries.ENTITY_DATA_SERIALIZERS, pazResource("dye_color"), DATA_DYE_COLOR)
         Registry.register(NeoForgeRegistries.ENTITY_DATA_SERIALIZERS, pazResource("plant_state"), DATA_PLANT_STATE)
+        Registry.register(NeoForgeRegistries.ENTITY_DATA_SERIALIZERS, pazResource("plant_tier"), DATA_PLANT_TIER)
         Registry.register(NeoForgeRegistries.ENTITY_DATA_SERIALIZERS, pazResource("zombie_state"), DATA_ZOMBIE_STATE)
         Registry.register(NeoForgeRegistries.ENTITY_DATA_SERIALIZERS, pazResource("brown_coat_variant"), BROWN_COAT_VARIANT)
         Registry.register(NeoForgeRegistries.ENTITY_DATA_SERIALIZERS, pazResource("imp_variant"), IMP_VARIANT)
+        Registry.register(NeoForgeRegistries.ENTITY_DATA_SERIALIZERS, pazResource("digger_variant"), DIGGER_VARIANT)
         Registry.register(NeoForgeRegistries.ENTITY_DATA_SERIALIZERS, pazResource("all_star_variant"), ALL_STAR_VARIANT)
         Registry.register(NeoForgeRegistries.ENTITY_DATA_SERIALIZERS, pazResource("robo_zombie_variant"), ROBO_ZOMBIE_VARIANT)
         Registry.register(NeoForgeRegistries.ENTITY_DATA_SERIALIZERS, pazResource("super_brainz_variant"), SUPER_BRAINZ_VARIANT)

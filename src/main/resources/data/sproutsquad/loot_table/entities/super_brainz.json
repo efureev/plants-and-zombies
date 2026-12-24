@@ -6,10 +6,6 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "condition": {
-            "type": "minecraft:random_chance",
-            "chance": 0.7
-          },
           "modifier": [
             {
               "count": {

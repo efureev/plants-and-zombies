@@ -131,8 +131,8 @@ class ZombieRaid(
          * on a check tick and so ran about once in 20 waves.
          */
         fun isPanicCheck(waveTimer: Int): Boolean = waveTimer in PANIC_START_TIME - 19..PANIC_START_TIME
-        const val MIN_PANIC_DISTANCE: Int = 8
-        const val MAX_PANIC_DISTANCE: Int = 28
+        const val MIN_PANIC_DISTANCE: Int = 6
+        const val MAX_PANIC_DISTANCE: Int = 12
 
         const val FLAG_MAX_HEALTH: Int = 500
 

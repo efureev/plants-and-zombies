@@ -3,7 +3,7 @@ package joshxviii.plantz.item
 import joshxviii.plantz.PazComponents
 import joshxviii.plantz.inventory.AlmanacMenu
 import joshxviii.plantz.item.component.AlmanacDataComponent
-import net.fabricmc.fabric.api.menu.v1.ExtendedMenuProvider
+import joshxviii.plantz.neoforge.ExtendedMenuProvider
 import net.minecraft.network.chat.Component
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.sounds.SoundEvents

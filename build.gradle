@@ -91,6 +91,9 @@ dependencies {
 	// built-in vanilla biome set, which the IDE-only Bootstrap.validate() rejects.
 	localRuntime "maven.modrinth:terrablender:${project.terrablender_version}"
 	compileOnly "maven.modrinth:iris:${project.iris_version}"
+	compileOnly "maven.modrinth:jade:${project.jade_version}"
+	// ./gradlew runClient -Pjade: the dev client with Jade, to look at our plugin (joshxviii.plantz.compat.jade)
+	if (project.hasProperty('jade')) localRuntime "maven.modrinth:jade:${project.jade_version}"
 }
 
 var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {

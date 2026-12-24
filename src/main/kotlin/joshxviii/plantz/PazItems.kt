@@ -510,6 +510,7 @@ object PazItems {
 
     /** Custom data components shown in item tooltips (Fabric: ItemComponentTooltipProviderRegistry). */
     fun registerTooltipAppenders(event: RegisterTooltipAppendersEvent) {
+        event.registerComponentAppenderBeforeAll(PazComponents.REWARD_LETTER_DATA, TooltipAppender.createComponentAppender(PazComponents.REWARD_LETTER_DATA))
         event.registerComponentAppenderBeforeAll(PazComponents.PROTECTS_HEAD, TooltipAppender.createComponentAppender(PazComponents.PROTECTS_HEAD))
         event.registerComponentAppenderBeforeAll(PazComponents.WORN_BODY_BLOCKER, TooltipAppender.createComponentAppender(PazComponents.WORN_BODY_BLOCKER))
         event.registerComponentAppenderAfterAll(PazComponents.DOOR_SHIELD, TooltipAppender.createComponentAppender(PazComponents.DOOR_SHIELD))
@@ -519,6 +520,7 @@ object PazItems {
         event.registerComponentAppenderAfterAll(PazComponents.SUN_COST, TooltipAppender.createComponentAppender(PazComponents.SUN_COST))
         event.registerComponentAppenderAfterAll(PazComponents.BRAINZ_ALLOY_COST, TooltipAppender.createComponentAppender(PazComponents.BRAINZ_ALLOY_COST))
         event.registerComponentAppenderAfterAll(PazComponents.LETTER_DATA, TooltipAppender.createComponentAppender(PazComponents.LETTER_DATA))
+        event.registerComponentAppenderAfterAll(PazComponents.ALMANAC_DATA, TooltipAppender.createComponentAppender(PazComponents.ALMANAC_DATA))
     }
 
     /** Fabric: DefaultItemComponentEvents.MODIFY. */

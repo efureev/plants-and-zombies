@@ -87,8 +87,6 @@ import kotlin.text.lowercase
  */
 abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(type, level) {
     companion object {
-        /** How long a worn plant waits for its wearer to show up before it drops (Sprout Squad). */
-        const val WEARER_MISSING_TICKS = 40
         val LOGGER: Logger = LoggerFactory.getLogger(Plant::class.java)
         private const val NUTRIENT_SUPPLY_MAX = 160  // ticks before suffocating when on invalid ground
 
@@ -318,9 +316,6 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
         noPhysics = true
     }
 
-    /** Ticks the wearer of this plant has not been found (see [tick]). */
-    private var wearerMissingTicks = 0
-
     fun removeOnHeadEffects() {
         getAttribute(Attributes.SCALE)?.removeModifier(LEGACY_ON_HEAD_SCALE)
         noPhysics = false
@@ -424,6 +419,9 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
         super.readAdditionalSaveData(input)
         entityData.set(PLANT_TIER, PlantTier.fromOrdinal(input.getInt("tier").getOrElse { 0 }))
         applyAffinity()
+        // Sprout Squad: read again now that the tier has raised the maximum: vanilla cut it to the one of a plant without
+        // a tier, so a tiered plant lost health with every load
+        health = input.getFloatOr("Health", maxHealth)
         classicMode = input.getBooleanOr("classic_mode", false)
         receivedSun = input.getInt("sproutsquad:ReceivedSun").getOrElse { 0 }
         receivedWater = input.getInt("sproutsquad:ReceivedWater").getOrElse { 0 }
@@ -612,28 +610,12 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
         return result
     }
 
-    // Sprout Squad: also while it waits for a missing wearer (see tick), so it does not fall away meanwhile
-    override fun getDefaultGravity(): Double = if (attachedPlayerReference != null) 0.0 else super.getDefaultGravity()
-    override fun doPush(entity: Entity) { if (!clampToGrid()) super.doPush(entity) }
+    override fun getDefaultGravity(): Double = if (isAttached()) 0.0 else super.getDefaultGravity()
+    override fun doPush(entity: Entity) { if ((canWalk() || isOverlappingWithOther()) && !isAttached()) super.doPush(entity) }
     override fun isAffectedByBlocks(): Boolean = if (isAttached()) !isRemoved else super.isAffectedByBlocks()
 
     override fun tick() {
         super.tick()
-        // Sprout Squad: a plant whose wearer is gone without taking it along (a portal, a conversion, a despawn) kept
-        // the on-head state: no collisions, but gravity again, so it fell through the world. After a short wait (the
-        // wearer may be in a chunk that is still loading) it drops as its seed packet, as when the helmet comes off.
-        if (!level().isClientSide && attachedPlayerReference != null && attachedEntity == null) {
-            if (++wearerMissingTicks >= WEARER_MISSING_TICKS) {
-                attachedPlayerReference = null
-                removeOnHeadEffects()
-                if (dropAsSeedPacketItem(force = true, dropPumpkin = true)) playSound(SoundEvents.ROOTED_DIRT_BREAK)
-                return
-            }
-        } else wearerMissingTicks = 0
-        attachedEntity?.positionPlant(this)
-        if (attachedEntity?.canWearPlant() == false) {
-            if(dropAsSeedPacketItem(force = true, dropPumpkin = true)) playSound(SoundEvents.ROOTED_DIRT_BREAK)
-        }
         val level = this.level()
         if (level is ServerLevel && isAttached() && !tickAttachment(level)) return
         attachedEntity?.positionPlant(this)
@@ -991,14 +973,11 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
         return false
     }
 
-    // whether another plant is overlapping with this one
-    private fun isOverlappingWithOther(pos: BlockPos): Boolean {
-        val otherPlantsAtPos = level().getEntitiesOfClass(Plant::class.java, AABB(pos)) { it != this }
-        otherPlantsAtPos.forEach {
-            if (!it.isAlive || it.isDeadOrDying) return@forEach // Sprout Squad: was return false, which skipped the other plants
-            if(boundingBox.intersects(it.boundingBox)) return true
-        }
-        return false
+    // whether another plant is in the same block space as this one
+    fun isOverlappingWithOther(): Boolean {
+        if (canWalk() || rolling) return false
+        val otherPlantsAtPos = level().getEntitiesOfClass(Plant::class.java, AABB(blockPosition())) { it != this }
+        return otherPlantsAtPos.any { !(it.canWalk() || it.rolling) && it.isAlive && !it.isDeadOrDying && boundingBox.clampSize().intersects(it.boundingBox.clampSize()) }
     }
 
     override fun finalizeSpawn(
@@ -1107,28 +1086,19 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
     }
 
     fun attachToEntity(entity: LivingEntity): Boolean {
-        if (level().isClientSide) return false
-        if (entity.tryToSetPlantOnHead(wearerSnapshot())) {
-            (entity as PlantHeadAttachment).`plantz$setPlant`(this)
-            attachedEntity = entity
-            return true
-        }
-        return false
+        if (level().isClientSide || isRemoved || isAttached()) return false
+        if (entity.level() !== level() || !entity.canWearPlant() || PlantHeadAttachment.hasWornPlant(entity)) return false
+        stopRiding()
+        restoreAttachment(entity)
+        entity.positionPlant(this)
+        onAttachmentChanged()
+        return true
     }
 
-    /** The plant as its wearer saves it (`sproutsquad:AttachedPlant`), respawned with the player (ServerPlayerMixin). */
-    fun wearerSnapshot(): CompoundTag {
-        ScopedCollector(this.problemPath(), LOGGER).use { reporter ->
-            val output = TagValueOutput.createWithContext(reporter, this.registryAccess())
-            this.saveWithoutId(output)
-            output.putString("id", this.encodeId!!)
-            return output.buildResult()
-        }
+    fun restoreAttachment(wearer: LivingEntity) {
+        attachedPlayerReference = EntityReference.of(wearer)
+        PlantHeadAttachment.link(wearer, this)
     }
-
-    // Sprout Squad: a plant on a player's head lives in the player's data; saved in the chunk too, it came back twice
-    // after a crash (from the chunk and with the player)
-    override fun shouldBeSaved(): Boolean = super.shouldBeSaved() && attachedEntity !is Player
 
     fun detachFromEntity() {
         if (level().isClientSide) return
@@ -1210,6 +1180,21 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
 
     fun hasSameOwner(target: Entity): Boolean {
         return this.hasSameRootOwner(target)
+    }
+
+    /**
+     * Write only the save data that should survive being dug up into a seed packet.
+     * Keys written here are loaded back into the plant when the packet is planted.
+     */
+    open fun saveRetainedData(tag: CompoundTag) {
+        if (tier.value > 0) tag.putInt("tier", tier.ordinal)
+    }
+
+    // Sprout Squad: only here; getDisplayName() added the tier once more ("Peashooter [Tier III] [Tier III]")
+    override fun getTypeName(): Component {
+        val name = super.getTypeName()
+        if (tier.value <= 0) return name
+        return Component.translatable("item.sproutsquad.seed_packet.description", name, tier.title)
     }
 
     // Sprout Squad: open, a plant holding items drops them first (PoppyRattle)

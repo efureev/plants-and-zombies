@@ -10,6 +10,7 @@ import joshxviii.plantz.block.PlantPotBlock
 import joshxviii.plantz.entity.plant.PacketInteractionResult
 import joshxviii.plantz.entity.plant.Plant
 import joshxviii.plantz.getTotalSun
+import joshxviii.plantz.item.GardeningGloveItem
 import joshxviii.plantz.item.SeedPacketItem
 import joshxviii.plantz.name
 import joshxviii.plantz.removeSunFromStorageAndInventory
@@ -44,14 +45,16 @@ class PlantPotMinecart(type: EntityType<out AbstractMinecart>, level: Level) : A
 
         if (passengers.isNotEmpty()) return InteractionResult.PASS
 
-        if (itemStack.`is`(PazItems.SEED_PACKET)) {
+        // the plant of a seed packet, or the one a gardening glove holds (it costs no sun and has no cooldown: it was planted already)
+        val isGlove = itemStack.`is`(PazItems.GARDENING_GLOVE) && itemStack.has(DataComponents.ENTITY_DATA)
+        if (itemStack.`is`(PazItems.SEED_PACKET) || isGlove) {
             // Sprout Squad: the same rules as planting on the ground (SeedPacketItem.tryPlant): it was free, with no
             // entity limit or cooldown, and lost the packet's data; a packet with no plant was used up for nothing
             if (serverLevel !is ServerLevel) return InteractionResult.SUCCESS
             val plantType = SeedPacketItem.typeFromStack(itemStack) ?: return InteractionResult.FAIL
-            if (PlantingCooldown.refuse(player, plantType)) return InteractionResult.FAIL
+            if (!isGlove && PlantingCooldown.refuse(player, plantType)) return InteractionResult.FAIL
             val availableSun = player.getTotalSun()
-            val sunCost = itemStack.get(PazComponents.SUN_COST)?.getSunCost(plantType) ?: 0
+            val sunCost = if (isGlove) 0 else itemStack.get(PazComponents.SUN_COST)?.getSunCost(plantType) ?: 0
             if (sunCost > availableSun && !player.hasInfiniteMaterials()) {
                 player.sendOverlayMessage(Component.translatable("message.sproutsquad.not_enough_item", PazItems.SUN.name(), availableSun, sunCost).withStyle(ChatFormatting.RED))
                 return InteractionResult.FAIL
@@ -60,6 +63,7 @@ class PlantPotMinecart(type: EntityType<out AbstractMinecart>, level: Level) : A
             val entity = plantType.create(serverLevel, EntityType.createDefaultStackConfig(serverLevel, itemStack, player), BlockPos.containing(this.position()), EntitySpawnReason.SPAWN_ITEM_USE, true, false)
                 ?: return InteractionResult.FAIL
             itemStack.get(DataComponents.ENTITY_DATA)?.loadInto(entity)
+            (entity as? Plant)?.applyAffinity(healToFull = !isGlove)
             // Sprout Squad: with coopPlanting off the limit counts the owner's plants, so the owner is set first
             if (entity is Plant) entity.setOwnerReference(net.minecraft.world.entity.EntityReference.of(player))
             if (entity is Plant && PazConfig.getEntityLimit(plantType) > -1 && !player.hasInfiniteMaterials() && entity.isOverEntityLimit()) {
@@ -74,9 +78,12 @@ class PlantPotMinecart(type: EntityType<out AbstractMinecart>, level: Level) : A
                 return InteractionResult.FAIL
             }
 
-            PlantingCooldown.start(player, plantType, sunCost)
-            itemStack.consume(1, player)
-            if (!player.hasInfiniteMaterials()) player.removeSunFromStorageAndInventory(sunCost)
+            if (isGlove) GardeningGloveItem.removePlant(itemStack, player, hand)
+            else {
+                PlantingCooldown.start(player, plantType, sunCost)
+                itemStack.consume(1, player)
+                if (!player.hasInfiniteMaterials()) player.removeSunFromStorageAndInventory(sunCost)
+            }
             entity.playSound(SoundEvents.BIG_DRIPLEAF_PLACE, 1.0f, 1.0f)
             if (entity is TamableAnimal) entity.tame(player)
             serverLevel.gameEvent(player, GameEvent.ENTITY_PLACE, this.position())

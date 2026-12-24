@@ -94,6 +94,10 @@
   "death.attack.paint": "%1$s被%2$s製成了一件藝術品",
 
   "options.sproutsquad.title": "Sprout Squad",
+  "options.sproutsquad.raid_music_channel": "襲擊音樂聲道：%s",
+  "options.sproutsquad.raid_music_channel.music": "音樂",
+  "options.sproutsquad.raid_music_channel.ambient": "環境音",
+  "options.sproutsquad.raid_music_channel.ui": "UI介面",
   "options.sproutsquad.show_raid_ui": "襲擊介面：%s",
   "options.sproutsquad.show_sun_info": "陽光資訊顯示：%s",
   "options.sproutsquad.split_item_tabs": "拆分物品欄頁籤：%s",

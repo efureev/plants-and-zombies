@@ -35,8 +35,9 @@ class RollerSkatesItem(properties: Properties) : Item(properties) {
         private const val DAMAGE_INTERVAL = 35
 
         fun isSkating(entity: LivingEntity): Boolean {
+            // Sprout Squad: only a question, asked for every living entity on every frame; it also took the modifiers off, which
+            // WornItemModifiers does when the skates leave the slot
             val hasSkates = entity.getItemBySlot(EquipmentSlot.FEET).`is`(PazItems.ROLLER_SKATES)
-            if (!hasSkates) removeModifiers(entity)
             return !(entity is Player && (!entity.isSprinting || entity.isFallFlying || entity.isSwimming)) && hasSkates
         }
 

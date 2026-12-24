@@ -22,6 +22,9 @@ public class PlantModel extends EntityModel<@NotNull PlantRenderState> {
     protected KeyframeAnimation actionAnimation;
     protected KeyframeAnimation sleepAnimation;
     protected KeyframeAnimation walkAnimation;
+    public ModelPart body;
+    public ModelPart locator_hat;
+    private java.util.List<ModelPart> locatorHatChain;
     final KeyframeAnimation bounceAnimation;
     Function<String, ModelPart> partLookup = root.createPartLookup();
 

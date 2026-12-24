@@ -2,6 +2,7 @@ package joshxviii.plantz.block.entity
 
 import com.mojang.serialization.Codec
 import joshxviii.plantz.*
+import joshxviii.plantz.api.MailboxManager
 import joshxviii.plantz.api.getMailboxMailQueue
 import joshxviii.plantz.block.MailboxBlock.Companion.FACING
 import joshxviii.plantz.block.MailboxBlock.Companion.STATE
@@ -10,6 +11,7 @@ import joshxviii.plantz.inventory.MailboxMenu
 import joshxviii.plantz.item.RewardLetterItem
 import joshxviii.plantz.raid.CompletedWave
 import joshxviii.plantz.raid.GardenHeroRewards
+import joshxviii.plantz.raid.WaveType
 import joshxviii.plantz.neoforge.ExtendedMenuProvider
 import net.minecraft.core.BlockPos
 import net.minecraft.core.HolderLookup
@@ -241,9 +243,12 @@ class MailboxBlockEntity(
     }
 
     /** Sprout Squad: what a won [wave] pays, the [position]th of the rewards waiting. */
-    private fun heroRewards(wave: CompletedWave, position: Int): List<ItemStack> =
-        getHeroMail(wave.type.lootTableFn(wave.index ?: position)) +
-            if (wave.boss != null) getHeroMail(PazLootTables.MAIL_REWARDS_BONUS) else emptyList()
+    private fun heroRewards(wave: CompletedWave, position: Int): List<ItemStack> {
+        val index = wave.index ?: position
+        val reward = if (wave.type == WaveType.DEFAULT) getHeroMail(wave.type.lootTableFn(index)) // normal loot for regular waves
+        else listOf(RewardLetterItem.create(wave, index)) // letters for special waves
+        return if (wave.boss != null) reward + getHeroMail(PazLootTables.MAIL_REWARDS_BONUS) else reward
+    }
 
     /**
      * Sprout Squad: the state after ejecting or after the menu closed. A mailbox with mail in it stayed EJECTING for good

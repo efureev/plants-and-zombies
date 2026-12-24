@@ -2,7 +2,6 @@ package joshxviii.plantz
 
 import com.mojang.logging.LogUtils
 import joshxviii.plantz.entity.plant.Plant
-import net.fabricmc.fabric.api.event.player.UseBlockCallback
 import net.minecraft.ChatFormatting
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
@@ -23,7 +22,8 @@ import net.minecraft.world.level.Level
 import net.minecraft.world.level.storage.TagValueInput
 import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.Vec3
-import kotlin.use
+import net.neoforged.neoforge.common.NeoForge
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent
 
 interface PlantHeadAttachment {
     fun `plantz$getPlantPointer`(): Plant?
@@ -36,9 +36,14 @@ interface PlantHeadAttachment {
         private val LOGGER = LogUtils.getLogger()
 
         fun register() {
-            UseBlockCallback.EVENT.register { player, level, hand, hitResult ->
-                if (hand != InteractionHand.MAIN_HAND || !player.mainHandItem.isEmpty) InteractionResult.PASS
-                else placeWornPlant(player, level, hitResult.blockPos, hitResult.direction)
+            NeoForge.EVENT_BUS.addListener(PlayerInteractEvent.RightClickBlock::class.java) { event ->
+                val player = event.entity
+                if (event.hand != InteractionHand.MAIN_HAND || !player.mainHandItem.isEmpty) return@addListener
+                val result = placeWornPlant(player, event.level, event.hitVec.blockPos, event.hitVec.direction)
+                if (result != InteractionResult.PASS) {
+                    event.isCanceled = true
+                    event.cancellationResult = result
+                }
             }
         }
 
@@ -146,6 +151,7 @@ interface PlantHeadAttachment {
 
             val placePos = clickedPos.above()
             val spaceFree = level.getBlockState(placePos).getCollisionShape(level, placePos).isEmpty
+                && plant.hasRoomAt(level, placePos) // Sprout Squad: tall plants need more
             if (!spaceFree) return InteractionResult.FAIL
             if (level.getEntitiesOfClass(Plant::class.java, AABB(placePos)).any { it !== plant }) {
                 if (!level.isClientSide) {

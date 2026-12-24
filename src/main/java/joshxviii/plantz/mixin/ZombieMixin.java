@@ -3,8 +3,6 @@ package joshxviii.plantz.mixin;
 import joshxviii.plantz.*;
 import joshxviii.plantz.entity.zombie.PazZombie;
 import joshxviii.plantz.raid.ZombieRaider;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.syncher.EntityDataSerializers;
 import joshxviii.plantz.neoforge.PazSyncedData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.DifficultyInstance;
@@ -56,12 +54,12 @@ public class ZombieMixin implements ZombieRaider {
 
     @Override
     public void plantz$setRaidPoints(int value) {
-        ((Entity) (Object) this).getEntityData().set(RAID_POINTS, value);
+        PazSyncedData.RAID_POINTS.set(((Entity) (Object) this), value);
     }
 
     @Override
     public int plantz$getRaidPoints() {
-        return ((Entity) (Object) this).getEntityData().get(RAID_POINTS);
+        return PazSyncedData.RAID_POINTS.get(((Entity) (Object) this));
     }
 
     @Override

@@ -111,7 +111,8 @@ class AlmanacMenu(
 
         for (index in 0 until plantCount) {
             addSlot(PlantSlot(index))
-            collection.setItem(index, savedPackets.getOrNull(index)?.copy() ?: ItemStack.EMPTY)
+            // Sprout Squad: by plant, not by place: another plant in the list would shift every saved packet to a wrong one
+            collection.setItem(index, savedPackets.firstOrNull { plantTypeOf(it) == plantTypes[index] }?.copy() ?: ItemStack.EMPTY)
         }
         loading = false
 

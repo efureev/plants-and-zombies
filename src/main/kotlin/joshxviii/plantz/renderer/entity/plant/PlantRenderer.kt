@@ -9,6 +9,7 @@ import joshxviii.plantz.model.plants.PlantModel
 import joshxviii.plantz.renderer.entity.plant.PlantRenderState.Companion.TEXTURE_PATH
 import joshxviii.plantz.renderer.PlantHeadAttachmentRenderLayer
 import joshxviii.plantz.renderer.getEmissiveTextureLocation
+import joshxviii.plantz.renderer.getLayerTextureLocation
 import joshxviii.plantz.renderer.getTextureLocation
 import joshxviii.plantz.renderer.validMagicName
 import net.minecraft.client.Minecraft
@@ -184,29 +185,27 @@ open class PlantRenderer(
             }
         // Sprout Squad: a pose number our own plants' models read (the Poppy Rattle: packets under its lid)
         state.squadPose = (entity as? dev.efureev.sproutsquad.content.plant.SquadPlantLook)?.lookPose() ?: 0
-        state.textureExtra = mutableListOf<String>().apply {
-            when (entity) {
-                is WallNut -> add(when {
-                    state.damagedAmount >= 0.75f -> "damage_medium"
-                    state.damagedAmount >= 0.5f -> "damage_low"
-                    else -> ""
-                })
-                is KernelPult -> if (entity.hasButterShot) add("butter")
-                // Sprout Squad: dyed Marigolds (MarigoldColors); sleeping textures are named marigold_sleep_<colour>
-                is Marigold -> if (state.validMagicName(state.customName) == null) // a magic name ("Rainbow", "Flowey") wins over the dye
-                    dev.efureev.sproutsquad.fixes.MarigoldColors.color(entity)?.let { add(if (entity.isAsleep || entity.deathTime > 0) "sleep_${it.serializedName}" else it.serializedName) }
-                // Sprout Squad: our own plants name their texture variant (SquadPlantLook): the Needle Spruce's
-                // faces, the Poppy Rattle's night eyes
-                is dev.efureev.sproutsquad.content.plant.SquadPlantLook -> entity.lookSuffix(
-                    entity.actionAnimationState.takeIf { it.isStarted }?.getTimeInMillis(state.ageInTicks))?.let { add(it) }
-                else -> {}
-            }
+        state.textureExtra = when (entity) {
+            is WallNut -> listOf(when {
+                state.damagedAmount >= 0.75f -> "damage_medium"
+                state.damagedAmount >= 0.5f -> "damage_low"
+                else -> ""
+            })
+            is KernelPult -> if (entity.hasButterShot) listOf("butter") else emptyList()
+            // Sprout Squad: a magic name ("Rainbow", "Flowey") wins over the colour, and stands in its place: the sleeping
+            // textures are named marigold_<colour or name>_sleep
+            is Marigold -> listOfNotNull(state.validMagicName(state.customName) ?: entity.color.takeIf { it != MarigoldColor.getDefault() }?.serializedName)
+            // Sprout Squad: our own plants name their texture variant (SquadPlantLook): the Needle Spruce's
+            // faces, the Poppy Rattle's night eyes
+            is dev.efureev.sproutsquad.content.plant.SquadPlantLook -> listOfNotNull(entity.lookSuffix(
+                entity.actionAnimationState.takeIf { it.isStarted }?.getTimeInMillis(state.ageInTicks)))
+            else -> emptyList()
         }
         state.glowPercent = when (entity) {
             is Sunflower, is SunShroom -> {
                 // Sprout Squad: not while dying either: the renderer then draws the _sleep texture, and the glow
                 // lookup fell back to it, lighting up the whole plant
-                if (entity.isAsleep || entity.isGrowingSeeds || entity.deathTime > 0) 0f
+                if (entity.state != PlantState.COOLDOWN || entity.isAsleep || entity.isGrowingSeeds || entity.deathTime > 0) 0f
                 else 1f - ((state.cooldown).coerceIn(0, 100) / 100f)
             }
             is Marigold -> if (!entity.isGrowingSeeds) 0f else entity.receivedSun / entity.sunRequiredForSeeds().toFloat()
@@ -314,7 +313,7 @@ open class PlantRenderState : LivingEntityRenderState() {
     var damagedAmount: Float = 0.0f
     var isAsleep: Boolean = false
     var customName: String = ""
-    var textureExtra: List<String> = listOf()
+    var textureExtra: List<String> = emptyList()
     /** Sprout Squad: an extra pose value for our own plants' models (PlantRenderer.extractRenderState). */
     var squadPose: Int = 0
     var glowPercent: Float = 0f
@@ -355,6 +354,8 @@ open class PlantRenderState : LivingEntityRenderState() {
         }
         bodyTexture = getTextureLocation(TEXTURE_PATH, bodySuffixes)
         emissiveTexture = getEmissiveTextureLocation(TEXTURE_PATH, bodySuffixes)
-        glowTexture = if (glowPercent > 0f) getTextureLocation(TEXTURE_PATH, bodySuffixes + "glow") else null
+        // Sprout Squad: the glow belongs to the texture drawn, as the emissive layer; the lookup fell back to a plain variant
+        // (_sleep while dying, _baby) and drew the whole plant full-bright. That is meant only for a plant about to explode
+        glowTexture = if (glowPercent > 0f) getLayerTextureLocation(TEXTURE_PATH, bodySuffixes, "glow") ?: bodyTexture.takeIf { swelling > 0f } else null
     }
 }

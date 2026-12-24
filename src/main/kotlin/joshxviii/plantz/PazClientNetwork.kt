@@ -16,12 +16,20 @@ import joshxviii.plantz.raid.ZombieRaid
 import net.minecraft.client.Minecraft
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent
 import net.neoforged.neoforge.client.event.ClientTickEvent
+import net.neoforged.neoforge.client.network.ClientPacketDistributor
 import net.neoforged.neoforge.client.network.event.RegisterClientPayloadHandlersEvent
 import net.neoforged.neoforge.common.NeoForge
 
 object PazClientNetwork {
     fun initialize() {
         ZombieRaidClientCache.clear()
+
+        LawnMower.clientGrabHook = { mower ->
+            val mc = Minecraft.getInstance()
+            if (mower.grabberId == mc.player?.id && !mc.options.keyUse.isDown) {
+                ClientPacketDistributor.sendToServer(ReleaseLawnMowerPayload(mower.id))
+            }
+        }
 
         NeoForge.EVENT_BUS.addListener(ClientTickEvent.Pre::class.java) {
             RaidMusicManager.tick()

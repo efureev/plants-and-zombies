@@ -58,7 +58,8 @@ public class HumanoidModelMixin {
         if (!(o instanceof HumanoidRenderState state)) return;
 
         var isSkating = state.getRenderDataOrDefault(IS_SKATING, false);
-        if (isSkating){
+        var isRailGrinding = state.getRenderDataOrDefault(IS_RAIL_GRINDING, false);
+        if (isSkating || isRailGrinding){
             var pos = state.walkAnimationPos;
             var speed = state.walkAnimationSpeed;
             var f = 1-(speed);

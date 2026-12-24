@@ -2,11 +2,11 @@ package joshxviii.plantz.networking
 
 import joshxviii.plantz.entity.blueprint_machines.LawnMower
 import joshxviii.plantz.pazResource
-import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking
 import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.network.codec.ByteBufCodecs
 import net.minecraft.network.codec.StreamCodec
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload
+import net.neoforged.neoforge.network.handling.IPayloadContext
 
 data class ReleaseLawnMowerPayload(val mowerId: Int) : CustomPacketPayload {
     companion object {
@@ -18,7 +18,7 @@ data class ReleaseLawnMowerPayload(val mowerId: Int) : CustomPacketPayload {
             ::ReleaseLawnMowerPayload
         )
 
-        fun handleReleaseLawnMowerPacket(payload: ReleaseLawnMowerPayload, context: ServerPlayNetworking.Context) {
+        fun handleReleaseLawnMowerPacket(payload: ReleaseLawnMowerPayload, context: IPayloadContext) {
             val player = context.player()
             val mower = player.level().getEntity(payload.mowerId) as? LawnMower ?: return
             if (mower.grabberId == player.id) mower.release()

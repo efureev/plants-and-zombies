@@ -12,6 +12,7 @@ import dev.efureev.sproutsquad.fixes.OriginalBugsGameTests
 import dev.efureev.sproutsquad.fixes.OriginalGapsGameTests
 import dev.efureev.sproutsquad.fixes.PortGameTests
 import dev.efureev.sproutsquad.fixes.RaidGameTests
+import dev.efureev.sproutsquad.fixes.UpstreamPortGameTests
 import dev.efureev.sproutsquad.machines.MachinesGameTests
 import dev.efureev.sproutsquad.structures.StructuresGameTests
 import joshxviii.plantz.PazMain
@@ -222,6 +223,15 @@ object SquadGameTests {
         Test("item_alloy_drops", ItemGameTests::alloyDrops),
         Test("item_glove_leaves_stems", ItemGameTests::gloveLeavesStems),
         Test("item_watering_can_keeps_adventure_rules", ItemGameTests::wateringCanKeepsAdventureRules),
+        Test("port_tier_survives_reload", UpstreamPortGameTests::tierSurvivesReload),
+        Test("port_own_plants_have_affinity", UpstreamPortGameTests::ownPlantsHaveAffinity),
+        Test("port_marigold_color_migrates", UpstreamPortGameTests::marigoldColorMigrates),
+        Test("port_reward_letters", UpstreamPortGameTests::rewardLetters),
+        Test("port_almanac_keeps_packets", UpstreamPortGameTests::almanacKeepsPackets),
+        Test("port_skates_grind_rails", UpstreamPortGameTests::skatesGrindRails, structure = id("gametest/lane")),
+        Test("port_mower_drives_on_redstone", UpstreamPortGameTests::mowerDrivesOnRedstone, maxTicks = 400, structure = id("gametest/lane")),
+        Test("port_mower_follows_its_handle", UpstreamPortGameTests::mowerFollowsItsHandle, maxTicks = 400, structure = id("gametest/lane")),
+        Test("port_brains_drop", UpstreamPortGameTests::brainsDrop),
         Test("hang_watchdog_dumps_stuck_thread", HangWatchdogGameTests::dumpsStuckThread),
         Test("hang_watchdog_quiet_while_beating", HangWatchdogGameTests::quietWhileBeating),
         Test("hang_watchdog_skips_suspension", HangWatchdogGameTests::skipsSuspension),

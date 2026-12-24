@@ -154,15 +154,15 @@ fun EntityRenderState.getTextureLocation(basePath: String, suffixes: List<String
     return textureLocation?: pazResource("${base}.png")
 }
 
-fun EntityRenderState.getEmissiveTextureLocation(basePath: String, suffixes: List<String> = emptyList()): Identifier? {
-    val entityName = entityType.toShortString().lowercase()
-    val base = "${basePath}/${entityName}/${entityName}"
-    val rm = Minecraft.getInstance().resourceManager
+fun EntityRenderState.getEmissiveTextureLocation(basePath: String, suffixes: List<String> = emptyList()): Identifier? =
+    getLayerTextureLocation(basePath, suffixes, "emissive")
 
-    // Sprout Squad: the glow layer belongs to the texture actually drawn: <resolved texture>_emissive.png,
-    // or none. Appending "emissive" to the suffixes let the lookup fall back to a plain variant (_sleep,
-    // _baby, _damage_low) and draw it full-bright.
-    val diffuse = getTextureLocation(basePath, suffixes.toMutableList())
-    val emissive = diffuse.withPath(diffuse.path.removeSuffix(".png") + "_emissive.png")
-    return emissive.takeIf { rm.getResource(it).isPresent }
+/**
+ * Sprout Squad: a glowing layer belongs to the texture actually drawn: <resolved texture>_[layer].png, or none. Appending
+ * the layer to the suffixes let the lookup fall back to a plain variant (_sleep, _baby, _damage_low) and draw it full-bright.
+ */
+fun EntityRenderState.getLayerTextureLocation(basePath: String, suffixes: List<String>, layer: String): Identifier? {
+    val diffuse = getTextureLocation(basePath, suffixes)
+    val texture = diffuse.withPath(diffuse.path.removeSuffix(".png") + "_$layer.png")
+    return texture.takeIf { textureExistsCache.getOrPut(it) { Minecraft.getInstance().resourceManager.getResource(it).isPresent } }
 }
