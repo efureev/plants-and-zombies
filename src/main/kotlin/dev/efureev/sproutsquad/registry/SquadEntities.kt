@@ -9,11 +9,15 @@ import dev.efureev.sproutsquad.content.plant.PoppyRattle
 import dev.efureev.sproutsquad.content.plant.Potling
 import dev.efureev.sproutsquad.content.plant.Torchwood
 import dev.efureev.sproutsquad.content.projectile.CornCob
+import dev.efureev.sproutsquad.content.zombie.BedsheetGhost
+import dev.efureev.sproutsquad.content.zombie.LanternKeeper
 import joshxviii.plantz.PazConfig
 import joshxviii.plantz.PazMain
 import joshxviii.plantz.PazSpawnPlacements
 import joshxviii.plantz.entity.plant.Plant
+import joshxviii.plantz.entity.zombie.PazZombie
 import joshxviii.plantz.item.SeedPacketItem
+import joshxviii.plantz.pazResource
 import net.minecraft.core.registries.Registries
 import net.minecraft.resources.ResourceKey
 import net.minecraft.tags.TagKey
@@ -41,6 +45,9 @@ import net.neoforged.neoforge.registries.DeferredRegister
  * 2. one `plant(...)` line below;
  * 3. model + renderer in `client/SproutSquadClient.kt`;
  * 4. textures, seed packet icon, translations, recipe, the `squad_plants` tag.
+ *
+ * Adding a zombie: a class in `content/zombie/` (copy [BedsheetGhost]), one `zombie(...)` line, a spawn egg in [SquadItems],
+ * model + renderer, textures, translations, loot table, the `zombie_raider` tag.
  */
 object SquadEntities {
     val ENTITY_TYPES: DeferredRegister<EntityType<*>> = DeferredRegister.create(Registries.ENTITY_TYPE, PazMain.MODID)
@@ -58,8 +65,20 @@ object SquadEntities {
     /** Where a plant grows wild: a biome spawn for every biome in [biomes] (applied by PazSpawnsBiomeModifier). */
     class WildSpawn(val biomes: TagKey<Biome>, val weight: Int, val minGroupSize: Int = 1, val maxGroupSize: Int = 1)
 
+    class ZombieEntry(
+        val name: String,
+        val type: DeferredHolder<EntityType<*>, out EntityType<out PazZombie>>,
+        /** Asked for only once the original's objects are there: PazZombie's own class initializer reads PazEntities. */
+        val attributes: () -> PazZombie.Companion.PazZombieAttributes,
+        val spawnRules: SpawnPlacements.SpawnPredicate<PazZombie>,
+        val wild: WildSpawn?,
+    )
+
     private val plantEntries = mutableListOf<PlantEntry>()
     val plants: List<PlantEntry> get() = plantEntries.toList()
+
+    private val zombieEntries = mutableListOf<ZombieEntry>()
+    val zombies: List<ZombieEntry> get() = zombieEntries.toList()
 
     // region Plants
     /** Potling, the mascot: a cheap sun maker and the template for new plants. */
@@ -110,6 +129,18 @@ object SquadEntities {
         wild = WildSpawn(FireflyBuddy.HAS_FIREFLY_BUDDY, weight = 4, minGroupSize = 1, maxGroupSize = 2))
     // endregion
 
+    // region Zombies
+    /** Bedsheet Ghost: walks through plants, and the first hit goes through it; an Eyeblossom Watcher spoils both tricks. */
+    val BEDSHEET_GHOST = zombie("bedsheet_ghost", ::BedsheetGhost,
+        attributes = { PazZombie.Companion.PazZombieAttributes(maxHealth = BedsheetGhost.MAX_HEALTH) },
+        wild = WildSpawn(biomes("zombie/has_bedsheet_ghost"), weight = 20, minGroupSize = 1, maxGroupSize = 2))
+
+    /** Lantern Keeper: zombies around its lantern are faster; without it the Keeper gets lost. */
+    val LANTERN_KEEPER = zombie("lantern_keeper", ::LanternKeeper,
+        attributes = { PazZombie.Companion.PazZombieAttributes(maxHealth = LanternKeeper.MAX_HEALTH, movementSpeed = LanternKeeper.SPEED) },
+        wild = WildSpawn(biomes("zombie/has_lantern_keeper"), weight = 12))
+    // endregion
+
     // region Projectiles
     /** The Corn Cannon's corn cob rocket. */
     val CORN_COB: DeferredHolder<EntityType<*>, EntityType<CornCob>> = projectile("corn_cob", ::CornCob, 0.5f, 0.5f)
@@ -119,6 +150,7 @@ object SquadEntities {
         ENTITY_TYPES.register(modBus)
         modBus.addListener(EntityAttributeCreationEvent::class.java) { event ->
             plantEntries.forEach { event.put(it.type.get(), it.attributes.apply(Mob.createMobAttributes()).build()) }
+            zombieEntries.forEach { event.put(it.type.get(), it.attributes().apply(Mob.createMobAttributes()).build()) }
         }
         // Common setup runs in parallel across mods; the config map is not thread-safe.
         modBus.addListener(FMLCommonSetupEvent::class.java) { event ->
@@ -141,6 +173,13 @@ object SquadEntities {
                 // biome spawn lists, read later by PazSpawnsBiomeModifier when a server starts
                 entry.wild?.let { PazSpawnPlacements.addBiomeSpawn(it.biomes, type, it.weight, it.minGroupSize, it.maxGroupSize) }
             }
+            zombieEntries.forEach { entry ->
+                @Suppress("UNCHECKED_CAST")
+                val type = entry.type.get() as EntityType<PazZombie>
+                event.register(type, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                    entry.spawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE)
+                entry.wild?.let { PazSpawnPlacements.addBiomeSpawn(it.biomes, type, it.weight, it.minGroupSize, it.maxGroupSize, MobCategory.MONSTER) }
+            }
         }
     }
 
@@ -160,6 +199,33 @@ object SquadEntities {
             .sized(width, height)
             .eyeHeight(0f)
             .build(ResourceKey.create(Registries.ENTITY_TYPE, id))
+    }
+
+    /** A biome tag of ours; not kept in the zombie's own class, whose initializer runs PazZombie's. */
+    private fun biomes(tag: String): TagKey<Biome> = TagKey.create(Registries.BIOME, pazResource(tag))
+
+    /** A zombie the size of the Browncoat, registered like the original's (`PazEntities.registerZombie`). */
+    private fun <T : PazZombie> zombie(
+        name: String,
+        factory: EntityType.EntityFactory<T>,
+        width: Float = 0.6f,
+        height: Float = 1.95f,
+        eyeHeight: Float = 1.74f,
+        attributes: () -> PazZombie.Companion.PazZombieAttributes = { PazZombie.Companion.PazZombieAttributes() },
+        spawnRules: SpawnPlacements.SpawnPredicate<PazZombie> = SpawnPlacements.SpawnPredicate(SquadSpawnPlacements::checkNightSpawnRules),
+        wild: WildSpawn? = null,
+    ): DeferredHolder<EntityType<*>, EntityType<T>> {
+        val holder = ENTITY_TYPES.register(name) { id ->
+            EntityType.Builder.of(factory, MobCategory.MONSTER)
+                .sized(width, height)
+                .eyeHeight(eyeHeight)
+                .clientTrackingRange(8)
+                .ridingOffset(-0.7f)
+                .notInPeaceful()
+                .build(ResourceKey.create(Registries.ENTITY_TYPE, id))
+        }
+        zombieEntries += ZombieEntry(name, holder, attributes, spawnRules, wild)
+        return holder
     }
 
     private fun <T : Plant> plant(

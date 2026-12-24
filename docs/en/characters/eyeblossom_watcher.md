@@ -13,7 +13,7 @@ A pale flower with one big orange eye and a bud with a small one that looks wher
 | Attack | none; zombies it sees within 12 blocks are Spotted: they take 20% more damage from every hit |
 | At night | awake; sleeps by day under the open sky |
 | Limit | 30 within 32 blocks |
-| How to get | crafting: an eyeblossom, open or closed, and 5 sun → Eyeblossom Watcher seed packet; now and then from a [Poppy Rattle](poppy_rattle.md) at night; grows wild in pale gardens and graveyards |
+| How to get | crafting: an eyeblossom, open or closed, and 5 sun → Eyeblossom Watcher seed packet; now and then from a [Poppy Rattle](poppy_rattle.md) at night; 4% drop of the [Bedsheet Ghost](bedsheet_ghost.md); grows wild in pale gardens and graveyards |
 
 ## Abilities
 
@@ -38,6 +38,7 @@ A pale flower with one big orange eye and a bud with a small one that looks wher
   | Sun | Eyeblossom | Sun |
 
 - Sleeps by day like the mushrooms. In caves and under a roof it is awake; a [Coffee Bean](coffeebean.md) keeps it awake in the sun.
+- Sees who is under the sheet of a [Bedsheet Ghost](bedsheet_ghost.md): plants stop a Spotted one, and the first hit lands.
 - Best behind the shooters: it has little health, and the more plants shoot at what it marks, the more it is worth.
 
 ## Card

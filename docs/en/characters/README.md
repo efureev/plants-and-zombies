@@ -2,14 +2,16 @@
 
 Every plant, zombie and machine of the mod has its own card. How to add a new character, the checklist and the style guide are in [WORKSHOP](../WORKSHOP.md); what the mod offers overall is in [FEATURES](../FEATURES.md).
 
-## Own characters (Sprout Squad) (8)
+## Own characters (Sprout Squad) (10)
 
 | | Character | Role | Status | What it does |
 |---|---|---|---|---|
+| <img src="../../images/characters/bedsheet_ghost.png" alt="" width="112"> | [Bedsheet Ghost](bedsheet_ghost.md) | trickster | in code | A zombie that pulled a bedsheet over its head and decided it is a ghost now. |
 | <img src="../../images/characters/corn_cannon.png" alt="" width="112"> | [Corn Cannon](corn_cannon.md) | artillery | in code | An ear of corn whose husk has opened at the front into a cannon's mouth, with a big corn cob looking out of it. |
 | <img src="../../images/characters/double_sunflower.png" alt="" width="112"> | [Double Sunflower](double_sunflower.md) | sun producer | in code | A Sunflower with two stems and a flower on each: a tall one at the back with the Sunflower's face and a short one in front that winks. |
 | <img src="../../images/characters/eyeblossom_watcher.png" alt="" width="112"> | [Eyeblossom Watcher](eyeblossom_watcher.md) | support | in code | A pale flower with one big orange eye and a bud with a small one that looks wherever it likes. |
 | <img src="../../images/characters/firefly_buddy.png" alt="" width="112"> | [Firefly Buddy](firefly_buddy.md) | support | in code | A round bush with fireflies living in it. |
+| <img src="../../images/characters/lantern_keeper.png" alt="" width="112"> | [Lantern Keeper](lantern_keeper.md) | support | in code | The night watchman of the Graveyard, called out of bed in his nightcap, striped pyjamas and slippers. |
 | <img src="../../images/characters/needle_spruce.png" alt="" width="112"> | [Needle Spruce](needle_spruce.md) | shooter | in code | A three-block mountain spruce with two eyes on its bottom tier and four sharp fangs hanging under its front. |
 | <img src="../../images/characters/poppy_rattle.png" alt="" width="112"> | [Poppy Rattle](poppy_rattle.md) | seed producer | in code | A poppy seed head with a face, a crown-shaped lid and four red petals. |
 | <img src="../../images/characters/potling.png" alt="" width="112"> | [Potling](potling.md) | sun producer | in code | The mod's mascot: a terracotta pot with a face and a two-leaf sprout. |

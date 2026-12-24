@@ -12,6 +12,9 @@ object SquadSounds {
     val SOUNDS: DeferredRegister<SoundEvent> = DeferredRegister.create(Registries.SOUND_EVENT, PazMain.MODID)
 
     val GIFT_BOX_OPEN = sound("item.gift_box.open")
+    val BEDSHEET_GHOST_AMBIENT = sound("entity.bedsheet_ghost.ambient")
+    val BEDSHEET_GHOST_FLUTTER = sound("entity.bedsheet_ghost.flutter")
+    val LANTERN_KEEPER_LANTERN_BREAK = sound("entity.lantern_keeper.lantern_break")
 
     fun register(modBus: IEventBus) {
         SOUNDS.register(modBus)

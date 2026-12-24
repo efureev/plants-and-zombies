@@ -1,10 +1,12 @@
 package dev.efureev.sproutsquad.client
 
+import dev.efureev.sproutsquad.client.model.BedsheetGhostModel
 import dev.efureev.sproutsquad.client.model.CornCannonModel
 import dev.efureev.sproutsquad.client.model.CornCobModel
 import dev.efureev.sproutsquad.client.model.DoubleSunflowerModel
 import dev.efureev.sproutsquad.client.model.EyeblossomWatcherModel
 import dev.efureev.sproutsquad.client.model.FireflyBuddyModel
+import dev.efureev.sproutsquad.client.model.LanternKeeperModel
 import dev.efureev.sproutsquad.client.model.NeedleSpruceModel
 import dev.efureev.sproutsquad.client.model.PoppyRattleModel
 import dev.efureev.sproutsquad.client.model.PotlingModel
@@ -36,6 +38,8 @@ object SproutSquadClient {
             event.registerLayerDefinition(TorchwoodModel.LAYER_LOCATION) { TorchwoodModel.createBodyLayer() }
             event.registerLayerDefinition(EyeblossomWatcherModel.LAYER_LOCATION) { EyeblossomWatcherModel.createBodyLayer() }
             event.registerLayerDefinition(FireflyBuddyModel.LAYER_LOCATION) { FireflyBuddyModel.createBodyLayer() }
+            event.registerLayerDefinition(BedsheetGhostModel.LAYER_LOCATION) { BedsheetGhostModel.createBodyLayer() }
+            event.registerLayerDefinition(LanternKeeperModel.LAYER_LOCATION) { LanternKeeperModel.createBodyLayer() }
             event.registerLayerDefinition(CornCobModel.LAYER_LOCATION) { CornCobModel.createBodyLayer() }
         }
         modBus.addListener(EntityRenderersEvent.RegisterRenderers::class.java) { event ->
@@ -47,6 +51,8 @@ object SproutSquadClient {
             event.registerEntityRenderer(SquadEntities.TORCHWOOD.get()) { PlantRenderer(TorchwoodModel(it.bakeLayer(TorchwoodModel.LAYER_LOCATION)), it) }
             event.registerEntityRenderer(SquadEntities.EYEBLOSSOM_WATCHER.get()) { PlantRenderer(EyeblossomWatcherModel(it.bakeLayer(EyeblossomWatcherModel.LAYER_LOCATION)), it) }
             event.registerEntityRenderer(SquadEntities.FIREFLY_BUDDY.get()) { PlantRenderer(FireflyBuddyModel(it.bakeLayer(FireflyBuddyModel.LAYER_LOCATION)), it) }
+            event.registerEntityRenderer(SquadEntities.BEDSHEET_GHOST.get()) { BedsheetGhostRenderer(it) }
+            event.registerEntityRenderer(SquadEntities.LANTERN_KEEPER.get()) { LanternKeeperRenderer(it) }
             event.registerEntityRenderer(SquadEntities.CORN_COB.get()) { ProjectileRenderer(CornCobModel(it.bakeLayer(CornCobModel.LAYER_LOCATION)), it) }
         }
         modBus.addListener(RegisterParticleProvidersEvent::class.java) { event ->

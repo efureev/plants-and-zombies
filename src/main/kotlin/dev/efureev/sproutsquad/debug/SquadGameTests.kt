@@ -7,7 +7,9 @@ import dev.efureev.sproutsquad.content.plant.EyeblossomWatcherGameTests
 import dev.efureev.sproutsquad.content.plant.FireflyBuddyGameTests
 import dev.efureev.sproutsquad.content.plant.NeedleSpruceGameTests
 import dev.efureev.sproutsquad.content.plant.PoppyRattleGameTests
+import dev.efureev.sproutsquad.content.zombie.BedsheetGhostGameTests
 import dev.efureev.sproutsquad.content.zombie.ChristmasZombieGameTests
+import dev.efureev.sproutsquad.content.zombie.LanternKeeperGameTests
 import dev.efureev.sproutsquad.content.plant.TorchwoodGameTests
 import dev.efureev.sproutsquad.fixes.F2GameTests
 import dev.efureev.sproutsquad.fixes.F2WorldGameTests
@@ -57,6 +59,7 @@ object SquadGameTests {
     private val tests = listOf(
         Test("gallery", GalleryGameTest::run, structure = id("gametest/gallery_area")),
         Test("squad_plants", SquadPlantsGameTest::run),
+        Test("squad_zombies", SquadZombiesGameTest::run),
         Test("f2_data", F2GameTests::data),
         Test("f2_squash", F2GameTests::squash, maxTicks = 600),
         Test("f2_zombie_goat", F2WorldGameTests::zombieGoat),
@@ -227,6 +230,19 @@ object SquadGameTests {
         Test("firefly_worn_on_a_head", FireflyBuddyGameTests::wornOnAHead, maxTicks = 200, structure = id("gametest/lane")),
         Test("firefly_grows_by_water", FireflyBuddyGameTests::growsByWater, structure = id("gametest/lane")),
         Test("firefly_mushrooms_still_sleep_by_day", FireflyBuddyGameTests::mushroomsStillSleepByDay, maxTicks = 400, structure = id("gametest/lane")),
+        Test("ghost_first_hit_goes_through", BedsheetGhostGameTests::firstHitGoesThrough),
+        Test("ghost_mishaps_hurt_at_once", BedsheetGhostGameTests::mishapsHurtAtOnce),
+        Test("ghost_pea_flies_on", BedsheetGhostGameTests::peaFliesOn, maxTicks = 400, structure = id("gametest/lane")),
+        Test("ghost_walks_through_plants", BedsheetGhostGameTests::walksThroughPlants, maxTicks = 500, structure = id("gametest/lane")),
+        Test("ghost_spotted_is_ordinary", BedsheetGhostGameTests::spottedIsOrdinary, maxTicks = 500, structure = id("gametest/lane")),
+        Test("ghost_leaves_plants_alone", BedsheetGhostGameTests::leavesPlantsAlone, maxTicks = 400, structure = id("gametest/lane")),
+        Test("ghost_hole_is_saved", BedsheetGhostGameTests::holeIsSaved),
+        Test("ghost_only_at_night", BedsheetGhostGameTests::onlyAtNight, maxTicks = 200),
+        Test("keeper_speeds_up_neighbours", LanternKeeperGameTests::speedsUpNeighbours, maxTicks = 400, structure = id("gametest/lane")),
+        Test("keeper_loses_the_lantern", LanternKeeperGameTests::losesTheLantern, maxTicks = 400, structure = id("gametest/lane")),
+        Test("keeper_lost_without_lantern", LanternKeeperGameTests::lostWithoutLantern, maxTicks = 400, structure = id("gametest/lane")),
+        Test("keeper_lantern_is_saved", LanternKeeperGameTests::lanternIsSaved),
+        Test("keeper_raids_from_the_fourth_wave", LanternKeeperGameTests::raidsFromTheFourthWave),
         Test("raid_waits_with_nobody_near", RaidGameTests::waitsWithNobodyNear),
         Test("raid_tells_who_left", RaidGameTests::tellsWhoLeftWhereTheFlagIs),
         Test("raid_tells_who_comes_back_far_away", RaidGameTests::tellsWhoComesBackFarAway),

@@ -1,6 +1,7 @@
 package joshxviii.plantz.raid
 
 import com.mojang.serialization.Codec
+import dev.efureev.sproutsquad.registry.SquadEntities
 import io.netty.buffer.ByteBuf
 import joshxviii.plantz.PazComponents
 import joshxviii.plantz.PazEntities
@@ -73,6 +74,11 @@ enum class WaveType(
                 WaveSpawnEntry(
                     PazEntities.DIGGER_ZOMBIE,
                     if (wave > 3) scaled(0.7f + (wave - 3) * 0.4f, omen, credits) else 0
+                ),
+                // Sprout Squad
+                WaveSpawnEntry(
+                    SquadEntities.LANTERN_KEEPER.get(),
+                    if (wave > 3) scaled(0.6f + (wave - 4) * 0.08f, omen, credits, max = 2) else 0
                 ),
                 WaveSpawnEntry(
                     PazEntities.IMP,

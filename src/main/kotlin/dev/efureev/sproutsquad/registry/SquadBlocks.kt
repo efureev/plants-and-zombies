@@ -4,6 +4,7 @@ import dev.efureev.sproutsquad.content.block.FireflyGlowBlock
 import dev.efureev.sproutsquad.content.block.NeedleSpruceStumpBlock
 import dev.efureev.sproutsquad.content.plant.FireflyBuddy
 import joshxviii.plantz.PazMain
+import net.minecraft.world.level.block.LanternBlock
 import net.minecraft.world.level.block.SoundType
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument
 import net.minecraft.world.level.material.MapColor
@@ -26,6 +27,11 @@ object SquadBlocks {
     val FIREFLY_GLOW: DeferredBlock<FireflyGlowBlock> = BLOCKS.registerBlock("firefly_glow", ::FireflyGlowBlock, UnaryOperator {
         it.replaceable().noCollision().instabreak().noLootTable().noOcclusion().pushReaction(PushReaction.POPPED)
             .isValidSpawn { _, _, _, _ -> true }.lightLevel { FireflyBuddy.LIGHT }
+    })
+
+    /** What a Lantern Keeper carries: as bright as any lantern. */
+    val KEEPERS_LANTERN: DeferredBlock<LanternBlock> = BLOCKS.registerBlock("keepers_lantern", ::LanternBlock, UnaryOperator {
+        it.mapColor(MapColor.METAL).forceSolidOn().strength(3.5f).sound(SoundType.LANTERN).lightLevel { 15 }.noOcclusion().pushReaction(PushReaction.POPPED)
     })
 
     fun register(modBus: IEventBus) {

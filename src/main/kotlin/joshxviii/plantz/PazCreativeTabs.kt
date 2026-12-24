@@ -97,6 +97,7 @@ object PazCreativeTabs {
         output.accept(PazItems.GARGANTUAR_SPAWN_EGG)
         if (PazConfig.SPLIT_ITEM_TABS) customSpawnItems(output, ZombieSpawnEggs.gargantuar())
         output.accept(PazItems.ZOMBAT_SPAWN_EGG)
+        dev.efureev.sproutsquad.registry.SquadItems.addSpawnEggs(output) // Sprout Squad
 
         // Robots
         if (PazConfig.SPLIT_ITEM_TABS) {

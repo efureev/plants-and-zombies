@@ -5,6 +5,8 @@ Changes since Sprout Squad 0.3.0.
 - Gift Box: use it to open it and get a treat and a present, such as sun, snowballs, fireworks, balloons, a garden gnome or seeds. Every second Christmas Zombie drops one, and the Winter Wonderland treasure may hold some all year round.
 - Eyeblossom Watcher, a new plant: it sleeps by day, and at night zombies in its sight glow orange through walls and take 20% more damage. Crafted from an eyeblossom and 5 sun; grows wild in pale gardens and graveyards.
 - Firefly Buddy, a new plant: it gives light and keeps Sunflowers, Double Sunflowers and Potlings within 4 blocks awake at night, when they make sun at half speed. Crafted from a firefly bush and 4 sun; grows wild by water in swamps and graveyards.
+- Bedsheet Ghost, a new zombie of the Graveyard at night: it walks through plants, and the first hit goes right through it. An Eyeblossom Watcher spoils both tricks.
+- Lantern Keeper, a new zombie of the Graveyard at night and of raids from wave 4: zombies around his lantern are faster. Four hits knock it out of his hand, and he is lost in the dark. He may drop the Keeper's Lantern, which burns green.
 
 ### Changes
 - A Potling woken by coffee makes sun at night too, like a Sunflower.

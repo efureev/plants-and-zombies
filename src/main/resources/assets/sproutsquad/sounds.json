@@ -28,6 +28,26 @@
       { "name": "sproutsquad:item/balloon/pop2", "volume": 1.2, "pitch": 1.0}
     ], "subtitle": "sproutsquad.subtitles.item.balloon.pop"
   },
+  "entity.bedsheet_ghost.ambient": {
+    "sounds": [
+      { "name": "sproutsquad:entity/zombie/browncoat/ambient1", "volume": 0.6, "pitch": 1.35 },
+      { "name": "sproutsquad:entity/zombie/browncoat/ambient2", "volume": 0.6, "pitch": 1.35 },
+      { "name": "sproutsquad:entity/zombie/browncoat/ambient3", "volume": 0.6, "pitch": 1.35 }
+    ], "subtitle": "sproutsquad.subtitles.entity.bedsheet_ghost.ambient"
+  },
+  "entity.bedsheet_ghost.flutter": {
+    "sounds": [
+      { "name": "minecraft:mob/enderdragon/wings1", "volume": 0.35, "pitch": 1.6 },
+      { "name": "minecraft:mob/enderdragon/wings2", "volume": 0.35, "pitch": 1.6 }
+    ], "subtitle": "sproutsquad.subtitles.entity.bedsheet_ghost.flutter"
+  },
+  "entity.lantern_keeper.lantern_break": {
+    "sounds": [
+      { "name": "minecraft:random/glass1", "volume": 0.9 },
+      { "name": "minecraft:random/glass2", "volume": 0.9 }
+    ], "subtitle": "sproutsquad.subtitles.entity.lantern_keeper.lantern_break"
+  },
+
   "item.gift_box.open": {
     "sounds": [{ "name": "sproutsquad:event/taco_reward", "volume": 0.8, "pitch": 1.15}], "subtitle": "sproutsquad.subtitles.item.gift_box.open"
   },
