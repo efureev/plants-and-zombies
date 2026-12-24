@@ -3,6 +3,8 @@ package dev.efureev.sproutsquad.debug
 import dev.efureev.sproutsquad.content.item.GiftBoxGameTests
 import dev.efureev.sproutsquad.content.plant.DoubleSunflowerGameTests
 import dev.efureev.sproutsquad.content.plant.CornCannonGameTests
+import dev.efureev.sproutsquad.content.plant.EyeblossomWatcherGameTests
+import dev.efureev.sproutsquad.content.plant.FireflyBuddyGameTests
 import dev.efureev.sproutsquad.content.plant.NeedleSpruceGameTests
 import dev.efureev.sproutsquad.content.plant.PoppyRattleGameTests
 import dev.efureev.sproutsquad.content.zombie.ChristmasZombieGameTests
@@ -206,6 +208,24 @@ object SquadGameTests {
         Test("torchwood_other_peas_pass", TorchwoodGameTests::otherPeasPass, structure = id("gametest/lane")),
         Test("torchwood_out_in_water", TorchwoodGameTests::outInWater, structure = id("gametest/lane")),
         Test("torchwood_under_low_ceiling", TorchwoodGameTests::underLowCeiling, structure = id("gametest/lane")),
+        Test("watcher_stats", EyeblossomWatcherGameTests::stats),
+        Test("watcher_marks_zombies_in_sight", EyeblossomWatcherGameTests::marksZombiesInSight, maxTicks = 300, structure = id("gametest/lane")),
+        Test("watcher_marked_take_a_fifth_more", EyeblossomWatcherGameTests::markedTakeAFifthMore),
+        Test("watcher_sleeps_by_day", EyeblossomWatcherGameTests::sleepsByDay, maxTicks = 400, structure = id("gametest/lane")),
+        Test("watcher_coffee_opens_its_eyes", EyeblossomWatcherGameTests::coffeeOpensItsEyes, maxTicks = 400, structure = id("gametest/lane")),
+        Test("watcher_spares_allies", EyeblossomWatcherGameTests::sparesAllies, maxTicks = 300, structure = id("gametest/lane")),
+        Test("watcher_under_low_ceiling", EyeblossomWatcherGameTests::underLowCeiling, maxTicks = 300, structure = id("gametest/lane")),
+        Test("firefly_stats", FireflyBuddyGameTests::stats),
+        Test("firefly_lights_up", FireflyBuddyGameTests::lightsUp, maxTicks = 200, structure = id("gametest/lane")),
+        Test("firefly_keeps_the_block_it_stands_in", FireflyBuddyGameTests::keepsTheBlockItStandsIn, structure = id("gametest/lane")),
+        Test("firefly_stray_light_goes_out", FireflyBuddyGameTests::strayLightGoesOut, structure = id("gametest/lane")),
+        Test("firefly_keeps_day_plants_awake", FireflyBuddyGameTests::keepsDayPlantsAwake, maxTicks = 400, structure = id("gametest/lane")),
+        Test("firefly_wakes_and_lets_sleep", FireflyBuddyGameTests::wakesAndLetsSleep, maxTicks = 800, structure = id("gametest/lane")),
+        Test("firefly_half_speed_at_night", FireflyBuddyGameTests::halfSpeedAtNight, maxTicks = 300, structure = id("gametest/lane")),
+        Test("firefly_sun_at_night", FireflyBuddyGameTests::sunAtNight, maxTicks = 300, structure = id("gametest/lane")),
+        Test("firefly_worn_on_a_head", FireflyBuddyGameTests::wornOnAHead, maxTicks = 200, structure = id("gametest/lane")),
+        Test("firefly_grows_by_water", FireflyBuddyGameTests::growsByWater, structure = id("gametest/lane")),
+        Test("firefly_mushrooms_still_sleep_by_day", FireflyBuddyGameTests::mushroomsStillSleepByDay, maxTicks = 400, structure = id("gametest/lane")),
         Test("raid_waits_with_nobody_near", RaidGameTests::waitsWithNobodyNear),
         Test("raid_tells_who_left", RaidGameTests::tellsWhoLeftWhereTheFlagIs),
         Test("raid_tells_who_comes_back_far_away", RaidGameTests::tellsWhoComesBackFarAway),

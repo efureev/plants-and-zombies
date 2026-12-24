@@ -36,6 +36,7 @@ class SleepGoal(
         }
 
         if (plantEntity.coffeeBuff > 0) return false
+        if (sleepDuringNight && plantEntity.fireflyLight > 0) return false // Sprout Squad: next to a Firefly Buddy
 
         if (sleepDelay-- > 0) return false
         if (wakeUpDelay-- > 0) return true

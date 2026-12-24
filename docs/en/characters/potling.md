@@ -20,7 +20,7 @@ The mod's mascot: a terracotta pot with a face and a two-leaf sprout. A cheap st
 
 - About once a minute, if it can see the sun, it shakes and drops a sun.
 - Does not attack.
-- Sleeps at night: the sprout nods forward and the leaves droop.
+- Sleeps at night: the sprout nods forward and the leaves droop. A [Coffee Bean](coffeebean.md) or a [Firefly Buddy](firefly_buddy.md) keeps it awake and working, by firefly light at half speed.
 
 ## Notes
 

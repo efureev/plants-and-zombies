@@ -2,6 +2,8 @@ package dev.efureev.sproutsquad.registry
 
 import dev.efureev.sproutsquad.content.plant.CornCannon
 import dev.efureev.sproutsquad.content.plant.DoubleSunflower
+import dev.efureev.sproutsquad.content.plant.EyeblossomWatcher
+import dev.efureev.sproutsquad.content.plant.FireflyBuddy
 import dev.efureev.sproutsquad.content.plant.NeedleSpruce
 import dev.efureev.sproutsquad.content.plant.PoppyRattle
 import dev.efureev.sproutsquad.content.plant.Potling
@@ -93,6 +95,19 @@ object SquadEntities {
     val TORCHWOOD = plant("torchwood", ::Torchwood, width = 0.9f, height = 1.3f, eyeHeight = Torchwood.EYE_HEIGHT,
         sunCost = Torchwood.SUN_COST, fireImmune = true,
         attributes = Plant.Companion.PlantAttributes(maxHealth = Torchwood.MAX_HEALTH))
+
+    /** Eyeblossom Watcher: at night it marks the zombies in its sight, which then take more damage. */
+    val EYEBLOSSOM_WATCHER = plant("eyeblossom_watcher", ::EyeblossomWatcher, width = 0.7f, height = 1.1f, eyeHeight = EyeblossomWatcher.EYE_HEIGHT,
+        sunCost = EyeblossomWatcher.SUN_COST,
+        attributes = Plant.Companion.PlantAttributes(maxHealth = EyeblossomWatcher.MAX_HEALTH, followRange = EyeblossomWatcher.RANGE),
+        wild = WildSpawn(EyeblossomWatcher.HAS_EYEBLOSSOM_WATCHER, weight = 4, minGroupSize = 1, maxGroupSize = 2))
+
+    /** Firefly Buddy: a lamp that keeps the day plants around it awake at night. */
+    val FIREFLY_BUDDY = plant("firefly_buddy", ::FireflyBuddy, width = 0.7f, height = 0.8f, eyeHeight = FireflyBuddy.EYE_HEIGHT,
+        sunCost = FireflyBuddy.SUN_COST,
+        attributes = Plant.Companion.PlantAttributes(maxHealth = FireflyBuddy.MAX_HEALTH),
+        spawnRules = SpawnPlacements.SpawnPredicate(FireflyBuddy::checkFireflyBuddySpawnRules),
+        wild = WildSpawn(FireflyBuddy.HAS_FIREFLY_BUDDY, weight = 4, minGroupSize = 1, maxGroupSize = 2))
     // endregion
 
     // region Projectiles

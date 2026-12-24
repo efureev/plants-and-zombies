@@ -45,7 +45,7 @@ Sun is the plant currency.
 |  | Raid rewards | Bottles of Sun in many reward tables |
 
 - Sun lies on the ground for about 37 seconds. Within 8 blocks it flies to the nearest player who has room for it, to a damaged plant (healing it) or to a placed Solar Battery.
-- Other uses: works like bone meal on crops; burns briefly as furnace fuel; a Farmer (level 1) pays 1 emerald for 32 sun; heals and tames plants; goes into recipes (Plant Pot, Bottle of Sun, Plantz Flag, Potling, Needle Spruce, Poppy Rattle, Double Sunflower, Corn Cannon, Torchwood).
+- Other uses: works like bone meal on crops; burns briefly as furnace fuel; a Farmer (level 1) pays 1 emerald for 32 sun; heals and tames plants; goes into recipes (Plant Pot, Bottle of Sun, Plantz Flag, Potling, Needle Spruce, Poppy Rattle, Double Sunflower, Corn Cannon, Torchwood, Eyeblossom Watcher, Firefly Buddy).
 - **Bottle of Sun**: 8 sun around a glass bottle. It can also be fired from a dispenser.
 - **Solar Battery**: 4 Brainz Alloy, a Reinforced Brainz Alloy block, a Daylight Detector and 2 glass. It stores up to 512 sun. In the inventory, drop sun onto it to charge it, or right-click it with an empty cursor to take out up to a stack. Picked-up sun goes into the battery first, and planting, taming and feeding use its charge. Sneak and right-click to place it on any face of a block: a placed battery pulls in sun within 8 blocks, glows brighter the fuller it is, gives a comparator signal, accepts sun by right-click, feeds an attached dispenser and powers the [Time Machine](#time-machine).
 - The client option "Sun Info HUD" shows your total sun and the cost of the held seed packet.
@@ -92,6 +92,8 @@ Costs are defaults (server option `sunCosts`). Plant names link to their cards.
 | <img src="../images/characters/doomshroom.png" alt="" width="112"> | [Doom-shroom](characters/doomshroom.md) | 14 | Huge explosion | Basalt Deltas; bastion chests |
 | <img src="../images/characters/seashroom.png" alt="" width="112"> | [Sea-shroom](characters/seashroom.md) | 0 | Water plant: water spores | Rivers, deep oceans; fishing; Pirate Captain Ghost drop (3%) |
 | <img src="../images/characters/coffeebean.png" alt="" width="112"> | [Coffee Bean](characters/coffeebean.md) | 2 | Wakes up a sleeping plant | Jungles |
+| <img src="../images/characters/eyeblossom_watcher.png" alt="" width="112"> | [Eyeblossom Watcher](characters/eyeblossom_watcher.md) | 5 | At night, zombies in its sight within 12 blocks glow through walls and take 20% more damage; sleeps by day | Crafting: eyeblossom, 5 sun; pale gardens, graveyards |
+| <img src="../images/characters/firefly_buddy.png" alt="" width="112"> | [Firefly Buddy](characters/firefly_buddy.md) | 4 | Gives light; day plants within 4 blocks stay awake at night and make sun at half speed | Crafting: firefly bush, 4 sun; by water in swamps and graveyards |
 | <img src="../images/characters/grave_buster.png" alt="" width="112"> | [Grave Buster](characters/grave_buster.md) | 3 | Planted on a gravestone, eats it and leaves grave loot; zombies do not target it | Graveyard, Pale Garden; Grave Digger (10%) and Zombat (3%) drops; raid rewards; mausoleum chests |
 | <img src="../images/characters/pumpkin.png" alt="" width="112"> | [Pumpkin](characters/pumpkin.md) | 6 | Armor for another plant | Carving pumpkins (5.5%); Zomboween rewards |
 
@@ -115,8 +117,8 @@ A plant has a tier, from I to V. Every tier above the first adds to what the pla
 
 ### Sleep, mushrooms and coffee
 
-- Sunflowers, Double Sunflowers and Potlings sleep at night, that is, whenever the sun is not visible.
-- Mushrooms (Puff-, Scaredy-, Fume-, Sun-, Hypno-, Ice-, Doom- and Sea-shroom) sleep while the sun is visible: by day under the open sky. At night, in caves or under a roof they are awake.
+- Sunflowers, Double Sunflowers and Potlings sleep at night, that is, whenever the sun is not visible. Next to a Firefly Buddy they stay awake and make sun at half speed.
+- Mushrooms (Puff-, Scaredy-, Fume-, Sun-, Hypno-, Ice-, Doom- and Sea-shroom) and the Eyeblossom Watcher sleep while the sun is visible: by day under the open sky. At night, in caves or under a roof they are awake.
 - A sleeping plant does not attack and does not make sun.
 - A Coffee Bean planted nearby wakes the closest sleeping plant and is used up. You can also use a Coffee Bean seed packet directly on a sleeping plant (2 sun). A plant woken this way stays awake for 40 minutes.
 - A plant that is growing seeds also sleeps, and coffee does not wake it.
@@ -424,6 +426,7 @@ Potions are brewed from an Awkward Potion; gunpowder turns them into splash poti
 | <img src="../images/effects/electrified.png" alt="" width="112"> | Electrified | Electric damage jumps to a nearby mob of the same side; standing in water hurts | Lightning Reed, Electric Peashooter, Electro Turret, Electric Slide, Super Brainz, lightning, potion |
 | <img src="../images/effects/toxic.png" alt="" width="112"> | Toxic | Damage over time, stronger at full health | Fume-shroom, Puff- and Scaredy-shroom spores, Imps |
 | <img src="../images/effects/chilled.png" alt="" width="112"> | Chilled | Slower, slightly weaker, frost at the screen edge | Snow Pea, Winter Melon, Zombie Yeti, Yeti Imp |
+| <img src="../images/effects/spotted.png" alt="" width="112"> | Spotted | Takes 20% more damage from every hit; glows orange, also through walls | Eyeblossom Watcher |
 | <img src="../images/effects/frozen.png" alt="" width="112"> | Frozen | Frozen in place | Ice-shroom |
 | <img src="../images/effects/tangled.png" alt="" width="112"> | Tangled | Cannot move or attack | Tangle Kelp |
 | <img src="../images/effects/painted.png" alt="" width="112"> | Painted (16 colors) | Paint covers your screen; water washes it off | Dye Blaster, Soldier Zombie |

@@ -21,6 +21,7 @@ class Potling(type: EntityType<out Plant>, level: Level) : Plant(type, level) {
             usingEntity = this,
             cooldownTime = 1200,
             actionDelay = 10,
+            generatesAtNight = true, // when coffee or fireflies keep it awake, like the Sunflower
         ))
     }
 }

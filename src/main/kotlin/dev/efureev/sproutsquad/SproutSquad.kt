@@ -12,6 +12,7 @@ import dev.efureev.sproutsquad.machines.MachineReinforcements
 import dev.efureev.sproutsquad.machines.PlayerMachines
 import dev.efureev.sproutsquad.registry.SquadAttachments
 import dev.efureev.sproutsquad.registry.SquadBlocks
+import dev.efureev.sproutsquad.registry.SquadEffects
 import dev.efureev.sproutsquad.registry.SquadEntities
 import dev.efureev.sproutsquad.registry.SquadItems
 import dev.efureev.sproutsquad.registry.SquadParticles
@@ -29,6 +30,7 @@ object SproutSquad {
     fun init(modBus: IEventBus) {
         SquadBlocks.register(modBus)
         SquadItems.register(modBus)
+        SquadEffects.register(modBus)
         SquadEntities.register(modBus)
         SquadParticles.register(modBus)
         SquadSounds.register(modBus)
