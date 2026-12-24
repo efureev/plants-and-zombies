@@ -198,3 +198,25 @@ Run the items whose trigger the change touches.
   `StructuresGameTests.kt`, which must stay: put that file back.
 - **A GameTest that needs land far away**: load the chunks at once (`level.getChunk`), do not wait for background loading in
   ticks: it takes as long as the machine is busy.
+- **Anything drawn by an entity's state** (a tint, an overlay, a layer that reads `getRenderData`): set render data in
+  `PazRenderData` (a render state modifier). NeoForge clears it right after `extractRenderState`, so data set there by a
+  mixin is lost without a word; for weeks no effect had a look and worn plants were invisible. No test sees it: line up a
+  zombie under each effect (`hypnotize`, `chilled`, `frozen`, `buttered`, `painted/red`), one in roller skates and one with a
+  worn plant (`"sproutsquad:AttachedPlant":{id:"sproutsquad:sunflower"}` and a pot helmet), next to a plain one.
+- **A flat picture that faces the camera** (a mark, an icon in the world): give it the world's up as its normal
+  (`setNormal(0f, 1f, 0f)`), not one turned with the pose, or it darkens as it turns. Look by day and by night, with a name.
+- **A menu opened from an item in the hand** (the Almanac, a letter): fix the stack, its owner and the rights when it opens;
+  `stillValid` asks for that very stack, and nothing is saved for a reader. Test a swap into the hand
+  (`UpstreamReviewGameTests.almanacStaysWithTheOpenedOne`).
+- **An entity mounted, tamed or registered before it is added to the level**: do every check that may refuse it first, or a
+  refused one stays behind unseen (a plant in a minecart). Test the refusal and look at the vehicle.
+- **A machine or a mob that breaks blocks**: with a player `mayInteract` and `mayBuild`, alone `canEntityGrief`; read what the
+  tags it uses really hold (`#minecraft:replaceable` has light blocks and structure voids).
+- **Movement that keeps a state between ticks** (grinding a rail, a dash): compare the state with the real position first; an
+  ender pearl or a command moves the entity in between.
+- **A saved field renamed, by us or by the original**: read the old name as the fallback, and test an old save.
+- **Data of one plant merged into another** (a plant in a Pumpkin): list what belongs to the host (health, attributes, tier,
+  state) and drop it. Test both with a tier.
+- **Something that catches or changes shots flying by** (Torchwood): test a target at the end of the shooter's range, where
+  shots fly in an arc over it, not only one close by (`TorchwoodGameTests`).
+- **A hint for the player**: check that it can be seen with the default options (the Sun Info HUD is off by default).
