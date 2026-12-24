@@ -18,6 +18,9 @@ JDK: `export JAVA_HOME=/opt/homebrew/opt/openjdk@25`. Pillow for image work: a v
 ```
 On failure: `grep -A10 "required tests failed"` in the output. `sproutsquad:squad_plants` lists what a new plant
 still lacks (textures, icon, names, recipe, advancement).
+Some of them only: `-Ptests='sproutsquad:ghost_*'` (one pattern). To see whether a test is stable, start it several
+times that way: Minecraft's own `--repeatCount` puts the copies side by side, most of them outside the area that ticks.
+`sproutsquad:squad_zombies` is the checklist of a new zombie.
 
 ## 2. Dedicated server
 
@@ -228,3 +231,11 @@ Run the items whose trigger the change touches.
 - **A GameTest that waits for something to happen to a mob or a block**: only the chunks the test's structure is in tick. Keep
   everything inside it (the default yard is 8x6x8) or name a bigger one (`gametest/lane`); outside, the test times out only
   when it lands on a chunk's edge, so it looks like a random failure.
+- **A new zombie, or anything of ours that names a subclass of an original class** (`PazZombie`, `Plant`): its class
+  initializer runs the parent's, which reads the original's registry objects; before the last `RegisterEvent` that is
+  "Registry is already frozen" at start-up. Pass attributes and the like as a lambda and keep tags in `SquadEntities`; the
+  build and a compile say nothing, only a start does.
+- **A projectile that something lets through or turns back** (`Entity.deflection`), or a change in `PazProjectile`'s search
+  for targets: the projectile is still inside that box on the next ticks. Whoever was met must not count again, or it
+  hangs in the air, and on the client a piercing one loops forever. Test the shot flying on to a target behind
+  (`BedsheetGhostGameTests.peaFliesOn`) and 200 shots from distances 0.05 apart (`OriginalBugsGameTests.shotsHitWhomeverTheyReach`).
