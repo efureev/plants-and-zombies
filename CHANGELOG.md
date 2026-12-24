@@ -17,6 +17,8 @@ Changes since Sprout Squad 0.2.10. Brings over everything new in the original mo
 - The Gardening Glove puts plants into a Minecart with Plant Pot.
 - A client option for the volume slider raid music follows. Many new sounds, animations and translations.
 - Christmas Zombie: from 11 December to 8 January some Browncoats wear a red coat, a hat and a cotton beard. They do not freeze and may drop cookies or sun.
+- A turning spiral above hypnotized mobs shows who fights on your side.
+- The price of a seed packet, in its tooltip and above the hotbar, is red when you are short of sun.
 
 ### Changes
 - Brainz Alloy is made from 1 brain, 1 gold, 1 copper and 1 iron ingot (was 1 Brainzium, 4 copper and 4 iron for 16). A Gargantuar drops 3–5 brains instead of 18–25 alloy, Super Brainz 2–3 brains (15%) instead of alloy; Engineer Zombies drop alloy half as often.

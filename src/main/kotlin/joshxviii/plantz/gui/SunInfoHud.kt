@@ -1,5 +1,6 @@
 package joshxviii.plantz.gui
 
+import dev.efureev.sproutsquad.hud.SeedCost
 import joshxviii.plantz.PazConfig
 import joshxviii.plantz.PazItems
 import joshxviii.plantz.getTotalSun
@@ -33,12 +34,14 @@ object SunInfoHud {
         if (seedPacket == null || !seedPacket.`is`(PazItems.SEED_PACKET)) return
         val alpha = (highlightTimer.toFloat() * 0xFF / 10).toInt().coerceAtMost(0xFF)
         if (alpha <= 0) return
-        val text = "${SunCost.getSunCost(seedPacket)}"
+        val cost = SunCost.getSunCost(seedPacket)
+        val color = mc.player?.let { SeedCost.color(it, cost) } ?: SeedCost.ENOUGH // Sprout Squad: red when sun is short
+        val text = "$cost"
         val iconWidth = 10
         val textWidth = font.width(text)
         val offsetX = (textWidth + iconWidth + 1) / 2
         val offsetY = mc.gameMode?.canHurtPlayer()?.let { y - if (it) 14 else 0 }?: y
-        graphics.text(font, text, x - offsetX, offsetY, ARGB.color(alpha, 0xFFE330))
+        graphics.text(font, text, x - offsetX, offsetY, ARGB.color(alpha, color))
         sunIcon(x - offsetX + textWidth + 1, offsetY-1, graphics, iconWidth, true, alpha)
     }
 
