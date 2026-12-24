@@ -7,6 +7,7 @@ import dev.efureev.sproutsquad.fixes.HeroRewardsClone
 import dev.efureev.sproutsquad.fixes.MarigoldColors
 import dev.efureev.sproutsquad.fixes.WornItemModifiers
 import dev.efureev.sproutsquad.fixes.ZombieGoatSpawns
+import dev.efureev.sproutsquad.hud.SeedCost
 import dev.efureev.sproutsquad.machines.MachineReinforcements
 import dev.efureev.sproutsquad.machines.PlayerMachines
 import dev.efureev.sproutsquad.registry.SquadAttachments
@@ -37,6 +38,7 @@ object SproutSquad {
         WornItemModifiers.register()
         HeroRewardsClone.register()
 
+        SeedCost.init()
         NeoForge.EVENT_BUS.addListener(RegisterCommandsEvent::class.java) { GalleryCommand.register(it.dispatcher) }
 
         SquadGameTests.register(modBus)

@@ -16,6 +16,7 @@ import dev.efureev.sproutsquad.fixes.PortGameTests
 import dev.efureev.sproutsquad.fixes.RaidGameTests
 import dev.efureev.sproutsquad.fixes.UpstreamPortGameTests
 import dev.efureev.sproutsquad.fixes.UpstreamReviewGameTests
+import dev.efureev.sproutsquad.hud.HintsGameTests
 import dev.efureev.sproutsquad.machines.MachinesGameTests
 import dev.efureev.sproutsquad.structures.StructuresGameTests
 import joshxviii.plantz.PazMain
@@ -264,6 +265,9 @@ object SquadGameTests {
         Test("christmas_presents", ChristmasZombieGameTests::presents),
         Test("christmas_winter_wave", ChristmasZombieGameTests::winterWave),
         Test("christmas_look_is_saved", ChristmasZombieGameTests::lookIsSaved),
+        Test("hint_price_is_red_when_sun_is_short", HintsGameTests::priceIsRedWhenSunIsShort, structure = id("gametest/lane")),
+        Test("hint_tooltip_price_is_red_when_sun_is_short", HintsGameTests::tooltipPriceIsRedWhenSunIsShort),
+        Test("hint_ally_mark_follows_hypnosis", HintsGameTests::allyMarkFollowsHypnosis, maxTicks = 100),
         Test("hang_watchdog_dumps_stuck_thread", HangWatchdogGameTests::dumpsStuckThread),
         Test("hang_watchdog_quiet_while_beating", HangWatchdogGameTests::quietWhileBeating),
         Test("hang_watchdog_skips_suspension", HangWatchdogGameTests::skipsSuspension),

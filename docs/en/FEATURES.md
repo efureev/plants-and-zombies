@@ -419,7 +419,7 @@ Potions are brewed from an Awkward Potion; gunpowder turns them into splash poti
 
 | | Effect | What it does | Where it comes from |
 |---|---|---|---|
-| <img src="../images/effects/hypnotize.png" alt="" width="112"> | Hypnotized | The mob turns on its own kind and on other monsters and never attacks plants or players. Gargantuars, Electric Slides, Baron Von Bats, Robo-Zombies, machines, plants and bosses are immune | Hypno-shroom, potion |
+| <img src="../images/effects/hypnotize.png" alt="" width="112"> | Hypnotized | The mob turns on its own kind and on other monsters and never attacks plants or players; a turning spiral above its head marks it. Gargantuars, Electric Slides, Baron Von Bats, Robo-Zombies, machines, plants and bosses are immune | Hypno-shroom, potion |
 | <img src="../images/effects/buttered.png" alt="" width="112"> | Buttered | Cannot move, jump or attack | Kernel-pult butter, potion |
 | <img src="../images/effects/electrified.png" alt="" width="112"> | Electrified | Electric damage jumps to a nearby mob of the same side; standing in water hurts | Lightning Reed, Electric Peashooter, Electro Turret, Electric Slide, Super Brainz, lightning, potion |
 | <img src="../images/effects/toxic.png" alt="" width="112"> | Toxic | Damage over time, stronger at full health | Fume-shroom, Puff- and Scaredy-shroom spores, Imps |
@@ -602,7 +602,7 @@ Zombie drops (seed packets, Brainz Alloy, equipment) need a kill by a player or 
 
 | Option | Default | Meaning |
 |---|---|---|
-| `showSunInfo` | `false` | Sun Info HUD: your total sun and the cost of the held seed packet |
+| `showSunInfo` | `false` | Sun Info HUD: your total sun and the cost of the held seed packet (red when you are short of sun, as in the packet's tooltip) |
 | `showRaidUi` | `true` | Raid screen |
 | `raidMusicChannel` | `MUSIC` | Which volume slider raid music follows: `MUSIC`, `AMBIENT` or `UI` |
 | `splitItemTabs` | `true` | Separate creative tabs for seed packets and zombies, plus eggs for every variant and loadout, blueprints and machine eggs |
