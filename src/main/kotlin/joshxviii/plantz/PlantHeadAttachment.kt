@@ -95,12 +95,12 @@ interface PlantHeadAttachment {
         fun onWearerRemoved(wearer: LivingEntity, reason: Entity.RemovalReason) {
             if (wearer.level().isClientSide) return
             val plant = wornPlant(wearer) ?: return
-            when {
-                reason == Entity.RemovalReason.CHANGED_DIMENSION || reason.shouldSave() -> stash(wearer)
-                else -> {
-                    plant.detachFromEntity()
-                    plant.dropAsSeedPacketItem(force = true, dropPumpkin = true)
-                }
+            // Sprout Squad: also when a player leaves the game (UNLOADED_WITH_PLAYER, not "saved" by its own flag): the plant is in
+            // the player's data by then, and a seed packet dropped as well made endless copies
+            if (!reason.shouldDestroy()) stash(wearer)
+            else {
+                plant.detachFromEntity()
+                plant.dropAsSeedPacketItem(force = true, dropPumpkin = true)
             }
         }
 

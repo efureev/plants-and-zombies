@@ -232,6 +232,7 @@ object SquadGameTests {
         Test("port_mower_drives_on_redstone", UpstreamPortGameTests::mowerDrivesOnRedstone, maxTicks = 400, structure = id("gametest/lane")),
         Test("port_mower_follows_its_handle", UpstreamPortGameTests::mowerFollowsItsHandle, maxTicks = 400, structure = id("gametest/lane")),
         Test("port_brains_drop", UpstreamPortGameTests::brainsDrop),
+        Test("port_worn_plant_leaves_with_player", UpstreamPortGameTests::wornPlantLeavesWithItsPlayer),
         Test("hang_watchdog_dumps_stuck_thread", HangWatchdogGameTests::dumpsStuckThread),
         Test("hang_watchdog_quiet_while_beating", HangWatchdogGameTests::quietWhileBeating),
         Test("hang_watchdog_skips_suspension", HangWatchdogGameTests::skipsSuspension),

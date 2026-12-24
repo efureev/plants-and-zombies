@@ -299,6 +299,35 @@ object UpstreamPortGameTests {
             .thenSucceed()
     }
 
+    /** Leaving the game takes a worn plant along with the player: saved once, with no seed packet left behind (endless seeds). */
+    fun wornPlantLeavesWithItsPlayer(helper: GameTestHelper) {
+        val level = helper.level
+        val at = Vec3.atBottomCenterOf(helper.absolutePos(BlockPos(0, 1, 0)))
+        fun packets() = level.getEntitiesOfClass(ItemEntity::class.java, AABB(helper.absolutePos(BlockPos.ZERO)).inflate(8.0)) { it.item.`is`(PazItems.SEED_PACKET) }
+        fun wearing(): Pair<ServerPlayer, Plant> {
+            val player = connectedPlayer(helper)
+            player.setPos(at)
+            player.setItemSlot(EquipmentSlot.HEAD, ItemStack(PazItems.PLANT_POT_HELMET))
+            val plant = helper.spawn(PazEntities.SUNFLOWER, BlockPos(0, 1, 0))
+            helper.assertTrue(plant.attachToEntity(player), "the Sunflower was not put on")
+            return player to plant
+        }
+
+        val (leaving, plant) = wearing()
+        val saved = net.minecraft.world.level.storage.TagValueOutput.createWithContext(ProblemReporter.DISCARDING, level.registryAccess())
+        leaving.saveWithoutId(saved) // PlayerList.remove: the save first, then the removal
+        leaving.remove(Entity.RemovalReason.UNLOADED_WITH_PLAYER)
+        helper.assertTrue(!saved.buildResult().getCompoundOrEmpty("sproutsquad:AttachedPlant").isEmpty, "the plant was not saved with its player")
+        helper.assertTrue(packets().isEmpty(), "leaving the game dropped the worn plant as a seed packet too")
+        helper.assertTrue(plant.isRemoved, "the worn plant stayed in the world without its player")
+
+        val (gone, _) = wearing()
+        gone.remove(Entity.RemovalReason.KILLED)
+        helper.assertTrue(packets().size == 1, "a player gone for good left ${packets().size} seed packets of the worn plant")
+        clearAround(helper)
+        helper.succeed()
+    }
+
     /** Brains: from a zombie a plant killed at times, never from one that died by itself, never from a robot. */
     fun brainsDrop(helper: GameTestHelper) {
         val level = helper.level
