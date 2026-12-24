@@ -16,7 +16,7 @@ A zombie bat that flies and heals itself with every bite. It haunts the Graveyar
 | Knockback resistance | 0.2 |
 | Size | 0.5 × 0.9 blocks |
 | Spawns | in the Graveyard (`#sproutsquad:zombie/day_spawns`) at any light level: weight 20, groups of 1–2 |
-| Raids | Zomboween (only from 17 October to 1 November; waves 4–11): at least 2 per wave |
+| Raids | Zomboween (only from 17 October to 1 November; waves 4–11): at least 2 per wave; Night of the Bedsheets from wave 5: 1–4 |
 | Leader / boss | no; part of the Baron Von Bats boss |
 | Drops | 60 %: 0–1 leather (+0–1 per Looting level); 3 %: [Grave Buster](grave_buster.md) seed packet; both only if killed by a player or a plant |
 

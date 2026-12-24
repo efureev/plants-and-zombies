@@ -92,8 +92,8 @@ Costs are defaults (server option `sunCosts`). Plant names link to their cards.
 | <img src="../images/characters/doomshroom.png" alt="" width="112"> | [Doom-shroom](characters/doomshroom.md) | 14 | Huge explosion | Basalt Deltas; bastion chests |
 | <img src="../images/characters/seashroom.png" alt="" width="112"> | [Sea-shroom](characters/seashroom.md) | 0 | Water plant: water spores | Rivers, deep oceans; fishing; Pirate Captain Ghost drop (3%) |
 | <img src="../images/characters/coffeebean.png" alt="" width="112"> | [Coffee Bean](characters/coffeebean.md) | 2 | Wakes up a sleeping plant | Jungles |
-| <img src="../images/characters/eyeblossom_watcher.png" alt="" width="112"> | [Eyeblossom Watcher](characters/eyeblossom_watcher.md) | 5 | At night, zombies in its sight within 12 blocks glow through walls and take 20% more damage; sleeps by day | Crafting: eyeblossom, 5 sun; pale gardens, graveyards; Bedsheet Ghost drops (4%) |
-| <img src="../images/characters/firefly_buddy.png" alt="" width="112"> | [Firefly Buddy](characters/firefly_buddy.md) | 4 | Gives light; day plants within 4 blocks stay awake at night and make sun at half speed | Crafting: firefly bush, 4 sun; by water in swamps and graveyards; Lantern Keeper drops (4%) |
+| <img src="../images/characters/eyeblossom_watcher.png" alt="" width="112"> | [Eyeblossom Watcher](characters/eyeblossom_watcher.md) | 5 | At night, zombies in its sight within 12 blocks glow through walls and take 20% more damage; sleeps by day | Crafting: eyeblossom, 5 sun; pale gardens, graveyards; Bedsheet Ghost drops (4%), Night of the Bedsheets rewards |
+| <img src="../images/characters/firefly_buddy.png" alt="" width="112"> | [Firefly Buddy](characters/firefly_buddy.md) | 4 | Gives light; day plants within 4 blocks stay awake at night and make sun at half speed | Crafting: firefly bush, 4 sun; by water in swamps and graveyards; Lantern Keeper drops (4%), Night of the Bedsheets rewards |
 | <img src="../images/characters/grave_buster.png" alt="" width="112"> | [Grave Buster](characters/grave_buster.md) | 3 | Planted on a gravestone, eats it and leaves grave loot; zombies do not target it | Graveyard, Pale Garden; Grave Digger (10%) and Zombat (3%) drops; raid rewards; mausoleum chests |
 | <img src="../images/characters/pumpkin.png" alt="" width="112"> | [Pumpkin](characters/pumpkin.md) | 6 | Armor for another plant | Carving pumpkins (5.5%); Zomboween rewards |
 
@@ -330,6 +330,7 @@ After the credits ("The Zombies are coming back stronger...") waves are about 20
 | Half-Time Showdown (`halftime_showdown`) | 2–6 | All Stars, Imps in football helmets, Browncoats on balloons |
 | Disco of the Undead (`disco_party`) | 4–15 | Disco Zombies, Disco Ball Imps, party hats, balloons; Electric Slide from wave 8 |
 | Zomboween (`zomboween`) | 4–11 | Halloween season only: Vampire Zombies, pumpkin heads, Zombats, Grave Diggers, then Toxic Super Brainz or Pirate Captain Ghosts |
+| Night of the Bedsheets (`ghost_night`, Sprout Squad) | 3–12 | Bedsheet Ghosts, whom plants do not stop, Browncoats and Lantern Keepers; Zombats from wave 5 |
 | Winter Wonderland (`winter_wonderland`) | 5–9 | Snowcoats in frost-walking boots, Yeti Imps, Zombie Yetis |
 | Pirate Invasion (`pirate_invasion`) | 9–15 | Buccaneers with swords, Pirate Imps, Pirate Captains |
 | Robo Army (`robo_army`) | 10–16 | After the credits: Zombie Drones, Engineers, Soldiers, Robo-Zombies (some ridden by Soldiers) |
@@ -366,6 +367,7 @@ The Giga-Football Zombie, Electric Boogaloo and Robo-General are enlarged versio
 | Half-Time Showdown | Football Helmet, Explode-o-nut seeds, enchanted books | 1–3 |
 | Disco of the Undead | Party Hat, balloons, cake, Hypno-shroom seeds, Roller Skates; fireworks, a jukebox, the music disc | 3–10, and as many again |
 | Zomboween | Pumpkin and Grave Buster seeds, rarely Baron's Staff; jack o'lanterns, candles, pumpkin pie | 5–10 |
+| Night of the Bedsheets | Eyeblossom Watcher or Firefly Buddy seeds or Keeper's Lanterns; white wool, a white bed, candles, phantom membranes, glow berries, sometimes Grave Buster seeds | 2–6 |
 | Winter Wonderland | Snow Pea, Ice-shroom and Winter Melon seeds, enchanted books; Gift Boxes, powder snow, blue ice, Frost Walker books | 2–5 |
 | Pirate Invasion | Gold blocks, emeralds, TNT, enchanted books, Cherry Bomb seeds | 3–8 |
 | Robo Army | Brainz Alloy, Dye Blaster, a Solar Battery, Fire Peashooter seeds, enchanted books; Brainzium and blueprints of all four machines | 10–16 |
@@ -502,7 +504,7 @@ The Almanac has no recipe yet; it is in the creative tab.
 
 - **Garden Gnome statues** (blue, green, red, yellow and the rare golden one): from boss bonuses and the Marigold; right-click to change the pose.
 - **Lawn Flamingo**: decoration from boss bonuses.
-- **Keeper's Lantern** (Sprout Squad): a lantern with a green flame, as bright as a vanilla one; dropped by the [Lantern Keeper](characters/lantern_keeper.md) (8%).
+- **Keeper's Lantern** (Sprout Squad): a lantern with a green flame, as bright as a vanilla one; dropped by the [Lantern Keeper](characters/lantern_keeper.md) (8%), also in Night of the Bedsheets rewards.
 - **Gravestone**: see [Gravestones](#gravestones).
 - **Brainz Alloy blocks**: block, stairs, slab, smooth (smelting or stonecutter), treaded, reinforced (very blast resistant), fence, door, trapdoor.
 - **Music disc** "Grassy Groove" by joshxviii: dropped by a Disco Zombie killed by a Backup Dancer, also in Disco rewards.

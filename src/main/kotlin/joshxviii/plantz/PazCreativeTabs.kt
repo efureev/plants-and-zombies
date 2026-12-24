@@ -147,6 +147,7 @@ object PazCreativeTabs {
             output.accept(RewardLetterItem.create(CompletedWave(WaveType.ROBO_ARMY)))
             output.accept(RewardLetterItem.create(CompletedWave(WaveType.LEAGUE_OF_AWESOME)))
             output.accept(RewardLetterItem.create(CompletedWave(WaveType.ZOMBOWEEN)))
+            output.accept(RewardLetterItem.create(CompletedWave(WaveType.GHOST_NIGHT))) // Sprout Squad
         }
 
         // music

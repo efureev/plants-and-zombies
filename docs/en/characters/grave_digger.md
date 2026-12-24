@@ -16,7 +16,7 @@ A zombie with a shovel that digs up Gravestones and hurls them at its target. Ev
 | Knockback resistance | 0.2 |
 | Size | 0.63 × 1.95 blocks |
 | Spawns | in the dark in `#sproutsquad:zombie/has_grave_digger` (the [Browncoat](browncoat.md) biomes): weight 15, alone; in the Graveyard also by day |
-| Raids | from wave 5, a 17.5 % chance of one in regular, Half-Time Showdown, Winter Wonderland and Pirate Invasion waves; at least one in every Zomboween wave |
+| Raids | from wave 5, a 17.5 % chance of one in regular, Half-Time Showdown, Night of the Bedsheets, Winter Wonderland and Pirate Invasion waves; at least one in every Zomboween wave |
 | Leader / boss | no |
 | Drops | 10 %: [Grave Buster](grave_buster.md) seed packet; 5 %: Brainz Flag (`sproutsquad:brainz_flag`); both only if killed by a player or a plant |
 

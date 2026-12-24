@@ -169,7 +169,7 @@ object RaidMusicManager {
             WaveType.HALFTIME_SHOWDOWN -> RaidMusicLayer.HALFTIME
             WaveType.WINTER_WONDERLAND -> RaidMusicLayer.WINTER
             WaveType.DISCO_PARTY -> RaidMusicLayer.DISCO
-            WaveType.ZOMBOWEEN -> RaidMusicLayer.ZOMBOWEEN
+            WaveType.ZOMBOWEEN, WaveType.GHOST_NIGHT -> RaidMusicLayer.ZOMBOWEEN // Sprout Squad: the ghost night too
             WaveType.PIRATE_INVASION -> RaidMusicLayer.PIRATE
             WaveType.ROBO_ARMY -> RaidMusicLayer.ARMY
             WaveType.LEAGUE_OF_AWESOME -> RaidMusicLayer.LEAGUE

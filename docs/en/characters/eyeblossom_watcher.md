@@ -13,7 +13,7 @@ A pale flower with one big orange eye and a bud with a small one that looks wher
 | Attack | none; zombies it sees within 12 blocks are Spotted: they take 20% more damage from every hit |
 | At night | awake; sleeps by day under the open sky |
 | Limit | 30 within 32 blocks |
-| How to get | crafting: an eyeblossom, open or closed, and 5 sun → Eyeblossom Watcher seed packet; now and then from a [Poppy Rattle](poppy_rattle.md) at night; 4% drop of the [Bedsheet Ghost](bedsheet_ghost.md); grows wild in pale gardens and graveyards |
+| How to get | crafting: an eyeblossom, open or closed, and 5 sun → Eyeblossom Watcher seed packet; now and then from a [Poppy Rattle](poppy_rattle.md) at night; 4% drop of the [Bedsheet Ghost](bedsheet_ghost.md); Night of the Bedsheets rewards; grows wild in pale gardens and graveyards |
 
 ## Abilities
 

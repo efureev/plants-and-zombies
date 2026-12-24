@@ -7,6 +7,7 @@ Changes since Sprout Squad 0.3.0.
 - Firefly Buddy, a new plant: it gives light and keeps Sunflowers, Double Sunflowers and Potlings within 4 blocks awake at night, when they make sun at half speed. Crafted from a firefly bush and 4 sun; grows wild by water in swamps and graveyards.
 - Bedsheet Ghost, a new zombie of the Graveyard at night: it walks through plants, and the first hit goes right through it. An Eyeblossom Watcher spoils both tricks.
 - Lantern Keeper, a new zombie of the Graveyard at night and of raids from wave 4: zombies around his lantern are faster. Four hits knock it out of his hand, and he is lost in the dark. He may drop the Keeper's Lantern, which burns green.
+- Night of the Bedsheets, a new special raid wave (waves 3–12): a crowd of Bedsheet Ghosts with Lantern Keepers to light their way. Its letter holds seeds of the night plants, lanterns, wool or a bed.
 
 ### Changes
 - A Potling woken by coffee makes sun at night too, like a Sunflower.

@@ -9,6 +9,7 @@ import dev.efureev.sproutsquad.content.plant.NeedleSpruceGameTests
 import dev.efureev.sproutsquad.content.plant.PoppyRattleGameTests
 import dev.efureev.sproutsquad.content.zombie.BedsheetGhostGameTests
 import dev.efureev.sproutsquad.content.zombie.ChristmasZombieGameTests
+import dev.efureev.sproutsquad.content.zombie.GhostNightGameTests
 import dev.efureev.sproutsquad.content.zombie.LanternKeeperGameTests
 import dev.efureev.sproutsquad.content.plant.TorchwoodGameTests
 import dev.efureev.sproutsquad.fixes.F2GameTests
@@ -243,6 +244,10 @@ object SquadGameTests {
         Test("keeper_lost_without_lantern", LanternKeeperGameTests::lostWithoutLantern, maxTicks = 400, structure = id("gametest/lane")),
         Test("keeper_lantern_is_saved", LanternKeeperGameTests::lanternIsSaved),
         Test("keeper_raids_from_the_fourth_wave", LanternKeeperGameTests::raidsFromTheFourthWave),
+        Test("ghost_night_comes_by_itself", GhostNightGameTests::comesByItself),
+        Test("ghost_night_who_comes", GhostNightGameTests::whoComes),
+        Test("ghost_night_letter", GhostNightGameTests::letter),
+        Test("ghost_night_named", GhostNightGameTests::named),
         Test("raid_waits_with_nobody_near", RaidGameTests::waitsWithNobodyNear),
         Test("raid_tells_who_left", RaidGameTests::tellsWhoLeftWhereTheFlagIs),
         Test("raid_tells_who_comes_back_far_away", RaidGameTests::tellsWhoComesBackFarAway),
