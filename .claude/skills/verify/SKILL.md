@@ -239,3 +239,14 @@ Run the items whose trigger the change touches.
   for targets: the projectile is still inside that box on the next ticks. Whoever was met must not count again, or it
   hangs in the air, and on the client a piercing one loops forever. Test the shot flying on to a target behind
   (`BedsheetGhostGameTests.peaFliesOn`) and 200 shots from distances 0.05 apart (`OriginalBugsGameTests.shotsHitWhomeverTheyReach`).
+- **A structure bigger than a house, or one under the ground**: `/place` and a flat test world show nothing of what hills do to it.
+  Lay out some hundred of them on the real overworld (`structure.generate` with a `NoiseBasedChunkGenerator`, as in
+  `CryptGameTests.staysUnderTheGround`) and count rooms that stick out of slopes and entrances in water; every second Crypt
+  had one. Then walk through one that the world generated itself, in fresh chunks.
+- **Monsters promised for a structure** (`spawn_overrides`): caves and the surface use up the world's monsters, and in two and a
+  half minutes nobody came out in the Crypt. Put the residents into the templates (persistent), and count them in the client.
+  Nothing spawns around a player in spectator mode: count in creative or survival.
+- **A rule "only at night"** (`SquadSpawnPlacements.checkNightSpawnRules`): by day it also holds under the ground. A new place
+  where it is always night goes into the structure tag `always_night_inside`.
+- **`refresh.py --force`** draws every picture again and changes the bytes of dozens of them: without `--force` it draws only the
+  missing ones; delete a picture to have it drawn again.
