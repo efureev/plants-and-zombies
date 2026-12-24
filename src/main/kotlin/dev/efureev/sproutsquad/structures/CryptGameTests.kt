@@ -3,6 +3,7 @@ package dev.efureev.sproutsquad.structures
 import com.google.gson.JsonParser
 import com.mojang.authlib.GameProfile
 import com.mojang.serialization.JsonOps
+import dev.efureev.sproutsquad.fixes.finishLight
 import dev.efureev.sproutsquad.registry.SquadEntities
 import io.netty.channel.embedded.EmbeddedChannel
 import joshxviii.plantz.PazEntities
@@ -264,7 +265,8 @@ object CryptGameTests {
         helper.setTime(6000)
         helper.startSequence()
             .thenIdle(5)
-            .thenWaitUntil { // the light in the hole goes out a while after it was closed
+            .thenWaitUntil {
+                helper.finishLight() // the light in the hole goes out a while after it was closed
                 helper.assertTrue(count(PazEntities.BROWN_COAT) > 50, "no Browncoats come out in the dark: the test says nothing")
             }
             .thenExecute {
@@ -428,7 +430,12 @@ object CryptGameTests {
             .thenExecute {
                 val keys = level.getEntitiesOfClass(ItemEntity::class.java, area.inflate(4.0)) { it.item.`is`(key) }.sumOf { it.item.count }
                 val ghost = BuiltInRegistries.ENTITY_TYPE.getValue(id("bedsheet_ghost"))
-                helper.assertTrue(spawned.values.toSet() == setOf(ghost, PazEntities.ZOMBAT), "the trial is fought against ${spawned.values.toSet().map { it.toShortString() }}")
+                // each of the six is drawn by lot: in one trial of eleven all are ghosts
+                val both = setOf(ghost, PazEntities.ZOMBAT)
+                val drawnFrom = spawner.normalConfig().spawnPotentialsDefinition().unwrap()
+                    .map { it.value().entityToSpawn().getStringOr("id", "") }.toSet()
+                helper.assertTrue(drawnFrom == both.map { EntityType.getKey(it).toString() }.toSet(), "the trial draws from $drawnFrom")
+                helper.assertTrue(both.containsAll(spawned.values), "the trial is fought against ${spawned.values.toSet().map { it.toShortString() }}")
                 helper.assertTrue(spawned.size == 6 + 2 * (players - 1), "${spawned.size} mobs for $players players")
                 helper.assertTrue(most in 2..2 + players, "up to $most mobs at once for $players players")
                 helper.assertTrue(keys == players, "$keys keys for $players players")

@@ -1,5 +1,6 @@
 package dev.efureev.sproutsquad.content.zombie
 
+import dev.efureev.sproutsquad.fixes.finishLight
 import dev.efureev.sproutsquad.registry.SquadEffects
 import dev.efureev.sproutsquad.registry.SquadEntities
 import joshxviii.plantz.PazEffects
@@ -135,7 +136,8 @@ object BedsheetGhostGameTests {
         helper.setTime(6000)
         helper.startSequence()
             .thenIdle(5)
-            .thenWaitUntil { // the light in the hole goes out a while after it was closed
+            .thenWaitUntil {
+                helper.finishLight() // the light in the hole goes out a while after it was closed
                 val browncoats = count(PazEntities.BROWN_COAT)
                 helper.assertTrue(browncoats > 50, "only $browncoats of 100 Browncoats come out in the dark, light ${helper.level.getMaxLocalRawBrightness(spot)}: the test says nothing")
             }

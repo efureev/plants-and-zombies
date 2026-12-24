@@ -1,5 +1,6 @@
 package dev.efureev.sproutsquad.content.plant
 
+import dev.efureev.sproutsquad.fixes.finishLight
 import dev.efureev.sproutsquad.registry.SquadBlocks
 import dev.efureev.sproutsquad.registry.SquadEntities
 import joshxviii.plantz.PazConfig
@@ -180,8 +181,10 @@ object FireflyBuddyGameTests {
     }
 
     /** The brighter of the plant's block and the one above it, where it shines from when its own is taken. */
-    private fun light(helper: GameTestHelper, x: Int): Int =
-        listOf(at(x), at(x).above()).maxOf { helper.level.getBrightness(LightLayer.BLOCK, helper.absolutePos(it)) }
+    private fun light(helper: GameTestHelper, x: Int): Int {
+        helper.finishLight()
+        return listOf(at(x), at(x).above()).maxOf { helper.level.getBrightness(LightLayer.BLOCK, helper.absolutePos(it)) }
+    }
 
     private fun at(x: Int) = BlockPos(x, 1, LANE)
 
