@@ -128,6 +128,7 @@
   "event.sproutsquad.zombie_raid.victory": "The Zombies were defeated!",
   "event.sproutsquad.zombie_raid.victory_title": "VICTORY!",
   "event.sproutsquad.zombie_raid.defeat": "The flag was destroyed.",
+  "event.sproutsquad.zombie_raid.no_spawn": "The zombies found no way to the flag: the raid is called off.",
   "event.sproutsquad.zombie_raid.defeat_title": "DEFEAT",
 
   "effect.sproutsquad.zombie_omen": "Zombie Omen",

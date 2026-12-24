@@ -9,6 +9,7 @@ import dev.efureev.sproutsquad.fixes.F2WorldGameTests
 import dev.efureev.sproutsquad.fixes.OriginalBugsGameTests
 import dev.efureev.sproutsquad.fixes.OriginalGapsGameTests
 import dev.efureev.sproutsquad.fixes.PortGameTests
+import dev.efureev.sproutsquad.fixes.RaidGameTests
 import dev.efureev.sproutsquad.machines.MachinesGameTests
 import dev.efureev.sproutsquad.structures.StructuresGameTests
 import joshxviii.plantz.PazMain
@@ -182,6 +183,20 @@ object SquadGameTests {
         Test("structures_garden_shack", StructuresGameTests::gardenShack, structure = id("garden_shack/oak")),
         Test("structures_garden_shack_mailbox_in_new_chunk", StructuresGameTests::gardenShackMailboxInNewChunk),
         Test("structures_robo_junkyard", StructuresGameTests::roboJunkyard, maxTicks = 400, structure = id("robo_junkyard/yard")),
+        Test("raid_waits_with_nobody_near", RaidGameTests::waitsWithNobodyNear),
+        Test("raid_unloaded_raiders_are_saved", RaidGameTests::unloadedRaidersAreSaved),
+        Test("raid_called_off_without_ground", RaidGameTests::calledOffWithoutGround, maxTicks = 6000),
+        Test("raid_orphan_raider_leaves", RaidGameTests::orphanRaiderLeaves, maxTicks = 200),
+        Test("raid_known_raider_stays", RaidGameTests::knownRaiderStays, maxTicks = 200),
+        Test("raid_raider_outside_level_forgotten", RaidGameTests::raiderOutsideLevelForgotten),
+        Test("raid_leaving_zombie_drops_picked_up_gear", RaidGameTests::leavingZombieDropsPickedUpGear),
+        Test("raid_unloaded_zombie_drops_nothing", RaidGameTests::unloadedZombieDropsNothing),
+        Test("raid_mail_does_not_cut_hero_rewards_short", RaidGameTests::mailDoesNotCutHeroRewardsShort),
+        Test("raid_mail_stays_after_hero_rewards", RaidGameTests::mailStaysAfterHeroRewards),
+        Test("raid_stuck_mailbox_heals", RaidGameTests::stuckMailboxHeals),
+        Test("raid_removed_mailbox_drops_what_is_waiting", RaidGameTests::removedMailboxDropsWhatIsWaiting),
+        Test("raid_hero_rewards_add_up", RaidGameTests::heroRewardsAddUp),
+        Test("raid_broken_config_kept", RaidGameTests::brokenConfigKept),
         Test("hang_watchdog_dumps_stuck_thread", HangWatchdogGameTests::dumpsStuckThread),
         Test("hang_watchdog_quiet_while_beating", HangWatchdogGameTests::quietWhileBeating),
         Test("hang_watchdog_skips_suspension", HangWatchdogGameTests::skipsSuspension),

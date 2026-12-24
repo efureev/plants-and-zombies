@@ -20,6 +20,8 @@ data class CompletedWave(
     val pos: BlockPos? = null,
     val boss: BossType? = null,
     val timeElapsed: Int? = null,
+    /** Sprout Squad: its place in its raid, from 0, for rewards of several raids waiting together; null: its place in the list. */
+    val index: Int? = null,
 ) {
     companion object {
         val CODEC: Codec<CompletedWave> = RecordCodecBuilder.create(
@@ -28,7 +30,8 @@ data class CompletedWave(
                 BlockPos.CODEC.optionalFieldOf("wave_pos").forGetter { Optional.ofNullable(it.pos) },
                 Codec.INT.optionalFieldOf("time_elapsed").forGetter { Optional.ofNullable(it.timeElapsed) },
                 BossType.CODEC.optionalFieldOf("boss_type").forGetter { Optional.ofNullable(it.boss) },
-            ).apply(instance) { type, wavePos, timeElapsed, bossType -> CompletedWave(type, wavePos.orElse(null), bossType.orElse(null), timeElapsed.orElse(null)) } }
+                Codec.INT.optionalFieldOf("index").forGetter { Optional.ofNullable(it.index) },
+            ).apply(instance) { type, wavePos, timeElapsed, bossType, index -> CompletedWave(type, wavePos.orElse(null), bossType.orElse(null), timeElapsed.orElse(null), index.orElse(null)) } }
         )
         val STREAM_CODEC: StreamCodec<ByteBuf, CompletedWave> = StreamCodec.composite(
             WaveType.STREAM_CODEC, { it.type },
@@ -50,11 +53,15 @@ interface GardenHeroRewards {
         }
         fun setPlayerRewards(player: ServerPlayer, waves: List<CompletedWave>) {
             player as GardenHeroRewards
-            val effect = MobEffectInstance(PazEffects.GARDEN_HERO, GARDEN_HERO_EFFECT_DURATION, (waves.size-1).coerceAtLeast(0), false, true)
-            val filter =  waves.map { CompletedWave(
+            // Sprout Squad: rewards not collected yet stay; a second victory replaced them
+            val waiting = if (player.hasEffect(PazEffects.GARDEN_HERO))
+                player.`plantz$getWaveList`().mapIndexed { i, wave -> wave.copy(index = wave.index ?: i) } else emptyList()
+            val filter = (waiting + waves.mapIndexed { i, it -> CompletedWave(
                 type = it.type,
                 boss = it.boss,
-            ) }.toMutableList()
+                index = i,
+            ) }).toMutableList()
+            val effect = MobEffectInstance(PazEffects.GARDEN_HERO, GARDEN_HERO_EFFECT_DURATION, (filter.size-1).coerceAtLeast(0), false, true)
             player.`plantz$setWaveList`(filter)
             player.addEffect(effect)
         }

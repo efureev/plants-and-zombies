@@ -36,6 +36,13 @@ class MailboxMailQueue private constructor(
         return removed
     }
 
+    /** Sprout Squad: takes all mail waiting for [targetPos] out of the queue. */
+    fun takeFor(targetPos: BlockPos): List<ItemStack> {
+        val taken = queuedMail.filter { it.targetPos == targetPos }.map { it.stack }
+        discardFor(targetPos)
+        return taken
+    }
+
     fun deliverTo(target: MailboxBlockEntity): Boolean {
         var delivered = false
         val iterator = queuedMail.iterator()

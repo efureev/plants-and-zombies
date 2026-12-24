@@ -8,6 +8,7 @@ import joshxviii.plantz.ai.control.PazMoveControl
 import joshxviii.plantz.ai.goal.FlyingPathfindingGoal
 import joshxviii.plantz.ai.pathfinding.PazFlyingPathNavigation
 import joshxviii.plantz.ai.pathfinding.PazGroundPathNavigation
+import joshxviii.plantz.raid.isActiveInRaid
 import joshxviii.plantz.raid.BossType
 import joshxviii.plantz.raid.PazZombieGroupData
 import joshxviii.plantz.raid.ZombieRaid.Companion.RAID_DISTANCE
@@ -81,6 +82,9 @@ abstract class PazZombie(type: EntityType<out PazZombie>, level: Level) : Zombie
     var zCapeO = 0.0f
 
     companion object {
+        private const val BALLOON_CHECK_INTERVAL = 5
+        private const val ORPHAN_CHECK_INTERVAL = 100
+
         fun checkPazZombieSpawnRules(
             type: EntityType<out Mob>,
             level: ServerLevelAccessor,
@@ -373,8 +377,15 @@ abstract class PazZombie(type: EntityType<out PazZombie>, level: Level) : Zombie
         updateCapeState()
         val serverLevel = level() as? ServerLevel
 
-        if (canEquipBalloons()) {
+        // Sprout Squad: finding the balloons scans the entities around, so not every tick, and on the server alone
+        // (isFlying is synced)
+        if (serverLevel != null && (tickCount + id) % BALLOON_CHECK_INTERVAL == 0 && canEquipBalloons()) {
             isFlying = getHeldBalloons().isNotEmpty()
+        }
+        if (serverLevel != null && tickCount % ORPHAN_CHECK_INTERVAL == 0 && isActiveInRaid() && !serverLevel.getZombieRaids().hasRaider(uuid)) {
+            // Sprout Squad: its raid ended while it was in an unloaded chunk; it never despawned and kept the raid's marker
+            vanish(serverLevel)
+            return
         }
 
         if (isEyeInFluid(FluidTags.WATER)) {
@@ -426,8 +437,7 @@ abstract class PazZombie(type: EntityType<out PazZombie>, level: Level) : Zombie
                 emergeAnimation.stop()
                 floatAnimation.stop()
                 if (retreatTime++ > 28) {
-                    serverLevel?.sendParticles(ParticleTypes.LARGE_SMOKE, x, y, z, 10, 0.5, 0.5, 0.5, 0.02)
-                    discard()
+                    serverLevel?.let(::vanish) // Sprout Squad: drops the gear it picked up
                 }
 
                 if(retreatTime%8==0) playSound(SoundEvents.ROOTED_DIRT_HIT, 1.0f, 0.2f)
@@ -438,6 +448,14 @@ abstract class PazZombie(type: EntityType<out PazZombie>, level: Level) : Zombie
             }
         }
         moveDir = moveDir.add(delta)
+    }
+
+    /** Sprout Squad: leaves in a puff of smoke, as at the end of a raid. Drops what it picked up: that is some player's gear. */
+    fun vanish(level: ServerLevel) {
+        if (isRemoved) return // unloaded with its chunk: the saved copy still has the gear, and drops it when it leaves
+        dropPreservedEquipment(level)
+        level.sendParticles(ParticleTypes.LARGE_SMOKE, x, y, z, 10, 0.5, 0.5, 0.5, 0.02)
+        discard()
     }
 
     fun updateCapeState() {

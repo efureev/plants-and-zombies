@@ -143,6 +143,9 @@ class ZombieRaids(
         return closest
     }
 
+    /** Sprout Squad: whether a raid still running knows this zombie, loaded or not. */
+    fun hasRaider(uuid: UUID): Boolean = zombieRaidMap.values.any { it.hasRaider(uuid) }
+
     @VisibleForDebug
     fun getRaidCentersInChunk(chunkPos: ChunkPos): MutableList<BlockPos> {
         return zombieRaidMap.values.stream().map<BlockPos> { obj: ZombieRaid -> obj.center }

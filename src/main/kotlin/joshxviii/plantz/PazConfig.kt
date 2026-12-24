@@ -10,6 +10,7 @@ import net.minecraft.resources.Identifier
 import net.minecraft.world.entity.EntityType
 import java.nio.file.Files
 import java.nio.file.Path
+import java.nio.file.StandardCopyOption
 import kotlin.io.path.exists
 import kotlin.io.path.reader
 import kotlin.io.path.writer
@@ -123,7 +124,15 @@ object PazConfig {
             try {
                 path.reader().use { GSON.fromJson(it, T::class.java) } ?: default
             } catch (e: Exception) {
-                PazMain.LOGGER.error("Failed to load config", e)
+                // Sprout Squad: the next save writes the defaults over the file, and one typo cost every setting in it
+                val backup = path.resolveSibling("${path.fileName}.broken")
+                try {
+                    Files.copy(path, backup, StandardCopyOption.REPLACE_EXISTING)
+                    PazMain.LOGGER.error("Failed to load config {}: using the defaults, your file is kept as {}", path, backup, e)
+                } catch (copyError: Exception) {
+                    e.addSuppressed(copyError)
+                    PazMain.LOGGER.error("Failed to load config {}: using the defaults", path, e)
+                }
                 default
             }
         } else default.also { saveConfig(path, it) }
