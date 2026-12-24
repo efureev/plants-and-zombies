@@ -16,7 +16,7 @@ A Wall Nut with a surprise: it holds the line like an ordinary one, but explodes
 | Attack | an explosion with radius 4 when it dies from a hit or rolls into a creature |
 | At night | stays awake |
 | Limit | 30 within 32 blocks |
-| How to get | only by seed mutation: [Wall Nut](wallnut.md) seeds grown on farmland turn into it 8% of the time; does not grow in the wild |
+| How to get | by seed mutation: [Wall Nut](wallnut.md) seeds grown on farmland turn into it 8% of the time; the reward letter of a "Half-Time Showdown!" wave; does not grow in the wild |
 
 ## Abilities
 

@@ -16,7 +16,7 @@ A thin reed that appears in thunderstorms and strikes nearby enemies with electr
 | Range | targets within 6.5 blocks; no projectile |
 | At night | stays awake |
 | Limit | 30 within 32 blocks |
-| How to get | grows wild only during thunderstorms, in swamps, mangrove swamps and along rivers (groups of 2–3) |
+| How to get | grows wild only during thunderstorms, in swamps, mangrove swamps and along rivers (groups of 2–3); the reward letter of a "League of Awesome!" wave |
 
 ## Abilities
 

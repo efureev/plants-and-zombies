@@ -18,7 +18,7 @@ A huge zombie that appears only as a raid boss. It smashes the ground, punches, 
 | Spawns | no natural spawns; always climbs out of the ground first (about 4 s) |
 | Raids | not part of the wave lists |
 | Leader / boss | raid boss in waves 9–20 of regular and Pirate Invasion waves, one per seven wave numbers (at least one) |
-| Drops | 18–25 Brainz Alloy, always (any death) |
+| Drops | 3–5 brains, always (any death) |
 | Variants | Gargantuar, Pirate Gargantuar |
 
 ## Abilities

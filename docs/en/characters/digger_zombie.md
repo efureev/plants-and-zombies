@@ -18,6 +18,7 @@ A miner with an iron pickaxe that lives deep underground. From a distance it bur
 | Spawns | in the dark below Y = 10 in `#sproutsquad:zombie/has_digger` (the [Browncoat](browncoat.md) biomes): weight 8, alone; and in `#sproutsquad:zombie/has_digger_alt` (cave biomes, `#c:is_underground`): weight 11, groups of 1–2; inside mineshafts at any height and light level; out of Gravestones (2 of 53 spawns) |
 | Raids | regular waves from wave 4 |
 | Leader / boss | no |
+| Variants | Digger Zombie, Explorer Zombie |
 | Drops | 8 %: [Cherry Bomb](cherrybomb.md) seed packet, if killed by a player or a plant |
 
 ## Abilities
@@ -27,6 +28,13 @@ A miner with an iron pickaxe that lives deep underground. From a distance it bur
 - After a tunnel (and after spawning) it waits 16–20 s before the next one; it does not tunnel while in water.
 - Carries an iron pickaxe that it never drops; does not pick up armour; breaks doors.
 - Shares the [traits of all mod zombies](browncoat.md#traits-of-all-mod-zombies).
+
+## Variants
+
+| | Variant | Where |
+|---|---|---|
+| <img src="../../images/characters/digger_zombie.png" alt="" width="112"> | Digger Zombie | default |
+| <img src="../../images/characters/digger_zombie_explorer.png" alt="" width="112"> | Explorer Zombie (`explorer`) | always in deserts and badlands (`#sproutsquad:zombie/has_browncoat_desert`); a looks-only variant |
 
 ## Interactions
 

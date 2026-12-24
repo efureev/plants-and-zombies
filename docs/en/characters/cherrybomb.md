@@ -11,7 +11,7 @@ A single-use bomb: when an enemy comes close, it swells up and explodes, hitting
 | Id | `sproutsquad:cherrybomb` |
 | Health | 20 |
 | Sun cost | 7 |
-| Size | 0.63 × 0.75 blocks |
+| Size | 0.68 × 0.78 blocks |
 | Attack | an explosion with radius 2.5 after a 1.5 s fuse |
 | Trigger | a target within 3 blocks |
 | At night | stays awake |

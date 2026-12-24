@@ -16,7 +16,7 @@ The strongest explosive plant: one huge blast that also tears a crater into the 
 | Trigger | a target within 4 blocks; fuse ~2.4 s |
 | At night | awake; sleeps while it sees the daytime sky |
 | Limit | 20 within 32 blocks (most plants: 30) |
-| How to get | bastion chests (35%); raid rewards in the Mailbox (regular waves, from the 9th reward on); grows wild in the Basalt Deltas (Nether); a wild one is tamed with sun (~5% per sun) |
+| How to get | bastion chests (35%); grows wild in the Basalt Deltas (Nether); a wild one is tamed with sun (~5% per sun) |
 
 ## Abilities
 

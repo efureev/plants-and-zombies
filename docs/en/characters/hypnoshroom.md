@@ -14,7 +14,7 @@ A fragile mushroom that turns attackers against their own kind: whoever hits it 
 | Size | 0.6 × 1.3 blocks |
 | Attack | none; hypnotizes its attacker for 40 s |
 | At night | awake; sleeps while it sees the daytime sky |
-| How to get | raid rewards in the Mailbox (regular waves, first 8 rewards); dropped by the [Disco Zombie](disco_zombie.md) (4%, when killed by a player or a plant); grows wild in Lush Caves, dark forests, the Warped Forest and mushroom fields; a wild one is tamed with sun (~24% per sun) |
+| How to get | raid rewards in the Mailbox (regular waves, first 8 rewards, and the letter of a "Disco of the Undead!" wave); grows wild in Lush Caves, dark forests, the Warped Forest and mushroom fields; a wild one is tamed with sun (~24% per sun) |
 
 ## Abilities
 

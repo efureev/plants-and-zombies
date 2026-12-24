@@ -12,7 +12,7 @@ A Peashooter that fires peas in pairs, doing twice the damage of the ordinary on
 | Health | 20 |
 | Sun cost | 7 |
 | Size | 0.6 × 1.0 blocks |
-| Attack | two peas about every 1 s, 1 damage each |
+| Attack | two peas about every 1 s, 1.25 damage each |
 | Range | 14 blocks, needs line of sight |
 | At night | stays awake |
 | Limit | 30 within 32 blocks |

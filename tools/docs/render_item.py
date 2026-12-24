@@ -131,6 +131,8 @@ def pick_gui(node, picks):
         pick_gui(node["on_false"], picks)
     elif kind == "range_dispatch":
         pick_gui(node.get("fallback") or node["entries"][0]["model"], picks)
+    elif kind == "sproutsquad:seed_packet":  # the packet itself, drawn by the plant's tier
+        picks.append(("sproutsquad:item/seed_packet/tier_1", []))
     elif kind == "sproutsquad:plant_icon":  # a seed packet's plant: shown with the Peashooter
         picks.append(("sproutsquad:item/plant_icon/peashooter", []))
 

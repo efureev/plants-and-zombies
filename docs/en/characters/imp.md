@@ -16,10 +16,10 @@ A small, quick zombie with a toxic bite. The [Gargantuar](gargantuar.md) carries
 | Knockback resistance | 0.2 |
 | Size | 0.45 × 0.95 blocks |
 | Spawns | in the dark in `#sproutsquad:zombie/has_imp` (the [Browncoat](browncoat.md) biomes): weight 7, alone; in the Graveyard also by day; on 40 % of naturally spawned [Zombie Goats](zombie_goat.md) as a rider (Sprout Squad) |
-| Raids | regular waves from wave 5; Half-Time Showdown (in Football Helmets), Winter Wonderland (as Yeti Imps), Disco of the Undead, Zomboween, Pirate Invasion (as Pirate Imps) |
+| Raids | regular waves from wave 5; Half-Time Showdown (in Football Helmets), Winter Wonderland (as Yeti Imps), Disco of the Undead (as Disco Ball Imps), Zomboween, Pirate Invasion (as Pirate Imps) |
 | Leader / boss | can be a leader (`can_be_leader`); never a boss |
 | Drops | 5 %: [Potato Mine](potatomine.md) seed packet, if killed by a player or a plant |
-| Variants | Imp, Yeti Imp, Pirate Imp |
+| Variants | Imp, Yeti Imp, Mummy Imp, Disco Ball Imp, Pirate Imp |
 
 ## Abilities
 
@@ -34,6 +34,8 @@ A small, quick zombie with a toxic bite. The [Gargantuar](gargantuar.md) carries
 |---|---|---|
 | <img src="../../images/characters/imp.png" alt="" width="112"> | Imp | default |
 | <img src="../../images/characters/imp_yeti.png" alt="" width="112"> | Yeti Imp (`yeti`) | always in snowy biomes (`#sproutsquad:zombie/has_browncoat_snow`) and in Winter Wonderland; instead of Toxic, a 50 % chance per bite to give Chilled II (7.5 s on Normal, 18 s on Hard, 1 s on Easy); cannot be frozen |
+| <img src="../../images/characters/imp_mummy.png" alt="" width="112"> | Mummy Imp (`mummy`) | always in deserts and badlands (`#sproutsquad:zombie/has_browncoat_desert`); instead of Toxic, a 33 % chance per bite to give Wither II |
+| <img src="../../images/characters/imp_disco_ball.png" alt="" width="112"> | Disco Ball Imp (`disco_ball`) | Disco of the Undead; rolled up in a mirror ball that explodes with confetti (no block damage) when the Imp comes within 1 block of its target or is killed by a direct hit |
 | <img src="../../images/characters/imp_pirate.png" alt="" width="112"> | Pirate Imp (`pirate`) | Pirate Invasion and the Pirate Gargantuar; carries a powder barrel that explodes (no block damage) when the Imp comes within 1 block of its target or is killed by a direct hit |
 
 ## Interactions

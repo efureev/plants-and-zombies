@@ -15,10 +15,10 @@ A zombie superhero in heavy armour. It punches hard, fires a laser beam that pie
 | Speed | 0.25; flying 0.29 |
 | Knockback resistance | 0.8 |
 | Size | 1.3 × 2.4 blocks |
-| Spawns | no natural spawns |
+| Spawns | no natural spawns, but a [Browncoat](browncoat.md) crackling with electricity turns into one |
 | Raids | regular waves from wave 16 (in 40 % of them, up to 2); Zomboween from wave 8 (in 40 % of its waves, up to 2, always Toxic); League of Awesome (waves 12–20, only after the raid starter has seen the end credits; at least 3, random variants) |
 | Leader / boss | no |
-| Drops | 70 %: 1–3 Brainz Alloy (any death) |
+| Drops | 15 %: 2–3 brains, if killed by a player or a plant |
 | Variants | Super Brainz, Toxic, Electro |
 
 ## Abilities
