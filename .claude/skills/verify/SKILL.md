@@ -271,3 +271,12 @@ Run the items whose trigger the change touches.
   `Int.MAX_VALUE` (`ScarecrowLordGameTests.brokenData`).
 - **`wait` of more than 800 ticks in an autopilot script**: the log is silent, and the watchdog takes it for a hang. Split
   it with commands that answer in the chat.
+- **A test that reads light or asks a spawn rule that does**: the light engine is a thread of its own, and a test tick takes
+  about a millisecond, so waiting for ticks fails on a busy computer. Call `finishLight()` first
+  (`fixes/GameTestLight.kt`). To see such a race on purpose, fill `Util.backgroundExecutor()` with sleeping tasks.
+- **A test of something drawn by lot** (a trial's mobs, loot): work out how often a correct run would fail; it must be under
+  one in a few thousand. Check the table it is drawn from, or draw more often.
+- **Something that keeps mobs off** (a hat, an effect): test it with somebody else beside the protected one. Refused only in
+  `setTarget`, the search finds the same nearest target again and again, and the neighbours are safe too; refuse in
+  `LivingEntity.canAttack`.
+- **New headgear or armor**: `minecraft:head_armor` (`chest_armor`, …) in `data/minecraft/tags/item`, or no enchantment fits.
