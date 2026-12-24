@@ -220,3 +220,7 @@ Run the items whose trigger the change touches.
 - **Something that catches or changes shots flying by** (Torchwood): test a target at the end of the shooter's range, where
   shots fly in an arc over it, not only one close by (`TorchwoodGameTests`).
 - **A hint for the player**: check that it can be seen with the default options (the Sun Info HUD is off by default).
+- **An item that is used up and gives something** (a Gift Box, a letter): `ServerPlayerGameMode.useItem` empties the hand's slot
+  after `use` when the used-up stack was the last one, with whatever was put there meanwhile. Give first, then `consume`, and open
+  it in the test through `gameMode.useItem`, not `item.use` (`GiftBoxGameTests`). In the client hold the button longer than
+  needed on the last one: nothing that came out may be used at once.
