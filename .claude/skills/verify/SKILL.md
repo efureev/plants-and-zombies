@@ -260,3 +260,14 @@ Run the items whose trigger the change touches.
 - **A raid in the client** (`/pz raid start`): it needs a planted flag nearby and natural, loaded ground. Teleport there,
   wait about 260 ticks for the chunks, and only then ask for `positioned over world_surface`; on a platform high up the
   raid finds no place for the zombies and is called off.
+- **A field of a mob passed to a goal in `registerGoals`**: the constructor of `Mob` calls it before the Kotlin fields of the
+  class are set, so the goal gets null for good, and a nullable parameter hides it. Pass `{ field }`, and check the
+  result in the world (what was saved, how many there are), not only the goal by itself
+  (`FighterGameTests.summonersKnowTheirMinions`).
+- **"Every N seconds" from a goal, in code, docs or a test**: goals tick every second game tick unless
+  `requiresUpdateEveryTick`, and only while `canUse` holds (a zombie in a fight at close range is "aggressive" about half
+  of the time). Measure it in the game before writing it down, and make the test last longer than two of them.
+- **Numbers read from saved data that are used as an index or a limit**: `coerceIn` on loading; test with -1 and
+  `Int.MAX_VALUE` (`ScarecrowLordGameTests.brokenData`).
+- **`wait` of more than 800 ticks in an autopilot script**: the log is silent, and the watchdog takes it for a hang. Split
+  it with commands that answer in the chat.
