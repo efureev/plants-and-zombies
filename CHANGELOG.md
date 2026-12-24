@@ -12,6 +12,7 @@ Changes since Sprout Squad 0.2.10. Brings over everything new in the original mo
 - New looks: Mummy Imp and Explorer Zombie in deserts, Disco Ball Imp in Disco of the Undead. A crackling Browncoat turns into a Super Brainz when you come close.
 - Electric Slide roams common biomes in thunderstorms, and spins to strike everyone around it.
 - Marigolds come in 16 colors from boss bonuses, and their seed packets keep the color.
+- Leaving a running raid shows the coordinates of its flag in the chat, so you can find the way back.
 - The Gardening Glove puts plants into a Minecart with Plant Pot.
 - A client option for the volume slider raid music follows. Many new sounds, animations and translations.
 
