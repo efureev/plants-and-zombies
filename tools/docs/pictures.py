@@ -44,10 +44,18 @@ EFFECT_ALIASES = {"painted": {"en": "Painted", "ru": "Покрашен"}}
 STRUCTURES = "src/main/resources/data/sproutsquad/structure"
 STRUCTURE_NAMES = {"graveyard/mausoleum": {"en": "Mausoleum", "ru": "Мавзолей"},
                    "graveyard/fence*": {"en": "Graveyard fence", "ru": "Ограда кладбища"},
+                   "graveyard_crypt/entrance*": {"en": "Crypt: the entrance", "ru": "Склеп: вход"},
+                   "graveyard_crypt/grave_hall": {"en": "Crypt: the hall of graves", "ru": "Склеп: зал могил"},
+                   "graveyard_crypt/trial": {"en": "Crypt: the trial hall", "ru": "Склеп: зал испытания"},
+                   "graveyard_crypt/vault_room": {"en": "Crypt: the vault room", "ru": "Склеп: комната хранилища"},
+                   "graveyard_crypt/chapel": {"en": "Crypt: the chapel", "ru": "Склеп: часовня"},
+                   "graveyard_crypt/ossuary": {"en": "Crypt: the ossuary", "ru": "Склеп: костница"},
                    "garden_shack/oak": {"en": "Garden Shack (oak)", "ru": "Огородная сторожка (дуб)"},
                    "garden_shack/spruce": {"en": "Garden Shack (spruce)", "ru": "Огородная сторожка (ель)"},
                    "garden_shack/cherry": {"en": "Garden Shack (cherry)", "ru": "Огородная сторожка (вишня)"},
                    "robo_junkyard/yard": {"en": "Robo Junkyard", "ru": "Свалка роботов"}}
+# joins and variants of a structure's pieces that need no picture of their own
+PLAIN_PIECES = ["graveyard_crypt/corridor/*", "graveyard_crypt/cap", "graveyard_crypt/nook", "graveyard_crypt/entrance_*"]
 LOOK_TITLES = {"zombat_baron": {"en": "Baron's bat", "ru": "Зомбимышь Барона"},
                "poppy_rattle_night": {"en": "Poppy Rattle at night", "ru": "Мак-погремушка ночью"}}
 

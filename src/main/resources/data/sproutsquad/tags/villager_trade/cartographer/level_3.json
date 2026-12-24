@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "sproutsquad:cartographer/robo_junkyard_map"
+    "sproutsquad:cartographer/robo_junkyard_map",
+    "sproutsquad:cartographer/graveyard_crypt_map"
   ]
 }

@@ -13,7 +13,7 @@ The night watchman of the Graveyard, called out of bed in his nightcap, striped 
 | Speed | 0.21; half of that without the lantern |
 | Knockback resistance | 0.2 |
 | Size | 0.6 × 1.95 blocks |
-| Spawns | at night in `#sproutsquad:zombie/has_lantern_keeper` (the Graveyard): weight 12, alone |
+| Spawns | at night in `#sproutsquad:zombie/has_lantern_keeper` (the Graveyard): weight 12, alone; one in every [Crypt](../STRUCTURES.md#crypt), in the corridor before the trial |
 | Raids | every regular wave from wave 4: one, later sometimes two; Night of the Bedsheets: 1–3 |
 | Leader / boss | no |
 | Drops | 8 %: Keeper's Lantern (`sproutsquad:keepers_lantern`); 4 %: seed packet of the [Firefly Buddy](firefly_buddy.md); both only if killed by a player or a plant |

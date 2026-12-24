@@ -7,6 +7,10 @@
   ],
   "placement": {
     "type": "minecraft:random_spread",
+    "exclusion_zone": {
+      "other_set": "sproutsquad:graveyard_crypt",
+      "chunk_count": 3
+    },
     "spacing": 10,
     "separation": 5,
     "salt": 1649204714,

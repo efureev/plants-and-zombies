@@ -1,0 +1,32 @@
+{
+  "total_mobs": 6.0,
+  "total_mobs_added_per_player": 2.0,
+  "simultaneous_mobs": 3.0,
+  "simultaneous_mobs_added_per_player": 1.0,
+  "ticks_between_spawn": 30,
+  "spawn_range": 4,
+  "spawn_potentials": [
+    {
+      "data": {
+        "entity": {
+          "id": "sproutsquad:bedsheet_ghost"
+        }
+      },
+      "weight": 2
+    },
+    {
+      "data": {
+        "entity": {
+          "id": "sproutsquad:zombat"
+        }
+      },
+      "weight": 1
+    }
+  ],
+  "loot_tables_to_eject": [
+    {
+      "data": "sproutsquad:spawners/graveyard_crypt/key",
+      "weight": 1
+    }
+  ]
+}

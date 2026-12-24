@@ -1,0 +1,14 @@
+{
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "sproutsquad:graveyard_crypt/entrance",
+        "processors": "sproutsquad:graveyard_crypt_aging",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

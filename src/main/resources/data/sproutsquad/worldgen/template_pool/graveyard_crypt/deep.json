@@ -1,0 +1,59 @@
+{
+  "fallback": "sproutsquad:graveyard_crypt/cap",
+  "elements": [
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "sproutsquad:graveyard_crypt/corridor/deep_straight",
+        "processors": "sproutsquad:graveyard_crypt_aging",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "sproutsquad:graveyard_crypt/corridor/deep_chest",
+        "processors": "sproutsquad:graveyard_crypt_aging",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "sproutsquad:graveyard_crypt/corridor/deep_corner_left",
+        "processors": "sproutsquad:graveyard_crypt_aging",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "sproutsquad:graveyard_crypt/corridor/deep_corner_right",
+        "processors": "sproutsquad:graveyard_crypt_aging",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "sproutsquad:graveyard_crypt/corridor/deep_fork_left",
+        "processors": "sproutsquad:graveyard_crypt_aging",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "sproutsquad:graveyard_crypt/corridor/deep_fork_right",
+        "processors": "sproutsquad:graveyard_crypt_aging",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

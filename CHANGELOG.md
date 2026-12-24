@@ -8,6 +8,8 @@ Changes since Sprout Squad 0.3.0.
 - Bedsheet Ghost, a new zombie of the Graveyard at night: it walks through plants, and the first hit goes right through it. An Eyeblossom Watcher spoils both tricks.
 - Lantern Keeper, a new zombie of the Graveyard at night and of raids from wave 4: zombies around his lantern are faster. Four hits knock it out of his hand, and he is lost in the dark. He may drop the Keeper's Lantern, which burns green.
 - Night of the Bedsheets, a new special raid wave (waves 3–12): a crowd of Bedsheet Ghosts with Lantern Keepers to light their way. Its letter holds seeds of the night plants, lanterns, wool or a bed.
+- Crypt, a new dungeon under the Graveyard: a winding stair, a hall of graves, a trial of ghosts that gives a key, and a vault that rewards every player. A Cartographer or a Wandering Trader may sell a map to it.
+- Grave Bricks: plain, cracked, mossy and chiseled with a sleeping face.
 
 ### Changes
 - A Potling woken by coffee makes sun at night too, like a Sunflower.

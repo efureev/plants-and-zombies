@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "sproutsquad:crypt_key"
+    },
+    "title": {
+      "translate": "advancements.sproutsquad.crypt_key"
+    },
+    "description": {
+      "translate": "advancements.sproutsquad.crypt_key.description"
+    }
+  },
+  "parent": "sproutsquad:find_graveyard_crypt",
+  "criteria": {
+    "crypt_key": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "sproutsquad:crypt_key"
+          }
+        ]
+      }
+    }
+  },
+  "sends_telemetry_event": false
+}

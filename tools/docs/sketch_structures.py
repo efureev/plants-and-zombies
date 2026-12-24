@@ -366,62 +366,6 @@ def room(walls, x0, z0, x1, z1):
         walls.setdefault((x1, z), False)
 
 
-def crypt():
-    s = Scene(5)
-    walls = {}
-    rooms = [(2, 7, 4, 13), (1, 13, 11, 21), (11, 16, 18, 18), (17, 12, 26, 22), (17, 4, 26, 12), (7, 4, 17, 11)]
-    for r in rooms:
-        room(walls, *r)
-    for x0, z0, x1, z1 in rooms:
-        s.fill(x0, 0, z0, x1, 0, z1, "polished_deepslate")
-    for (x, z), tall in walls.items():
-        s.fill(x, 1, z, x, 4 if tall else 1, z, "deepslate_bricks")
-    # doorways between the rooms
-    for x, z in ((3, 13), (11, 17), (17, 17), (4, 9), (21, 12), (22, 12), (23, 12)):
-        s.clear(x, 1, z, x, 3, z)
-    s.fill(21, 1, 12, 23, 3, 12, "iron_bars")
-    s.age({"minecraft:deepslate_bricks": ["cracked_deepslate_bricks", "deepslate_tiles"]}, 0.2)
-    # entrance: a column of earth with the pavilion on top, a doorway to the corridor
-    s.fill(0, 0, 0, 6, 7, 6, "dirt")
-    s.fill(0, 8, 0, 6, 8, 6, "podzol", snowy="false")
-    for x, z in ((1, 1), (5, 1), (1, 5), (5, 5)):
-        s.fill(x, 9, z, x, 11, z, "chiseled_tuff_bricks")
-    s.fill(1, 12, 1, 5, 12, 5, "polished_tuff_slab", type="bottom")
-    s.fill(2, 8, 2, 4, 8, 4, "tuff_brick_stairs", facing="south", half="bottom", shape="straight")
-    s.clear(3, 1, 6, 3, 3, 6)
-    s.put(3, 9, 3, "candle", candles=3, lit="true")
-    # gravestone hall
-    for x in (4, 6, 8):
-        for z in (16, 19):
-            s.put(x, 1, z, "sproutsquad:gravestone", facing="south")
-    s.put(2, 1, 14, "cobweb"); s.put(10, 3, 14, "cobweb"); s.put(2, 1, 20, "bone_block", axis="y")
-    for x, z in ((3, 8), (3, 11), (2, 15), (10, 20), (13, 17)):
-        s.put(x, 1, z, "candle", candles=s.rng.randint(1, 4), lit="true")
-    # chapel: stained glass, a coffin on a plinth, candles
-    for z in range(5, 11, 2):
-        s.put(7, 2, z, "purple_stained_glass"); s.put(7, 3, z, "purple_stained_glass")
-    for x in range(9, 16, 3):
-        s.put(x, 2, 4, "purple_stained_glass"); s.put(x, 3, 4, "purple_stained_glass")
-    s.fill(11, 1, 6, 13, 1, 8, "polished_tuff")
-    s.put(12, 2, 7, "sketch:coffin", facing="south")
-    for x, z in ((9, 6), (15, 6), (9, 9), (15, 9), (11, 10), (13, 10)):
-        s.put(x, 1, z, "candle", candles=4, lit="true")
-    # trial hall and vault room
-    s.put(22, 1, 17, "trial_spawner", trial_spawner_state="active", ominous="false")
-    for x, z in ((19, 14), (25, 14), (19, 20), (25, 20)):
-        s.fill(x, 1, z, x, 4, z, "chiseled_tuff")
-    s.put(22, 1, 7, "vault", facing="south", vault_state="active", ominous="false")
-    s.put(19, 1, 5, "sketch:chest", facing="south"); s.put(25, 1, 5, "sketch:chest", facing="south")
-    s.put(20, 1, 8, "sketch:pot"); s.put(24, 1, 8, "sketch:pot")
-    s.connect()
-    s.sprite("browncoat", 5, 1, 18, 2.0)
-    s.sprite("imp", 8, 1, 15, 1.2)
-    s.sprite("zombat", 9, 2, 19, 0.8)
-    s.sprite("browncoat_vampire", 21, 1, 19, 2.0)
-    s.sprite("zombat", 24, 2, 16, 0.8)
-    return s
-
-
 def junkyard():
     s = Scene(7)
     s.fill(0, -1, 0, 25, -1, 25, "dirt")
@@ -723,7 +667,6 @@ def stranded_brig():
 # id: (names, build, yaw, pitch); "cut open" marks a cutaway. A structure that is in the mod (EXPORTS)
 # has its real pictures in docs/images/structures and is no longer sketched.
 SKETCHES = {
-    "graveyard_crypt": ({"en": "Crypt (cut open)", "ru": "Склеп (разрез)"}, crypt, 35, 48),
     "dig_site": ({"en": "Dig Site", "ru": "Раскопки"}, dig_site, 35, 40),
     "pharaoh_tomb": ({"en": "Pharaoh's Tomb (cut open)", "ru": "Гробница фараона (разрез)"}, pharaoh_tomb, 35, 30),
     "watchtower": ({"en": "Watchtower", "ru": "Сторожевая башня"}, watchtower, 35, 28),

@@ -1,0 +1,32 @@
+{
+  "fallback": "sproutsquad:graveyard_crypt/cap",
+  "elements": [
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "sproutsquad:graveyard_crypt/ossuary",
+        "processors": "sproutsquad:graveyard_crypt_aging",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "sproutsquad:graveyard_crypt/chapel",
+        "processors": "sproutsquad:graveyard_crypt_aging",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "sproutsquad:graveyard_crypt/nook",
+        "processors": "sproutsquad:graveyard_crypt_aging",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

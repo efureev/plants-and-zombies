@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "mossy_grave_bricks",
+  "ingredients": [
+    "sproutsquad:grave_bricks",
+    "minecraft:moss_block"
+  ],
+  "result": {
+    "id": "sproutsquad:mossy_grave_bricks"
+  }
+}

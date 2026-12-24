@@ -1,0 +1,42 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": [
+          "sproutsquad:grave_bricks"
+        ]
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_bricks": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:tuff_bricks",
+              "sproutsquad:grave_bricks"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_bricks"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "sproutsquad:grave_bricks",
+      "sproutsquad:cracked_grave_bricks",
+      "sproutsquad:chiseled_grave_bricks",
+      "sproutsquad:mossy_grave_bricks_from_vine",
+      "sproutsquad:mossy_grave_bricks_from_moss_block",
+      "sproutsquad:mossy_grave_bricks_from_pale_moss_block"
+    ]
+  }
+}

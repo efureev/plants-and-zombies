@@ -212,7 +212,7 @@ object StructuresGameTests {
      * [tradeLevel] sells the map to it (`cartographer/<name>_map`) and finding it is the advancement
      * `find_<name>`.
      */
-    private fun registrationProblems(helper: GameTestHelper, name: String, biome: ResourceKey<Biome>, tradeLevel: Int): List<String> {
+    internal fun registrationProblems(helper: GameTestHelper, name: String, biome: ResourceKey<Biome>, tradeLevel: Int): List<String> {
         val level = helper.level
         val problems = mutableListOf<String>()
         val registries = level.registryAccess()

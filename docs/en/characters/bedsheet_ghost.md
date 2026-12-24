@@ -13,7 +13,7 @@ A zombie that pulled a bedsheet over its head and decided it is a ghost now. The
 | Speed | 0.23 |
 | Knockback resistance | 0.2 |
 | Size | 0.6 × 1.95 blocks |
-| Spawns | at night in `#sproutsquad:zombie/has_bedsheet_ghost` (the Graveyard): weight 20, groups of 1–2 |
+| Spawns | at night in `#sproutsquad:zombie/has_bedsheet_ghost` (the Graveyard): weight 20, groups of 1–2; one in every chapel of a [Crypt](../STRUCTURES.md#crypt), and out of its trial spawner |
 | Raids | Night of the Bedsheets (waves 3–12): from 5 to 14, the bulk of the wave |
 | Leader / boss | no |
 | Drops | 25 %: white wool; 4 %: seed packet of the [Eyeblossom Watcher](eyeblossom_watcher.md); both only if killed by a player or a plant |

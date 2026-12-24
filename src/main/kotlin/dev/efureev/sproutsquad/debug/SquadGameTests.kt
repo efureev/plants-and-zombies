@@ -24,6 +24,7 @@ import dev.efureev.sproutsquad.fixes.UpstreamPortGameTests
 import dev.efureev.sproutsquad.fixes.UpstreamReviewGameTests
 import dev.efureev.sproutsquad.hud.HintsGameTests
 import dev.efureev.sproutsquad.machines.MachinesGameTests
+import dev.efureev.sproutsquad.structures.CryptGameTests
 import dev.efureev.sproutsquad.structures.StructuresGameTests
 import joshxviii.plantz.PazMain
 import net.minecraft.core.BlockPos
@@ -202,6 +203,18 @@ object SquadGameTests {
         Test("structures_garden_shack", StructuresGameTests::gardenShack, structure = id("garden_shack/oak")),
         Test("structures_garden_shack_mailbox_in_new_chunk", StructuresGameTests::gardenShackMailboxInNewChunk),
         Test("structures_robo_junkyard", StructuresGameTests::roboJunkyard, maxTicks = 400, structure = id("robo_junkyard/yard")),
+        Test("crypt_registered", CryptGameTests::registered),
+        Test("crypt_assembles", CryptGameTests::assembles),
+        Test("crypt_walkable", CryptGameTests::walkable),
+        Test("crypt_stairs", CryptGameTests::stairs, maxTicks = 1200, structure = id("graveyard_crypt/entrance")),
+        Test("crypt_longest_stairs", CryptGameTests::longestStairs, maxTicks = 2400, structure = id("graveyard_crypt/entrance_deepest")),
+        Test("crypt_stays_under_the_ground", CryptGameTests::staysUnderTheGround),
+        Test("crypt_residents", CryptGameTests::residents, structure = id("graveyard_crypt/grave_hall")),
+        Test("crypt_night_zombies_by_day", CryptGameTests::nightZombiesByDay, maxTicks = 200),
+        Test("crypt_loot", CryptGameTests::loot),
+        Test("crypt_trial_gives_the_key", CryptGameTests::trialGivesTheKey, maxTicks = 1200, structure = id("graveyard_crypt/trial")),
+        Test("crypt_trial_for_two", CryptGameTests::trialForTwo, maxTicks = 1200, structure = id("graveyard_crypt/trial")),
+        Test("crypt_vault_rewards_each_player", CryptGameTests::vaultRewardsEachPlayer, maxTicks = 600, structure = id("graveyard_crypt/vault_room")),
         Test("torchwood_stats", TorchwoodGameTests::stats, structure = id("gametest/lane")),
         Test("torchwood_peashooter_behind_it", TorchwoodGameTests::peashooterBehindIt, maxTicks = 200, structure = id("gametest/lane")),
         Test("torchwood_far_zombie", TorchwoodGameTests::farZombie, maxTicks = 200, structure = id("gametest/lane")),

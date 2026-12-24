@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "sproutsquad:wandering_trader/brainz_flag"
+    "sproutsquad:wandering_trader/brainz_flag",
+    "sproutsquad:wandering_trader/graveyard_crypt_map"
   ]
 }

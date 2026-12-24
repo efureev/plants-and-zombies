@@ -1,0 +1,41 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:vault"
+    },
+    "title": {
+      "translate": "advancements.sproutsquad.open_crypt_vault"
+    },
+    "description": {
+      "translate": "advancements.sproutsquad.open_crypt_vault.description"
+    }
+  },
+  "parent": "sproutsquad:crypt_key",
+  "criteria": {
+    "open_crypt_vault": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:all_of",
+          "terms": [
+            {
+              "type": "minecraft:location_check",
+              "predicate": {
+                "block": {
+                  "blocks": "minecraft:vault"
+                }
+              }
+            },
+            {
+              "type": "minecraft:match_tool",
+              "predicate": {
+                "items": "sproutsquad:crypt_key"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sends_telemetry_event": false
+}
