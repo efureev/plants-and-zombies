@@ -145,12 +145,9 @@ object F2GameTests {
 
     /** A squash next to a zombie leaps on it, kills it in one hit and is used up. */
     fun squash(helper: GameTestHelper) {
-        // The 1x1x1 "empty" test structure is encased in barriers, which block line of sight: use open
-        // ground 5 blocks beside it, but inside the structure's own chunk. Only that chunk is loaded
-        // for the test; a neighbouring chunk forced by hand may never start ticking entities.
-        val origin = helper.absolutePos(BlockPos.ZERO)
-        val dx = if (Math.floorMod(origin.x, 16) <= 12) 0 else -2
-        val dz = if (Math.floorMod(origin.z, 16) <= 9) 5 else -5
+        // in the middle of the test's yard: the barriers around it block line of sight
+        val dx = 2
+        val dz = 4
         val arena = (0..2).map { x -> helper.absolutePos(BlockPos(dx + x, 0, dz)) }
         lateinit var squash: Squash
         lateinit var zombie: Zombie

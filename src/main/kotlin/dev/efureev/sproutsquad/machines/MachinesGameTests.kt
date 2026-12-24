@@ -31,19 +31,13 @@ import net.minecraft.world.phys.Vec3
  * GameTests for player-built machines ([PlayerMachines], [LawnMowerDrive]).
  * Registered in [dev.efureev.sproutsquad.debug.SquadGameTests].
  *
- * The 1x1x1 "empty" test structure sits in barriers, so every test uses a strip of open ground
- * 5 blocks beside it, kept inside the structure's own chunk: only that chunk ticks entities.
+ * Every test uses a strip of ground along the middle of its yard.
  */
 object MachinesGameTests {
     private const val STRIP = 7
 
-    /** Relative x/z of the start of a [STRIP]-long strip along +x inside the test's chunk. */
-    private fun strip(helper: GameTestHelper): Pair<Int, Int> {
-        val origin = helper.absolutePos(BlockPos.ZERO)
-        val dx = if (Math.floorMod(origin.x, 16) <= 15 - STRIP) 0 else -STRIP
-        val dz = if (Math.floorMod(origin.z, 16) <= 9) 5 else -5
-        return dx to dz
-    }
+    /** Relative x/z of the start of a [STRIP]-long strip along +x. */
+    private fun strip(@Suppress("UNUSED_PARAMETER") helper: GameTestHelper): Pair<Int, Int> = 0 to 4
 
     /**
      * Removes every mob around the strip. The runner only cleans the test structure itself, and all
