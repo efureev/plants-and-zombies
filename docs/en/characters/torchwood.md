@@ -13,7 +13,7 @@ A burning stump with heavy brows, a glowing mouth and one green leaf on a broken
 | Attack | none; a pea it lights deals 1.5 times its damage and sets the target on fire for 3.5 s |
 | At night | stays awake |
 | Limit | 30 within 32 blocks |
-| How to get | crafting: a torch in the centre, any log under it and 7 sun around them → Torchwood seed packet; now and then from a [Poppy Rattle](poppy_rattle.md), by day and at night; does not grow wild |
+| How to get | crafting: a torch in the centre, any log under it and 7 sun around them → Torchwood seed packet; now and then from a [Poppy Rattle](poppy_rattle.md), by day and at night; may be in a Gift Box; does not grow wild |
 
 ## Abilities
 

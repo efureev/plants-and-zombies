@@ -13,7 +13,9 @@ import dev.efureev.sproutsquad.machines.PlayerMachines
 import dev.efureev.sproutsquad.registry.SquadAttachments
 import dev.efureev.sproutsquad.registry.SquadBlocks
 import dev.efureev.sproutsquad.registry.SquadEntities
+import dev.efureev.sproutsquad.registry.SquadItems
 import dev.efureev.sproutsquad.registry.SquadParticles
+import dev.efureev.sproutsquad.registry.SquadSounds
 import dev.efureev.sproutsquad.structures.StructureSpawns
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.neoforge.common.NeoForge
@@ -26,8 +28,10 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent
 object SproutSquad {
     fun init(modBus: IEventBus) {
         SquadBlocks.register(modBus)
+        SquadItems.register(modBus)
         SquadEntities.register(modBus)
         SquadParticles.register(modBus)
+        SquadSounds.register(modBus)
         SquadAttachments.register(modBus)
         PlayerMachines.register()
         MachineReinforcements.register(modBus)

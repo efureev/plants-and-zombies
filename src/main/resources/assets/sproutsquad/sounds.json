@@ -28,6 +28,9 @@
       { "name": "sproutsquad:item/balloon/pop2", "volume": 1.2, "pitch": 1.0}
     ], "subtitle": "sproutsquad.subtitles.item.balloon.pop"
   },
+  "item.gift_box.open": {
+    "sounds": [{ "name": "sproutsquad:event/taco_reward", "volume": 0.8, "pitch": 1.15}], "subtitle": "sproutsquad.subtitles.item.gift_box.open"
+  },
 
   "item.roller_skates.grind": {
     "sounds": [{ "name": "sproutsquad:item/roller_skates/railgrind", "volume": 1.0, "pitch": 1.0}], "subtitle": "sproutsquad.subtitles.item.roller_skates.grind"

@@ -64,13 +64,8 @@ import net.minecraft.world.phys.AABB
  * [OriginalGapsGameTests]. Registered in [dev.efureev.sproutsquad.debug.SquadGameTests].
  */
 object OriginalBugsGameTests {
-    /** Open ground beside the 1x1x1 "empty" structure, inside its chunk (see [OriginalGapsGameTests]). */
-    private fun spot(helper: GameTestHelper): BlockPos {
-        val origin = helper.absolutePos(BlockPos.ZERO)
-        val dx = if (Math.floorMod(origin.x, 16) <= 12) 0 else -3
-        val dz = if (Math.floorMod(origin.z, 16) <= 9) 5 else -5
-        return BlockPos(dx, 0, dz)
-    }
+    /** In the middle of the test's yard, away from the barriers around it. */
+    private fun spot(@Suppress("UNUSED_PARAMETER") helper: GameTestHelper): BlockPos = BlockPos(2, 0, 4)
 
     private fun clear(helper: GameTestHelper, pos: BlockPos) {
         helper.level.getEntities(null as Entity?, AABB(helper.absolutePos(pos)).inflate(4.0)) { it !is Player }.forEach { it.discard() }

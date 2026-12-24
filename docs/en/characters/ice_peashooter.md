@@ -16,7 +16,7 @@ A Peashooter from snowy lands whose frozen peas slow enemies down.
 | Range | 14 blocks, needs line of sight |
 | At night | stays awake |
 | Limit | 30 within 32 blocks |
-| How to get | grows wild in snowy biomes — snowy plains, snowy taiga, groves, ice spikes, frozen peaks, snowy slopes, frozen ocean (groups of 1–2); 6% drop from a [Zombie Yeti](zombie_yeti.md) killed by a player or a plant; raid rewards for the Winter Wonderland wave |
+| How to get | grows wild in snowy biomes — snowy plains, snowy taiga, groves, ice spikes, frozen peaks, snowy slopes, frozen ocean (groups of 1–2); 6% drop from a [Zombie Yeti](zombie_yeti.md) killed by a player or a plant; raid rewards for the Winter Wonderland wave; may be in a Gift Box |
 
 ## Abilities
 

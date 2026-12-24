@@ -1,5 +1,6 @@
 package dev.efureev.sproutsquad.debug
 
+import dev.efureev.sproutsquad.content.item.GiftBoxGameTests
 import dev.efureev.sproutsquad.content.plant.DoubleSunflowerGameTests
 import dev.efureev.sproutsquad.content.plant.CornCannonGameTests
 import dev.efureev.sproutsquad.content.plant.NeedleSpruceGameTests
@@ -43,9 +44,13 @@ import java.util.function.Consumer
  * An environment id can be registered only once.
  */
 object SquadGameTests {
-    /** [structure] is the test's arena; the framework loads its whole area before the test starts. */
+    /**
+     * [structure] is the test's arena; the framework loads its whole area before the test starts, and only the chunks the
+     * arena is in tick. The default one is an empty 8x6x8 yard. It used to be vanilla's 1x1x1 `empty`: when that landed on a
+     * chunk's edge, a mob one block further stood in the next chunk, where nothing ticks, and the test timed out.
+     */
     private class Test(val name: String, val run: (GameTestHelper) -> Unit, val maxTicks: Int = 100,
-                       val structure: Identifier = Identifier.withDefaultNamespace("empty"))
+                       val structure: Identifier = id("gametest/yard"))
 
     private val tests = listOf(
         Test("gallery", GalleryGameTest::run, structure = id("gametest/gallery_area")),
@@ -265,6 +270,13 @@ object SquadGameTests {
         Test("christmas_presents", ChristmasZombieGameTests::presents),
         Test("christmas_winter_wave", ChristmasZombieGameTests::winterWave),
         Test("christmas_look_is_saved", ChristmasZombieGameTests::lookIsSaved),
+        Test("gift_opens_one_at_a_time", GiftBoxGameTests::opensOneAtATime),
+        Test("gift_last_one_keeps_its_contents", GiftBoxGameTests::lastOneKeepsItsContents),
+        Test("gift_offhand_leaves_the_main_hand_empty", GiftBoxGameTests::offhandLeavesTheMainHandEmpty),
+        Test("gift_full_inventory_loses_nothing", GiftBoxGameTests::fullInventoryLosesNothing),
+        Test("gift_holds_what_it_promises", GiftBoxGameTests::holdsWhatItPromises),
+        Test("gift_from_christmas_zombies", GiftBoxGameTests::fromChristmasZombies),
+        Test("gift_is_complete", GiftBoxGameTests::isComplete),
         Test("hint_price_is_red_when_sun_is_short", HintsGameTests::priceIsRedWhenSunIsShort, structure = id("gametest/lane")),
         Test("hint_tooltip_price_is_red_when_sun_is_short", HintsGameTests::tooltipPriceIsRedWhenSunIsShort),
         Test("hint_ally_mark_follows_hypnosis", HintsGameTests::allyMarkFollowsHypnosis, maxTicks = 100),
@@ -296,7 +308,7 @@ object SquadGameTests {
     /**
      * The GameTest server lays the tests out side by side, eight in a row, without clearing between
      * batches, and the runner clears only what is inside a test's structure. Many tests work on a strip
-     * of ground beside their 1x1x1 "empty" structure, so what they left there (diggers tunnelling off,
+     * of ground beside their structure, so what they left there (diggers tunnelling off,
      * zombies knocked aside, a lawn mower) walked or drove into the next tests and was targeted
      * instead of their own mobs. On the GameTest server (`runGameTestServer`) each test starts with
      * every entity but players within [STRAY_RADIUS] removed, except inside its own structure: the

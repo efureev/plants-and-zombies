@@ -135,6 +135,7 @@ object PazCreativeTabs {
         output.accept(PazBlocks.PLANTZ_FLAG_BLOCK)
         output.accept(PazItems.TACO)
         output.accept(PazItems.ALMANAC)
+        dev.efureev.sproutsquad.registry.SquadItems.addItems(output)
         output.accept(PazItems.LETTER)
         if (PazConfig.SPLIT_ITEM_TABS) {
             output.accept(RewardLetterItem.create(CompletedWave(WaveType.BUCKET_BRIGADE)))
