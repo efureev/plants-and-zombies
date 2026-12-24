@@ -250,3 +250,13 @@ Run the items whose trigger the change touches.
   where it is always night goes into the structure tag `always_night_inside`.
 - **`refresh.py --force`** draws every picture again and changes the bytes of dozens of them: without `--force` it draws only the
   missing ones; delete a picture to have it drawn again.
+- **A mob that hides among look-alikes or jumps to a new place** (the Scarecrow Lord): the server and the tests see a
+  clean jump, the client gives him away. Take shots every few ticks right after it and look for: the model sliding to
+  the new place, the red flash of the last hit, a glow, a name, a pose or a crow the others lack, and different health
+  (health displays such as Jade show it). Shots from close by and from behind too.
+- **The original's `SummonMinionsGoal` on a mob that can be interrupted** (dazed, hiding): its timer runs only while the
+  goal ticks, and a call cut off between its beginning and the summoning never ends by itself. Keep "calls now" in the
+  mob, with its own time limit, and test that he calls again after the interruption.
+- **A raid in the client** (`/pz raid start`): it needs a planted flag nearby and natural, loaded ground. Teleport there,
+  wait about 260 ticks for the chunks, and only then ask for `positioned over world_surface`; on a platform high up the
+  raid finds no place for the zombies and is called off.
