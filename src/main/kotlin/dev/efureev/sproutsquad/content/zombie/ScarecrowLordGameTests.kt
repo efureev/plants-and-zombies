@@ -4,7 +4,9 @@ import com.google.gson.JsonParser
 import dev.efureev.sproutsquad.registry.SquadEffects
 import dev.efureev.sproutsquad.registry.SquadEntities
 import dev.efureev.sproutsquad.registry.SquadItems
+import joshxviii.plantz.PazEffects
 import joshxviii.plantz.PazEntities
+import joshxviii.plantz.ai.goal.SummonMinionsGoal
 import joshxviii.plantz.entity.zombie.PazZombie
 import joshxviii.plantz.pazResource
 import joshxviii.plantz.raid.BossType
@@ -14,6 +16,7 @@ import joshxviii.plantz.raid.ZombieRaid
 import net.minecraft.core.BlockPos
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.nbt.CompoundTag
+import net.minecraft.tags.ItemTags
 import net.minecraft.util.ProblemReporter
 import net.minecraft.world.effect.MobEffectInstance
 import net.minecraft.world.effect.MobEffects
@@ -25,7 +28,9 @@ import net.minecraft.world.entity.EquipmentSlot
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.Mob
 import net.minecraft.world.entity.SpawnPlacements
+import net.minecraft.world.entity.ai.targeting.TargetingConditions
 import net.minecraft.world.entity.item.ItemEntity
+import net.minecraft.world.entity.projectile.FireworkRocketEntity
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.minecraft.world.level.block.Blocks
@@ -123,6 +128,35 @@ object ScarecrowLordGameTests {
                 (doubles(helper) + lord).forEach { it.addEffect(MobEffectInstance(SquadEffects.SPOTTED, 200)) }
                 helper.assertTrue(lord.hasEffect(SquadEffects.SPOTTED), "the real one is not spotted")
                 helper.assertTrue(doubles(helper).size == ScarecrowLord.DOUBLES && doubles(helper).none { it.hasEffect(SquadEffects.SPOTTED) }, "a double is spotted too")
+                clear(helper)
+            }
+            .thenSucceed()
+    }
+
+    /** Flames or the swirls of an effect would tell him from his doubles: he leaves them behind, all but the marks of a Watcher. */
+    fun hidesWithoutFireAndEffects(helper: GameTestHelper) {
+        val lord = lord(helper)
+        val plant = helper.spawnWithNoFreeWill(PazEntities.WALL_NUT, at(2, 2))
+        lord.igniteForSeconds(8f)
+        lord.addEffect(MobEffectInstance(PazEffects.CHILLED, 400))
+        lord.addEffect(MobEffectInstance(SquadEffects.SPOTTED, 400, 0, true, false, true))
+        lord.addEffect(MobEffectInstance(MobEffects.GLOWING, 400, 0, true, false, false))
+        hit(lord, plant, lord.maxHealth * 0.3f)
+        fun check(moment: String) {
+            helper.assertTrue(lord.isHiding && doubles(helper).size == ScarecrowLord.DOUBLES, "$moment he does not hide")
+            helper.assertTrue(!lord.isOnFire, "$moment he burns, and his doubles do not")
+            val seen = lord.activeEffects.filter { it.isVisible }
+            helper.assertTrue(seen.isEmpty(), "$moment only he has the swirls of $seen")
+            helper.assertTrue(lord.hasEffect(SquadEffects.SPOTTED) && lord.hasEffect(MobEffects.GLOWING), "$moment the Watcher has lost sight of him")
+        }
+        helper.startSequence()
+            .thenExecuteAfter(5) {
+                check("just hidden,")
+                lord.addEffect(MobEffectInstance(MobEffects.SPEED, 40, 1)) // what a Lantern Keeper close by does twice a second
+                check("by a lantern,")
+                hit(lord, plant, 1f)
+                lord.addEffect(MobEffectInstance(PazEffects.CHILLED, 100))
+                helper.assertTrue(lord.isDazed && lord.hasEffect(PazEffects.CHILLED), "found, he is still proof against effects")
                 clear(helper)
             }
             .thenSucceed()
@@ -242,6 +276,65 @@ object ScarecrowLordGameTests {
         helper.assertTrue(walker.target == wearer, "a Browncoat is afraid of the hat")
         clear(helper)
         helper.succeed()
+    }
+
+    /** Whoever wears the hat protects only himself: the flyers around go for the next one, though the wearer is nearer. */
+    fun hatShieldsOnlyItsWearer(helper: GameTestHelper) {
+        val wearer = helper.spawnWithNoFreeWill(EntityTypes.VILLAGER, at(8, 8))
+        val bare = helper.spawnWithNoFreeWill(EntityTypes.VILLAGER, at(18, 18))
+        wearer.setItemSlot(EquipmentSlot.HEAD, SquadItems.STRAW_HAT.get().defaultInstance)
+        listOf(wearer, bare).forEach { it.addEffect(MobEffectInstance(MobEffects.RESISTANCE, 6000, 4)) }
+        val flyers = listOf(SquadEntities.ZOMBIE_CROW.get(), PazEntities.ZOMBAT).map { helper.spawn(it, at(4, 4)) as Mob }
+        val conditions = TargetingConditions.forCombat().range(32.0).ignoreLineOfSight()
+        val phantom = helper.spawnWithNoFreeWill(EntityTypes.PHANTOM, at(4, 6))
+        helper.assertTrue(!conditions.test(helper.level, phantom, wearer) && conditions.test(helper.level, phantom, bare), "a Phantom picks the wearer of the hat")
+        helper.startSequence()
+            .thenWaitUntil { flyers.forEach { helper.assertTrue(it.target == bare, "$it goes for ${it.target}, not for the one without a hat") } }
+            .thenExecute { clear(helper) }
+            .thenSucceed()
+    }
+
+    /** The hat takes the enchantments of any headgear: it says it is enchantable. */
+    fun hatIsEnchantable(helper: GameTestHelper) {
+        val hat = SquadItems.STRAW_HAT.get().defaultInstance
+        helper.assertTrue(hat.isEnchantable, "the hat is not enchantable")
+        for (tag in listOf(ItemTags.HEAD_ARMOR_ENCHANTABLE, ItemTags.DURABILITY_ENCHANTABLE)) helper.assertTrue(hat.`is`(tag), "the hat is not in #${tag.location()}")
+        helper.succeed()
+    }
+
+    /** With walls all around him his crows still come out into the air, not into the stone. */
+    fun crowsComeOutBetweenWalls(helper: GameTestHelper) {
+        for (x in MIDDLE - 3..MIDDLE + 3) for (z in MIDDLE - 3..MIDDLE + 3) if (x != MIDDLE || z != MIDDLE) for (y in 1..4) helper.setBlock(BlockPos(x, y, z), Blocks.STONE)
+        val lord = helper.spawn(SquadEntities.SCARECROW_LORD.get(), at(MIDDLE, MIDDLE))
+        lord.target = helper.spawnWithNoFreeWill(EntityTypes.VILLAGER, at(2, 2))
+        val goal = lord.goalSelector.availableGoals.map { it.goal }.filterIsInstance<SummonMinionsGoal>().single()
+        val summon = SummonMinionsGoal::class.java.getDeclaredMethod("summonMinions").apply { isAccessible = true }
+        repeat(5) {
+            summon.invoke(goal)
+            val crows = helper.level.getEntitiesOfClass(ZombieCrow::class.java, helper.bounds)
+            helper.assertTrue(crows.isNotEmpty(), "he calls nobody")
+            helper.assertTrue(crows.all { helper.level.noCollision(it) }, "${crows.count { !helper.level.noCollision(it) }} of ${crows.size} crows are in the wall")
+            crows.forEach { it.discard() }
+        }
+        clear(helper)
+        helper.succeed()
+    }
+
+    /** A Pirate Captain's fireworks do not hurt zombies: neither him nor his doubles, or they would show who is who. */
+    fun zombieFireworksSpareDoubles(helper: GameTestHelper) {
+        val lord = lord(helper)
+        val plant = helper.spawnWithNoFreeWill(PazEntities.WALL_NUT, at(2, 2))
+        val captain = helper.spawnWithNoFreeWill(PazEntities.PIRATE_CAPTAIN, at(20, 2))
+        hit(lord, plant, lord.maxHealth * 0.3f)
+        helper.startSequence()
+            .thenExecuteAfter(5) {
+                val rocket = FireworkRocketEntity(helper.level, Items.FIREWORK_ROCKET.defaultInstance, captain, lord.x, lord.y, lord.z, true)
+                (doubles(helper) + lord).forEach { it.hurtServer(helper.level, helper.level.damageSources().fireworks(rocket, captain), 5f) }
+                helper.assertTrue(lord.isHiding, "a zombie's fireworks found him")
+                helper.assertValueEqual(doubles(helper).size, ScarecrowLord.DOUBLES, "doubles after a zombie's fireworks")
+                clear(helper)
+            }
+            .thenSucceed()
     }
 
     /** A boss of raids, waves 6 to 14: of ordinary ones, of Zomboween and of the Night of the Bedsheets; the last in the list, for saved raids. */

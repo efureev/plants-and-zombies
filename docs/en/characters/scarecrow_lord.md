@@ -21,7 +21,7 @@ A scarecrow of the Graveyard that woke up one night, pulled his pole out of the 
 ## Abilities
 
 - Crows: every 13–17 s, in a fight at close range about every half a minute, he raises his arms and lets up to 3 [Zombie Crows](zombie_crow.md) out of his sleeves; at most 3 of his own alive.
-- Hide and seek: when his health falls to 75, 50 and 25 %, he vanishes in a puff of straw. For up to 8 seconds four scarecrows stand 3–7 blocks around the place, and only one of them is real. Meanwhile he mends himself by 1 health every half a second.
+- Hide and seek: when his health falls to 75, 50 and 25 %, he vanishes in a puff of straw. For up to 8 seconds four scarecrows stand 3–7 blocks around the place, and only one of them is real. Meanwhile he mends himself by 1 health every half a second. Flames, ice and other effects stay behind in the straw, and new ones do not take hold until he is found.
 - Hit the real one, and he is found: the doubles fall apart, and for 2 seconds he is dazed, cannot move and cannot hide again. A straw double falls apart at the first hit of any kind; it drops nothing and does not count in a raid.
 - How to tell them apart: the crow ducks into the hat of the real one, but the top of its head shows, and every couple of seconds it cannot help looking out to caw.
 - Where there is no room for doubles, in a pit or a narrow passage, he does not hide.
@@ -40,7 +40,7 @@ A scarecrow of the Graveyard that woke up one night, pulled his pole out of the 
 - The [Eyeblossom Watcher](eyeblossom_watcher.md) is not fooled: only the real one glows, through the puff of straw too.
 - Plants shoot at doubles as at any zombie, so a volley over the whole yard finds the real one soon; a [Cherry Bomb](cherrybomb.md) finds it at once.
 - Fire, cactuses and falls hurt him while he hides, but do not find him.
-- Straw Hat: 1 armor, and Zombie Crows, [Zombats](zombat.md) and Phantoms leave its wearer alone until the wearer hurts them. The bats [Baron Von Bats](baron_von_bats.md) turns into are not afraid. Repaired with wheat. The vault of a [Crypt](../STRUCTURES.md#crypt) may hold one too (8 %).
+- Straw Hat: 1 armor, and Zombie Crows, [Zombats](zombat.md) and Phantoms leave its wearer alone until the wearer hurts them; others beside the wearer are not protected. The bats [Baron Von Bats](baron_von_bats.md) turns into are not afraid. Repaired with wheat, takes the enchantments of a helmet. The vault of a [Crypt](../STRUCTURES.md#crypt) may hold one too (8 %).
 - Advancement "The Last Straw": beat him.
 
 ## Card

@@ -1,5 +1,6 @@
 package dev.efureev.sproutsquad.content.zombie
 
+import dev.efureev.sproutsquad.registry.SquadEffects
 import dev.efureev.sproutsquad.registry.SquadEntities
 import dev.efureev.sproutsquad.registry.SquadSounds
 import joshxviii.plantz.PazTags
@@ -7,6 +8,7 @@ import joshxviii.plantz.ai.ZombieState
 import joshxviii.plantz.ai.goal.SummonMinionsGoal
 import joshxviii.plantz.entity.zombie.PazZombie
 import joshxviii.plantz.isHypnotized
+import joshxviii.plantz.isZombieFireworkExplosion
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.UUIDUtil
@@ -21,6 +23,7 @@ import net.minecraft.sounds.SoundEvents
 import net.minecraft.util.Mth
 import net.minecraft.world.damagesource.DamageSource
 import net.minecraft.world.effect.MobEffectInstance
+import net.minecraft.world.effect.MobEffects
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.EntitySpawnReason
 import net.minecraft.world.entity.EntityType
@@ -209,6 +212,7 @@ class ScarecrowLord(type: EntityType<out ScarecrowLord>, level: Level) : PazZomb
     private fun letCrowOut(crow: PazZombie) {
         val angle = random.nextDouble() * Math.PI * 2.0
         crow.snapTo(x + cos(angle) * 0.6, y + 1.7, z + sin(angle) * 0.6, yRot, 0f)
+        if (!level().noCollision(crow)) crow.snapTo(x, y + 1.7, z, yRot, 0f) // a wall at his elbow: where he stands there is room
         crow.target = target
     }
 
@@ -244,6 +248,8 @@ class ScarecrowLord(type: EntityType<out ScarecrowLord>, level: Level) : PazZomb
         val enemy = target?.position()
         act = Act.HIDES
         navigation.stop()
+        clearFire()
+        activeEffects.filter(::givesAway).forEach { removeEffect(it.effect) }
         standAt(level, places.removeAt(random.nextInt(places.size)), enemy)
         for (place in places) {
             val double = SquadEntities.SCARECROW_LORD.get().create(level, EntitySpawnReason.MOB_SUMMONED) ?: continue
@@ -255,6 +261,10 @@ class ScarecrowLord(type: EntityType<out ScarecrowLord>, level: Level) : PazZomb
             level.addFreshEntity(double)
         }
     }
+
+    /** The swirls of an effect would tell him from his doubles. The marks of an Eyeblossom Watcher are meant to. */
+    private fun givesAway(effect: MobEffectInstance) =
+        effect.isVisible && !effect.`is`(SquadEffects.SPOTTED) && !effect.`is`(MobEffects.GLOWING)
 
     /** Still as a scarecrow, facing the enemy: all of them the same way. */
     private fun standAt(level: ServerLevel, place: Vec3, enemy: Vec3?) {
@@ -314,7 +324,8 @@ class ScarecrowLord(type: EntityType<out ScarecrowLord>, level: Level) : PazZomb
     }
 
     /** Zombies do not hurt zombies, unless hypnotized (PazZombie.hurtServer). */
-    private fun isFromZombies(source: DamageSource) = source.`is`(PazTags.DamageTypes.IGNORED_BY_ZOMBIES) && !source.directEntity.isHypnotized()
+    private fun isFromZombies(source: DamageSource) =
+        (source.`is`(PazTags.DamageTypes.IGNORED_BY_ZOMBIES) || source.isZombieFireworkExplosion()) && !source.directEntity.isHypnotized()
 
     /** Up to one more place than there are doubles: around him, on firm ground, in his sight, free, and not next to each other. */
     private fun findPlaces(level: ServerLevel): MutableList<Vec3> {
@@ -355,7 +366,8 @@ class ScarecrowLord(type: EntityType<out ScarecrowLord>, level: Level) : PazZomb
     override fun isImmobile(): Boolean = standsStill || super.isImmobile()
     override fun isPushable(): Boolean = !standsStill && super.isPushable()
     override fun canRide(vehicle: Entity): Boolean = !standsStill && super.canRide(vehicle)
-    override fun canBeAffected(newEffect: MobEffectInstance): Boolean = !isDouble && super.canBeAffected(newEffect)
+    override fun canBeAffected(newEffect: MobEffectInstance): Boolean =
+        !isDouble && !(isHiding && givesAway(newEffect)) && super.canBeAffected(newEffect)
     // endregion
 
     // region A pole and two crossed sticks hold nothing and wear nothing

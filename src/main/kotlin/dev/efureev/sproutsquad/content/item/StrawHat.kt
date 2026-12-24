@@ -10,7 +10,6 @@ import net.minecraft.world.entity.EquipmentSlot
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.Mob
 import net.neoforged.neoforge.common.NeoForge
-import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent
 import net.neoforged.neoforge.event.entity.living.LivingEquipmentChangeEvent
 
 /**
@@ -22,20 +21,21 @@ object StrawHat {
     private const val PUT_ON_RANGE = 48.0
 
     fun register() {
-        NeoForge.EVENT_BUS.addListener(LivingChangeTargetEvent::class.java) { event ->
-            val target = event.newAboutToBeSetTarget ?: return@addListener
-            if (scares(event.entity, target)) event.newAboutToBeSetTarget = null
-        }
-        // a Phantom asks nobody again once it has a target, so those already on their way forget the wearer
+        // those already on their way forget the wearer, or they would remember him when he takes the hat off
         NeoForge.EVENT_BUS.addListener(LivingEquipmentChangeEvent::class.java) { event ->
             val wearer = event.entity
             if (event.slot != EquipmentSlot.HEAD || !event.to.`is`(SquadItems.STRAW_HAT) || wearer.level().isClientSide) return@addListener
-            wearer.level().getEntitiesOfClass(Mob::class.java, wearer.boundingBox.inflate(PUT_ON_RANGE)) { it.target === wearer && scares(it, wearer) }
+            wearer.level().getEntitiesOfClass(Mob::class.java, wearer.boundingBox.inflate(PUT_ON_RANGE)) { it.targetUnchecked === wearer && scares(it, wearer) }
                 .forEach { it.target = null }
         }
     }
 
-    private fun scares(flyer: LivingEntity, wearer: LivingEntity): Boolean =
+    /**
+     * Part of `LivingEntity.canAttack` (LivingEntityMixin), so that a flyer looking for a target passes the wearer over and takes
+     * the next one. Refused only when it is set, the nearest target would be the wearer again and again.
+     */
+    @JvmStatic
+    fun scares(flyer: LivingEntity, wearer: LivingEntity): Boolean =
         flyer.`is`(SCARED) && wearer.getItemBySlot(EquipmentSlot.HEAD).`is`(SquadItems.STRAW_HAT) &&
             flyer.lastHurtByMob !== wearer && (flyer as? Zombat)?.baronId == null
 }
