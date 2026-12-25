@@ -239,6 +239,10 @@ Run the items whose trigger the change touches.
   for targets: the projectile is still inside that box on the next ticks. Whoever was met must not count again, or it
   hangs in the air, and on the client a piercing one loops forever. Test the shot flying on to a target behind
   (`BedsheetGhostGameTests.peaFliesOn`) and 200 shots from distances 0.05 apart (`OriginalBugsGameTests.shotsHitWhomeverTheyReach`).
+- **Code that runs on the client too and loops until something changes** (`PazProjectile.stepMoveAndHit`): what changes it must
+  happen on the client as well, and `onHitEntity` does nothing there. A GameTest has no client: play its side with a subclass
+  whose hits do nothing, against targets that touch each other, from all around (`OriginalBugsGameTests.needleGetsThroughOnClient`);
+  one target in the open shows nothing. Then summon the same shots in the client.
 - **A structure bigger than a house, or one under the ground**: `/place` and a flat test world show nothing of what hills do to it.
   Lay out some hundred of them on the real overworld (`structure.generate` with a `NoiseBasedChunkGenerator`, as in
   `CryptGameTests.staysUnderTheGround`) and count rooms that stick out of slopes and entrances in water; every second Crypt
