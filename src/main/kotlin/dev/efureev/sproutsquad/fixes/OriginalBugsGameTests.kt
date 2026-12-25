@@ -995,4 +995,57 @@ object OriginalBugsGameTests {
         helper.assertTrue(standing.isEmpty() && walking.isEmpty(), "of 220 peas ${standing.size} flew through a standing zombie and ${walking.size} through one walking up")
         helper.succeed()
     }
+
+    /** A needle as the client has it: hits are the server's business, there they do nothing. */
+    private class ClientSideNeedle(level: ServerLevel) : joshxviii.plantz.entity.projectile.PazProjectile(PazEntities.NEEDLE, level) {
+        private var searches = 0
+        var endless = false
+
+        override fun getPierceLevel(): Byte = 4
+        override fun onHitEntity(hitResult: net.minecraft.world.phys.EntityHitResult) {}
+        override fun findHitEntities(from: net.minecraft.world.phys.Vec3, to: net.minecraft.world.phys.Vec3): MutableCollection<net.minecraft.world.phys.EntityHitResult> {
+            if (++searches > 100) {
+                endless = true
+                discard()
+            }
+            return super.findHitEntities(from, to)
+        }
+    }
+
+    /**
+     * A needle that flies through a row of plants gets to the end of its tick on the client too. It did not remember there
+     * whom it had pierced, went back and forth between two neighbours for good, and the game froze. The first shot is the
+     * one that froze a game; the others come from all around.
+     */
+    fun needleGetsThroughOnClient(helper: GameTestHelper) {
+        val corner = net.minecraft.world.phys.Vec3.atLowerCornerOf(helper.absolutePos(BlockPos(3, 1, 3)))
+        for (z in 2..4) {
+            helper.spawnWithNoFreeWill(PazEntities.EXPLODE_O_NUT, BlockPos(3, 1, z))
+            helper.spawnWithNoFreeWill(PazEntities.ICE_SHROOM, BlockPos(4, 1, z))
+        }
+        fun getsThrough(from: net.minecraft.world.phys.Vec3, movement: net.minecraft.world.phys.Vec3, age: Int): Boolean {
+            val needle = ClientSideNeedle(helper.level)
+            needle.setPos(from)
+            needle.deltaMovement = movement
+            needle.isNoGravity = true
+            needle.tickCount = age
+            needle.tick()
+            val end = needle.position()
+            val through = !needle.endless && end.distanceTo(from.add(movement)) < 1.0E-6
+            needle.discard()
+            return through
+        }
+        val froze = !getsThrough(corner.add(2.455810546875, 1.181396484375, 0.365478515625),
+            net.minecraft.world.phys.Vec3(-1.3481047427211132, 0.05041811634010873, 0.621864127449185), 5)
+        val middle = corner.add(1.0, 0.0, 0.5)
+        val stuck = (0 until 360 step 3).flatMap { angle -> listOf(0.3, 0.6, 0.95, 1.15).flatMap { y -> listOf(3, 5, 9).map { Triple(angle, y, it) } } }
+            .filter { (angle, y, age) ->
+                val direction = net.minecraft.world.phys.Vec3.directionFromRotation(0f, angle.toFloat())
+                !getsThrough(middle.add(0.0, y, 0.0).subtract(direction.scale(1.5)), direction.scale(3.0), age)
+            }
+        helper.killAllEntities()
+        helper.assertTrue(!froze, "the needle that froze a game does not get through")
+        helper.assertTrue(stuck.isEmpty(), "${stuck.size} of 1440 needles do not get through, such as ${stuck.take(3)} (angle, height, age)")
+        helper.succeed()
+    }
 }

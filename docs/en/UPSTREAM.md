@@ -323,3 +323,4 @@ Found while launching the port; they are present in the Fabric version too. Fixe
 | An Imp saved without its barrel by an older version got it back | The old field is read too (`Imp`) |
 | Newspapers were made of any letter, and an item attached to it was lost | Of a blank letter only (`newspaper.json`) |
 | A shot flew through a target whose box had come over it between two ticks: about one pea in ten through a standing zombie, one in five through one walking up | A target the shot is already inside counts as hit, once (`PazProjectile.alreadyInside`) |
+| On the client a piercing needle did not remember whom it had pierced (`onHitEntity` stops there before it notes it): between two plants side by side it went back and forth within one tick for good, and the game froze | Everybody it has met is left out of the next search (`PazProjectile.stepMoveAndHit`) |
