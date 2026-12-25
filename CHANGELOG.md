@@ -1,4 +1,6 @@
-# Sprout Squad 0.3.1
+**English** · [Русский](docs/ru/CHANGELOG.md)
+
+# Sprout Squad 0.3.1 — 2026-12-25
 Changes since Sprout Squad 0.3.0.
 
 ### Additions
@@ -20,7 +22,7 @@ Changes since Sprout Squad 0.3.0.
 - Shots no longer fly through a target now and then: about one pea in ten missed a zombie right in front of it, and one in five a zombie walking up.
 - The Disco Zombie and Baron von Bats keep to three minions of their own: they were never counted, and up to seven came. A summoner whose call was cut off calls again.
 
-# Sprout Squad 0.3.0
+# Sprout Squad 0.3.0 — 2026-12-24
 Changes since Sprout Squad 0.2.10. Brings over everything new in the original mod, Plants & Zombies, up to 8 December 2026.
 
 ### Additions
@@ -54,8 +56,8 @@ Changes since Sprout Squad 0.2.10. Brings over everything new in the original mo
 - Newspapers are made of blank letters only: an item attached to the letter was lost.
 - Effects show on mobs and players again, as in the original mod: the purple tint of the hypnotized, the blue of the chilled and frozen, butter on the head, spots of paint. So does a plant worn in a pot helmet, which was invisible.
 
-# Sprout Squad 0.2.10
-Changes since Sprout Squad 0.2.9.
+# Sprout Squad 0.2.10 — 2026-12-24
+Changes since Sprout Squad 0.2.9. Not released on its own; it came out as part of 0.3.0.
 
 ### Changes
 - A raid waits while no player is near its flag. It used to go on by itself, and the flag was lost to a wave nobody could fight.
@@ -78,31 +80,31 @@ Changes since Sprout Squad 0.2.9.
 - Raid music leaves the Music Frequency option alone; the Gardening Glove harvests only crops; the Watering Can does not put out lava where you may not build.
 - Zombies that keep their distance search for a path less often, which takes load off the server in big raids.
 
-# Sprout Squad 0.2.9
+# Sprout Squad 0.2.9 — 2026-12-21
 Changes since Sprout Squad 0.2.8.
 
 ### Additions
 - When the game freezes (no new picture for 20 seconds), the mod writes `logs/sproutsquad-hang-<date>.txt` in the game folder: what every part of the game was doing at that moment, and 20 seconds later a second note that tells a busy loop from waiting. Attach it to a bug report: it shows where the game is stuck. Time the computer was asleep does not count; `-Dsproutsquad.hangWatchdog=false` turns it off.
 
-# Sprout Squad 0.2.8
+# Sprout Squad 0.2.8 — 2026-12-12
 Changes since Sprout Squad 0.2.7.
 
 ### Fixes
 - The game no longer crashes when a new Garden Shack is generated. Its Mailbox threw an error as the structure was placed into a chunk still being generated, so exploring new land crashed the game as soon as it reached a shack, and the game then hung while saving the world. Shacks already in a world are unchanged.
 
-# Sprout Squad 0.2.7
+# Sprout Squad 0.2.7 — 2026-11-28
 Changes since Sprout Squad 0.2.6.
 
 ### Changes
 - Corn Cannon is twice as big and redrawn: an ear of corn whose husk opens at the front into a cannon's mouth, an eye bulging on each side of it, lying on a hub with six long corn leaves. About 3.6 blocks long and 1.6 blocks high, a hitbox of 2.4 × 1.8 blocks, drawn at the same pixel size as other plants. Its cob is twice as big too, the husk leaves fling open as it fires, and the blast radius grows from 2.5 to 3.5 blocks. It still fits under a ceiling one block up and against walls without choking.
 
-# Sprout Squad 0.2.6
+# Sprout Squad 0.2.6 — 2026-11-26
 Changes since Sprout Squad 0.2.5.
 
 ### Additions
 - Corn Cannon, a new plant: a long corn husk lying on a rosette of leaves that launches its corn cob like a rocket in a high arc every 3.5 s. The cob blows up on impact (8 damage at the centre down to 4 at 2.5 blocks) and hurts only zombies, or other monsters when the cannon is tamed: players, pets, villagers and plants are spared, and no blocks break. It does not see zombies within 5 blocks or under a roof or a tree, and does not shoot from under a roof itself; range 40 blocks. Hypnotized zombies and players' machines are spared too, and walls shield from the blast. The cob flies through water at full speed, so zombies on a pool bottom are targets; when three blasts in a row burst right over a zombie or next to it behind cover (an overhang, a wall), the cannon leaves it alone for 5 s, and before each shot it follows the cob's path and does not fire when the blast would not reach the zombie (a wall or a hill in the way, a zombie too high). A new cob grows back in 3 s. 90 health, 14 sun, at most 10 within 32 blocks. Seed packet from a Kernel Pult seed packet and 8 sun.
 
-# Sprout Squad 0.2.5
+# Sprout Squad 0.2.5 — 2026-11-21
 Changes since Sprout Squad 0.2.4.
 
 ### Changes
@@ -111,7 +113,7 @@ Changes since Sprout Squad 0.2.4.
 ### Fixes
 - Flat parts no longer flicker as a model moves: the Poppy Rattle's petals and leaves, the Potling's leaves, the Cabbage-pult's and Kernel-pult's springs and eyebrows, the eyebrows of the Repeater, Fume-shroom and gnome, the Zombat's wings, head and feet, two flat parts of Baron von Bats' body, the glasses of the Disco Zombie and the Backup Dancer and the Zombie Drone's helmet.
 
-# Sprout Squad 0.2.4
+# Sprout Squad 0.2.4 — 2026-11-19
 Changes since Sprout Squad 0.2.3.
 
 ### Additions
@@ -120,13 +122,13 @@ Changes since Sprout Squad 0.2.3.
 ### Fixes
 - A Sunflower or Sun-shroom killed shortly before its sun no longer lights up whole while it dies.
 
-# Sprout Squad 0.2.3
+# Sprout Squad 0.2.3 — 2026-11-15
 Changes since Sprout Squad 0.2.2.
 
 ### Additions
 - Poppy Rattle, a new plant: a poppy seed head with a crown-shaped lid that grows a seed packet of a random plant once by day and once by night (a plant awake at that time; cheaper plants come up more often; never a Marigold, Citron or Royal Sunflower). It keeps up to two under its lid, its owner takes them with an empty hand. It never sleeps, and at night its eyes glow. 16 health, 6 sun, at most 4 within 32 blocks. Seed packet from a poppy, a torch and 6 sun.
 
-# Sprout Squad 0.2.2
+# Sprout Squad 0.2.2 — 2026-11-15
 Changes since Sprout Squad 0.2.1.
 
 ### Additions
@@ -136,7 +138,7 @@ Changes since Sprout Squad 0.2.1.
 - A plant killed by a player pays its sun once, and only when it really dies: a death another mod cancels paid sun every time.
 - Saved worlds load again: a returning player was rejected with "Invalid player data" (in single player as well as on a server), because restoring the mod's status flags tried to send them before the player was connected.
 
-# Sprout Squad 0.2.1
+# Sprout Squad 0.2.1 — 2026-11-12
 Changes since Sprout Squad 0.2.0. Everything after this section is the changelog of the original Plants & Zombies mod.
 
 ### Fixes
@@ -210,14 +212,14 @@ Changes since Sprout Squad 0.2.0. Everything after this section is the changelog
 - `tools/upstream/nbt_rename.py` renames NBT keys too; the Mausoleum template no longer carries `plantz:` keys.
 - GameTests for all of the above (`sproutsquad:gaps_*`, `sproutsquad:bugs_*`).
 
-# Changelog 1.6
+# Changelog 1.6 — not released yet
 ### Additions
 #### General:
 - Added Time Machine.
   - ***Currently not obtainable outside of Creative mode.***
 - Added Citron
 
-# Changelog 1.5.2
+# Changelog 1.5.2 — 2026-11-25
 - Plants & Zombies has migrated to 26.3!
 ### Changes / Additions
 - Added Marigold
@@ -306,7 +308,7 @@ Changes since Sprout Squad 0.2.0. Everything after this section is the changelog
   ```
 - Various other bug fixes and improvements
 
-# Changelog 1.5.1
+# Changelog 1.5.1 — 2026-10-27
 ### Changes / Additions
 - Added Pumpkin Plant.
   - Can be obtained as rewards for the Zomboween special wave or from carving pumpkins.
@@ -390,7 +392,7 @@ Changes since Sprout Squad 0.2.0. Everything after this section is the changelog
 }
 ```
 
-# Changelog 1.5
+# Changelog 1.5 — 2026-10-23
 ### General:   
 - Plantz Flag will now power-up nearby plants, reducing their cooldown by 20%. This effect does not stack.
 - When placing plants in plant pots, their initial rotation will be orientated the same as the pot.
@@ -570,11 +572,11 @@ Changes since Sprout Squad 0.2.0. Everything after this section is the changelog
   - Icon png: `assets/minecraft/models/plant_icon/pig.png`
   
 
-# Changelog 1.4.2
+# Changelog 1.4.2 — 2026-05-14
 ### Hotfix
 - Fixed a client-side crash on initialization.
 
-# Changelog 1.4.1
+# Changelog 1.4.1 — 2026-05-14
 ### Additions:
 - Added Bonk Choy
   - Spawns in Bamboo Jungle and Savanna biomes.
@@ -618,7 +620,7 @@ Changes since Sprout Squad 0.2.0. Everything after this section is the changelog
 - Gargantuar can only drop a plant pot helmet when killed by a plant
 - Added 1.25% a chance for non-leader zombies to spawn with a flag when the local difficulty is < 1.2
 
-# Changelog 1.4
+# Changelog 1.4 — 2026-05-08
 - Added Doom-Shroom
   - Found in Basalt Deltas and in Bastion treasure chests.
 - Added Sea-Shroom
@@ -661,12 +663,12 @@ Changes since Sprout Squad 0.2.0. Everything after this section is the changelog
 - Added StoredWater item component. Used by Watering Can.
 - Added SunCost item component.
 
-# Changelog 1.3
+# Changelog 1.3 — 2026-04-29
 - Bug fixes.
 - Villagers are scared of the Special Zombies.
 - The Zombie Raid now ends on the last wave when the timer runs out.
 
-# Changelog 1.2
+# Changelog 1.2 — 2026-04-29
 - Bug fixes.
 - Increased Time and Sun requirements for growing seeds.
 - Adjusted some Zombies health and behavior.
@@ -680,7 +682,7 @@ Changes since Sprout Squad 0.2.0. Everything after this section is the changelog
 	- The helmet can drop from Gargantuar.
 - Added the Coffee Bean.
 
-# Changelog 1.1
+# Changelog 1.1 — 2026-04-18
 - Bug fixes
 	- Fixed sleeping animations
 	- Fixed mailbox menu not refreshing
