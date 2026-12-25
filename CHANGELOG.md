@@ -1,6 +1,6 @@
 **English** · [Русский](docs/ru/CHANGELOG.md)
 
-# Sprout Squad 0.3.2 — not released yet
+# Sprout Squad 0.3.2 — 2026-12-25
 Changes since Sprout Squad 0.3.1.
 
 ### Fixes
