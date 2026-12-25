@@ -1,5 +1,11 @@
 **English** · [Русский](docs/ru/CHANGELOG.md)
 
+# Sprout Squad 0.3.2 — not released yet
+Changes since Sprout Squad 0.3.1.
+
+### Fixes
+- The game no longer freezes when a Cactus or a Needle Spruce shoots through plants that stand side by side. A needle could go back and forth between two of them for good. The more Cacti fired at once, the likelier it was: a zombie walking up to a big garden was enough.
+
 # Sprout Squad 0.3.1 — 2026-12-25
 Changes since Sprout Squad 0.3.0.
 

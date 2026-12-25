@@ -57,7 +57,7 @@ abstract class PazProjectile(
     protected var inGroundTime: Int = 0
     private var piercingIgnoreEntityIds = mutableSetOf<Int>()
     private val canHitPredicate: Predicate<Entity> = Predicate { entity -> this.canHitEntity(entity) }
-    private val metEntityIds = mutableSetOf<Int>() // Sprout Squad: see alreadyInside
+    private val metEntityIds = mutableSetOf<Int>() // Sprout Squad: see stepMoveAndHit and alreadyInside
 
     companion object {
         val EXPLOSION_CALCULATOR: ExplosionDamageCalculator = SimpleExplosionDamageCalculator(false, true, Optional.of(1.0f), Optional.ofNullable(null))
@@ -155,7 +155,9 @@ abstract class PazProjectile(
 
             val inside = alreadyInside(initialPosition) // Sprout Squad
             val entitiesHit: List<EntityHitResult> = if (inside != null) listOf(inside) else if (pierceLevel > 0) {
-                val raw = findHitEntities(initialPosition, blockHitLoc)
+                // Sprout Squad: not whom it has met already. Only the server's onHitEntity remembers whom it pierced: on the
+                // client a needle went back and forth between two neighbours for good, and the game froze
+                val raw = findHitEntities(initialPosition, blockHitLoc).filter { it.entity.id !in metEntityIds }
                 if (raw.isEmpty()) emptyList()
                 else {
                     val arr = raw.toTypedArray()
